@@ -41,16 +41,60 @@
       -webkit-backdrop-filter: blur(14px);
     }
 
-    .avatar-ring {
-      background: linear-gradient(135deg, #22d3ee, #34d399, #818cf8);
-      padding: 3px;
-      box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+    /* Hero Banner Premium Styling */
+    .hero-banner {
+      background:
+        radial-gradient(circle at 10% 50%, rgba(34, 211, 238, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 92% 45%, rgba(52, 211, 153, 0.2) 0%, transparent 48%),
+        radial-gradient(circle at 52% 0%, rgba(129, 140, 248, 0.18) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(16, 24, 62, 0.94) 0%, rgba(9, 14, 38, 0.97) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 54px -14px rgba(2, 6, 23, 0.85),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
     }
 
-    .logo-ring {
-      background: linear-gradient(135deg, #34d399, #22d3ee);
-      padding: 2.5px;
-      box-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .orbit-ring {
+      animation: spinSlow 18s linear infinite;
+    }
+    .orbit-ring-reverse {
+      animation: spinSlow 24s linear infinite reverse;
+    }
+
+    .avatar-glow {
+      background: linear-gradient(135deg, #22d3ee, #34d399, #818cf8);
+      padding: 3.5px;
+      box-shadow:
+        0 0 32px rgba(34, 211, 238, 0.45),
+        0 0 60px rgba(52, 211, 153, 0.2);
+    }
+
+    .logo-glow {
+      background: linear-gradient(135deg, #34d399, #22d3ee, #fbbf24);
+      padding: 3px;
+      box-shadow:
+        0 0 28px rgba(52, 211, 153, 0.4),
+        0 0 50px rgba(34, 211, 238, 0.18);
+    }
+
+    .team-glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 56, 0.88), rgba(7, 12, 32, 0.92));
+      box-shadow:
+        0 14px 32px -8px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .team-glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow:
+        0 18px 38px -8px rgba(52, 211, 153, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     .grade-card {
@@ -160,55 +204,128 @@
   <!-- Main Content -->
   <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-    <!-- HERO TEACHER & TEAM BANNER -->
-    <section class="glass-panel rounded-3xl border border-cyan-400/30 p-5 sm:p-7 mb-7 shadow-2xl shadow-cyan-950/40 relative overflow-hidden">
-      <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
-      <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+    <!-- ==================== HERO TEACHER & TEAM BANNER (REDESIGNED) ==================== -->
+    <section class="hero-banner rounded-[32px] border border-cyan-400/35 p-6 sm:p-8 lg:px-10 lg:py-8 mb-8 relative overflow-hidden">
+      <!-- Top & Bottom Neon Accent Lines -->
+      <div class="absolute top-0 left-12 right-12 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/80 to-transparent pointer-events-none"></div>
+      <div class="absolute bottom-0 left-20 right-20 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent pointer-events-none"></div>
 
-      <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
-        <!-- Left: Teacher Portrait & Info -->
-        <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
-          <div class="avatar-ring rounded-full shrink-0">
-            <img src="images/buidainghia.jpg"
-                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Bui+Dai+Nghia&background=0f172a&color=22d3ee&size=200&bold=true';"
-                 alt="Thầy Bùi Đại Nghĩa"
-                 class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover object-top bg-slate-900" />
+      <!-- Decorative Geometric Blueprint Watermark -->
+      <svg class="pointer-events-none absolute right-1/3 -top-6 w-72 h-72 text-cyan-300/[0.06]" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="120" cy="120" r="95" stroke-dasharray="6 6" />
+        <polygon points="120,25 202,168 38,168" />
+        <line x1="120" y1="25" x2="120" y2="215" />
+        <line x1="25" y1="120" x2="215" y2="120" />
+        <circle cx="120" cy="120" r="42" />
+      </svg>
+
+      <!-- Floating Math Symbols -->
+      <div class="pointer-events-none select-none hidden md:block">
+        <span class="absolute top-4 left-[44%] text-cyan-400/20 font-black text-2xl rotate-12">∑</span>
+        <span class="absolute bottom-4 left-[48%] text-emerald-400/20 font-black text-xl -rotate-12">√x</span>
+        <span class="absolute top-5 right-[34%] text-amber-300/20 font-black text-xl rotate-6">Δ</span>
+      </div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-7 lg:gap-8">
+
+        <!-- Left: Teacher Portrait with Orbiting Halo + Info -->
+        <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-5 sm:gap-7 flex-1">
+          <!-- Avatar Wrapper -->
+          <div class="relative shrink-0">
+            <!-- Outer Rotating Dashed Halo -->
+            <div class="orbit-ring absolute -inset-2.5 rounded-full border border-dashed border-cyan-400/45 pointer-events-none"></div>
+            <div class="orbit-ring-reverse absolute -inset-1 rounded-full border border-emerald-400/30 pointer-events-none"></div>
+
+            <div class="avatar-glow rounded-full relative">
+              <img src="images/buidainghia.jpg"
+                   onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Bui+Dai+Nghia&background=0f172a&color=22d3ee&size=240&bold=true';"
+                   alt="Thầy Bùi Đại Nghĩa"
+                   class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover object-top bg-slate-900" />
+            </div>
+
+            <!-- Live Verified Badge -->
+            <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-slate-950 border border-emerald-400/60 shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-[10px] font-black tracking-wider text-emerald-300 uppercase">Toán – Tin THCS</span>
+            </div>
           </div>
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-xs font-extrabold mb-2">
+
+          <!-- Teacher Identity & Highlights -->
+          <div class="space-y-2.5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 border border-cyan-400/40 text-cyan-200 text-[11px] sm:text-xs font-extrabold tracking-wide shadow-sm">
               <span>🎓</span>
               <span>GIÁO VIÊN BIÊN SOẠN &amp; GIẢNG DẠY</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-emerald-200 leading-tight drop-shadow-sm">
               Thầy Bùi Đại Nghĩa
             </h1>
-            <p class="text-sm sm:text-base font-semibold text-indigo-200 mt-1">
-              GV Trường <span class="text-cyan-300 font-bold">THCS Nguyễn Đình Thụ</span> • Tuy Phước, Gia Lai
-            </p>
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-3 text-xs font-bold">
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">⚡ Học mà chơi - Chơi mà học</span>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300">🏆 Bảng xếp hạng trực tuyến</span>
+
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-sm sm:text-base font-semibold text-indigo-100">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="text-cyan-400">🏫</span>
+                <span>GV Trường <strong class="text-cyan-300 font-extrabold">THCS Nguyễn Đình Thụ</strong></span>
+              </span>
+              <span class="hidden sm:inline text-slate-500">•</span>
+              <span class="inline-flex items-center gap-1 text-indigo-200">
+                <span class="text-rose-400">📍</span>
+                <span>Tuy Phước, Gia Lai</span>
+              </span>
+            </div>
+
+            <!-- Feature Pills -->
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-1.5">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs font-bold shadow-sm">
+                <span class="text-amber-300">⚡</span>
+                <span>Học mà chơi – Chơi mà học</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-200 text-xs font-bold shadow-sm">
+                <span>🏆</span>
+                <span>Bảng xếp hạng trực tuyến</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 text-xs font-bold shadow-sm">
+                <span>🎯</span>
+                <span>Bám sát CT GDPT 2018</span>
+              </span>
             </div>
           </div>
         </div>
 
-        <!-- Divider -->
-        <div class="hidden lg:block w-px h-24 bg-gradient-to-b from-transparent via-cyan-400/30 to-transparent"></div>
+        <!-- Vertical Glowing Separator (Desktop) -->
+        <div class="hidden lg:flex flex-col items-center justify-center self-stretch">
+          <div class="w-[1px] flex-1 bg-gradient-to-b from-transparent via-cyan-400/40 to-transparent"></div>
+          <div class="w-2.5 h-2.5 rotate-45 border border-cyan-300/70 bg-cyan-400/20 my-2"></div>
+          <div class="w-[1px] flex-1 bg-gradient-to-b from-transparent via-emerald-400/40 to-transparent"></div>
+        </div>
 
-        <!-- Right: Study Group Logo -->
-        <div class="flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-slate-950/60 border border-emerald-400/30 shrink-0">
-          <div class="logo-ring rounded-full animate-float-soft">
+        <!-- Right: Study Group Showcase Card -->
+        <div class="team-glass-card w-full sm:w-auto rounded-3xl border-2 border-emerald-400/35 p-4 sm:p-5 flex items-center justify-center sm:justify-start gap-4 sm:gap-5 shrink-0 relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-emerald-400/10 blur-xl pointer-events-none"></div>
+
+          <div class="logo-glow rounded-full animate-float-soft shrink-0">
             <img src="images/logoinchinh.jpg"
-                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=HM&background=090d24&color=34d399&size=160&bold=true';"
+                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=HM&background=090d24&color=34d399&size=180&bold=true';"
                  alt="Logo Team Handsome Mean"
-                 class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover bg-slate-950" />
+                 class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover bg-slate-950" />
           </div>
+
           <div class="text-left">
-            <div class="text-[11px] uppercase tracking-wider font-extrabold text-emerald-300">Đồng hành cùng</div>
-            <div class="text-base sm:text-lg font-black text-white leading-snug">Nhóm học Toán</div>
-            <div class="text-xs font-bold text-cyan-300">TEAM HANDSOME MEAN</div>
+            <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-400/15 border border-emerald-400/30 text-[10px] uppercase tracking-widest font-extrabold text-emerald-300 mb-1.5">
+              <span>✨</span>
+              <span>ĐỒNG HÀNH CÙNG</span>
+            </div>
+            <div class="text-lg sm:text-xl font-black text-white leading-tight">
+              Nhóm học Toán
+            </div>
+            <div class="text-xs sm:text-sm font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-amber-300 mt-0.5">
+              TEAM HANDSOME MEAN
+            </div>
+            <div class="text-[11px] font-semibold text-slate-400 mt-1">
+              Cùng chinh phục đỉnh cao Toán học
+            </div>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -336,7 +453,7 @@
        1. QUẢN LÝ PHÁT NHẠC NỀN ("Thầy Nghĩa dạy Toán")
        ========================================================================= */
     const bgMusic = document.getElementById('bgMusic');
-    bgMusic.volume = 0.45; // Âm lượng 45% êm dịu
+    bgMusic.volume = 0.45;
     let isMusicPlaying = false;
 
     function updateMusicUI(playing) {
@@ -365,7 +482,6 @@
         updateMusicUI(true);
         removeAutoUnlockListeners();
       }).catch(() => {
-        // Trình duyệt chặn autoplay khi chưa chạm vào trang: đợi thao tác chạm/click đầu tiên
         updateMusicUI(false);
       });
     }
