@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đấu Trường Toán Học THCS • Thầy Bùi Đại Nghĩa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #090d24;
+      --bg-card: #131a3d;
+      --cyan-neon: #22d3ee;
+      --emerald-neon: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 25%, rgba(52, 211, 153, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.16) 0%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    .glass-panel {
+      background: rgba(19, 26, 61, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .avatar-ring {
+      background: linear-gradient(135deg, #22d3ee, #34d399, #818cf8);
+      padding: 3px;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+    }
+
+    .logo-ring {
+      background: linear-gradient(135deg, #34d399, #22d3ee);
+      padding: 2.5px;
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
+    }
+
+    .grade-card {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .grade-card:hover {
+      transform: translateY(-3px);
+    }
+    .grade-card.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(52, 211, 153, 0.16));
+      border-color: #34d399;
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.28), inset 0 0 18px rgba(34, 211, 238, 0.12);
+    }
+
+    .game-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: #22d3ee;
+      box-shadow: 0 16px 34px -10px rgba(34, 211, 238, 0.3);
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float-soft {
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen relative overflow-x-hidden">
+
+  <!-- Decorative Math Symbols Background -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden opacity-15 z-0 select-none">
+    <svg class="absolute top-24 right-8 w-64 h-64 text-cyan-400" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5">
+      <polygon points="100,20 180,160 20,160" />
+      <circle cx="100" cy="113" r="46" stroke-dasharray="4 4" />
+      <line x1="100" y1="20" x2="100" y2="160" stroke-dasharray="3 3" />
+    </svg>
+    <svg class="absolute bottom-16 left-6 w-56 h-56 text-emerald-400" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="35" y="35" width="130" height="130" rx="12" transform="rotate(12 100 100)" />
+      <path d="M30 140 Q 100 20 170 140" />
+    </svg>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#090d24]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-3">
+      <!-- Brand Title -->
+      <a href="#" onclick="chonKhoi(8); return false;" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-teal-400 to-emerald-500 p-0.5 shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition">
+          <div class="w-full h-full rounded-[14px] bg-[#090d24] flex items-center justify-center text-xl font-black text-cyan-300">
+            π
+          </div>
+        </div>
+        <div>
+          <div class="text-base sm:text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-emerald-300">
+            ĐẤU TRƯỜNG TOÁN HỌC THCS
+          </div>
+          <div class="text-[11px] sm:text-xs font-semibold text-indigo-300">
+            Hệ thống trò chơi ôn tập Toán học trực tuyến • Khối 6 – 7 – 8 – 9
+          </div>
+        </div>
+      </a>
+
+      <!-- Right Actions & Search -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 w-full lg:w-auto">
+        <button onclick="openGuideModal()" class="px-3.5 py-2 rounded-xl bg-indigo-950/90 hover:bg-indigo-900 border border-indigo-400/35 text-cyan-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>📘</span>
+          <span>Hướng Dẫn Tham Gia</span>
+        </button>
+
+        <div class="relative flex-1 sm:flex-initial sm:w-72">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+          <input id="searchInput" type="text" oninput="renderGames()" placeholder="Tìm nhanh tên bài học, chương..."
+            class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900/95 border border-cyan-500/30 focus:border-cyan-400 text-xs sm:text-sm text-white placeholder-slate-400 outline-none transition" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- HERO TEACHER & TEAM BANNER -->
+    <section class="glass-panel rounded-3xl border border-cyan-400/30 p-5 sm:p-7 mb-7 shadow-2xl shadow-cyan-950/40 relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+        <!-- Left: Teacher Portrait & Info -->
+        <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
+          <div class="avatar-ring rounded-full shrink-0">
+            <img src="images/BuiDaiNghia.jpg"
+                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Bui+Dai+Nghia&background=0f172a&color=22d3ee&size=200&bold=true';"
+                 alt="Thầy Bùi Đại Nghĩa"
+                 class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover object-top bg-slate-900" />
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-xs font-extrabold mb-2">
+              <span>🎓</span>
+              <span>GIÁO VIÊN BIÊN SOẠN &amp; GIẢNG DẠY</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              Thầy Bùi Đại Nghĩa
+            </h1>
+            <p class="text-sm sm:text-base font-semibold text-indigo-200 mt-1">
+              GV Trường <span class="text-cyan-300 font-bold">THCS Nguyễn Đình Thụ</span> • Tuy Phước, Gia Lai
+            </p>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-3 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">⚡ Học mà chơi - Chơi mà học</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300">🏆 Bảng xếp hạng trực tuyến</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="hidden lg:block w-px h-24 bg-gradient-to-b from-transparent via-cyan-400/30 to-transparent"></div>
+
+        <!-- Right: Study Group Logo -->
+        <div class="flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-slate-950/60 border border-emerald-400/30 shrink-0">
+          <div class="logo-ring rounded-full animate-float-soft">
+            <img src="images/logoinchinh.jpg"
+                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=HM&background=090d24&color=34d399&size=160&bold=true';"
+                 alt="Logo Team Handsome Mean"
+                 class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover bg-slate-950" />
+          </div>
+          <div class="text-left">
+            <div class="text-[11px] uppercase tracking-wider font-extrabold text-emerald-300">Đồng hành cùng</div>
+            <div class="text-base sm:text-lg font-black text-white leading-snug">Nhóm học Toán</div>
+            <div class="text-xs font-bold text-cyan-300">TEAM HANDSOME MEAN</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRADE SELECTOR (KHỐI 6 - 7 - 8 - 9) -->
+    <section class="mb-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <button onclick="chonKhoi(6)" id="tab-6" class="grade-card glass-panel relative rounded-2xl border-2 border-indigo-500/30 p-4 text-left">
+          <span id="badge-active-6" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
+            ĐANG CHỌN
+          </span>
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center text-2xl shrink-0">🎯</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-base sm:text-lg font-black text-white">KHỐI 6</span>
+                <span id="count-6" class="px-2 py-0.5 rounded-full bg-white/10 text-cyan-200 text-[11px] font-bold">0 bài</span>
+              </div>
+              <p class="text-xs text-indigo-300 truncate mt-0.5">Số tự nhiên, Số nguyên, Hình học</p>
+            </div>
+          </div>
+        </button>
+
+        <button onclick="chonKhoi(7)" id="tab-7" class="grade-card glass-panel relative rounded-2xl border-2 border-indigo-500/30 p-4 text-left">
+          <span id="badge-active-7" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
+            ĐANG CHỌN
+          </span>
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-2xl shrink-0">🧩</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-base sm:text-lg font-black text-white">KHỐI 7</span>
+                <span id="count-7" class="px-2 py-0.5 rounded-full bg-white/10 text-cyan-200 text-[11px] font-bold">0 bài</span>
+              </div>
+              <p class="text-xs text-indigo-300 truncate mt-0.5">Số hữu tỉ, Tam giác, Biểu thức</p>
+            </div>
+          </div>
+        </button>
+
+        <button onclick="chonKhoi(8)" id="tab-8" class="grade-card glass-panel relative rounded-2xl border-2 border-indigo-500/30 p-4 text-left">
+          <span id="badge-active-8" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
+            ĐANG CHỌN
+          </span>
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-2xl shrink-0">⚔️</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-base sm:text-lg font-black text-white">KHỐI 8</span>
+                <span id="count-8" class="px-2 py-0.5 rounded-full bg-white/10 text-cyan-200 text-[11px] font-bold">0 bài</span>
+              </div>
+              <p class="text-xs text-indigo-300 truncate mt-0.5">Đa thức, Hằng đẳng thức, Tứ giác</p>
+            </div>
+          </div>
+        </button>
+
+        <button onclick="chonKhoi(9)" id="tab-9" class="grade-card glass-panel relative rounded-2xl border-2 border-indigo-500/30 p-4 text-left">
+          <span id="badge-active-9" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
+            ĐANG CHỌN
+          </span>
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-violet-500/15 border border-violet-400/35 flex items-center justify-center text-2xl shrink-0">🚀</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-base sm:text-lg font-black text-white">KHỐI 9</span>
+                <span id="count-9" class="px-2 py-0.5 rounded-full bg-white/10 text-cyan-200 text-[11px] font-bold">0 bài</span>
+              </div>
+              <p class="text-xs text-indigo-300 truncate mt-0.5">Căn bậc hai, Phương trình, Đường tròn</p>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION HEADER -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-7 rounded-full bg-gradient-to-b from-cyan-400 to-emerald-400"></span>
+        <h2 id="gradeHeading" class="text-xl sm:text-2xl font-black uppercase tracking-wide text-white">
+          DANH SÁCH TRÒ CHƠI KHỐI 8
+        </h2>
+      </div>
+      <span id="gameCountBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-xs sm:text-sm font-extrabold">
+        🔥 0 Trò Chơi Ôn Tập
+      </span>
+    </div>
+
+    <!-- GAMES GRID -->
+    <div id="gamesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#070a1c]/90 py-5 px-4 text-center">
+    <div class="max-w-7xl mx-auto text-xs sm:text-sm text-indigo-200/80 font-medium">
+      Đấu Trường Toán Học THCS • Thiết kế &amp; giảng dạy bởi <span class="text-cyan-300 font-bold">Thầy Bùi Đại Nghĩa</span> • Trường THCS Nguyễn Đình Thụ, Tuy Phước, Gia Lai
+    </div>
+  </footer>
+
+  <!-- MODAL HƯỚNG DẪN -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel border-2 border-cyan-400/50 rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
+        <h3 class="text-lg sm:text-xl font-black text-cyan-300 flex items-center gap-2">
+          <span>📘</span> Hướng Dẫn Học Sinh Tham Gia
+        </h3>
+        <button onclick="closeGuideModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+      <ol class="space-y-3 text-sm text-indigo-100 list-decimal list-inside leading-relaxed">
+        <li>Chọn đúng thẻ <strong>Khối 6, Khối 7, Khối 8 hoặc Khối 9</strong> của em.</li>
+        <li>Nhấn nút <strong>CHƠI NGAY →</strong> tại bài học thầy giáo vừa giao.</li>
+        <li>Nhập đầy đủ <strong>Họ và tên + Lớp</strong> (ví dụ: <em>Nguyễn Văn An - 8A3</em>) để hệ thống tự động lưu điểm và xếp hạng toàn trường.</li>
+        <li>Hoàn thành lượt chơi để xem <strong>Thứ hạng hiện tại</strong> và ôn lại các câu làm sai.</li>
+      </ol>
+      <div class="mt-5 text-right">
+        <button onclick="closeGuideModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-sm">
+          Đã hiểu!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nạp danh sách bài học từ file danh-sach-game.js (nếu có) -->
+  <script src="danh-sach-game.js"></script>
+  <script>
+    // Dữ liệu mẫu mặc định nếu chưa tạo file danh-sach-game.js
+    const DEFAULT_GAMES = [
+      {
+        khoi: 8,
+        chuong: "Chương II • Hằng đẳng thức đáng nhớ",
+        tenBai: "Đại Chiến Đa Thức: 7 Hằng Đẳng Thức & Phân Tích Nhân Tử",
+        moTa: "Chinh phục 7 hằng đẳng thức đáng nhớ và các phương pháp phân tích đa thức thành nhân tử siêu tốc.",
+        duongDan: "games/k8-phan-tich-nhan-tu.html",
+        icon: "⚔️",
+        trangThai: "HOT"
+      }
+    ];
+
+    const ALL_GAMES = (typeof DANH_SACH_GAME !== 'undefined' && Array.isArray(DANH_SACH_GAME) && DANH_SACH_GAME.length > 0)
+      ? DANH_SACH_GAME
+      : DEFAULT_GAMES;
+
+    let khoiDangChon = 8;
+
+    function updateGradeCounts() {
+      [6, 7, 8, 9].forEach(k => {
+        const count = ALL_GAMES.filter(g => Number(g.khoi) === k).length;
+        const el = document.getElementById(`count-${k}`);
+        if (el) el.textContent = `${count} bài`;
+      });
+    }
+
+    function chonKhoi(khoi) {
+      khoiDangChon = khoi;
+      [6, 7, 8, 9].forEach(k => {
+        const card = document.getElementById(`tab-${k}`);
+        const badge = document.getElementById(`badge-active-${k}`);
+        if (k === khoi) {
+          card.classList.add('active');
+          badge.classList.remove('hidden');
+        } else {
+          card.classList.remove('active');
+          badge.classList.add('hidden');
+        }
+      });
+      document.getElementById('gradeHeading').textContent = `DANH SÁCH TRÒ CHƠI KHỐI ${khoi}`;
+      renderGames();
+    }
+
+    function renderGames() {
+      const container = document.getElementById('gamesContainer');
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = ALL_GAMES.filter(g => {
+        const matchKhoi = Number(g.khoi) === khoiDangChon;
+        const matchKeyword = !keyword ||
+          (g.tenBai && g.tenBai.toLowerCase().includes(keyword)) ||
+          (g.chuong && g.chuong.toLowerCase().includes(keyword)) ||
+          (g.moTa && g.moTa.toLowerCase().includes(keyword));
+        return matchKhoi && matchKeyword;
+      });
+
+      document.getElementById('gameCountBadge').textContent = `🔥 ${filtered.length} Trò Chơi Ôn Tập`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full glass-panel text-center py-14 px-4 rounded-3xl border border-indigo-500/25">
+            <div class="text-5xl mb-3">📚</div>
+            <div class="text-lg font-extrabold text-white">Chưa có trò chơi nào được cập nhật cho Khối ${khoiDangChon}</div>
+            <div class="text-xs sm:text-sm text-indigo-300 mt-1.5">Thầy Bùi Đại Nghĩa sẽ cập nhật ngay khi lớp học tới bài này nhé!</div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(game => {
+        let badgeHtml = '';
+        if (game.trangThai) {
+          const isHot = game.trangThai.toUpperCase().includes('HOT');
+          const badgeStyle = isHot
+            ? 'bg-rose-500/20 border-rose-400/50 text-rose-300'
+            : 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300';
+          badgeHtml = `<span class="px-2.5 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wide ${badgeStyle}">${game.trangThai}</span>`;
+        }
+
+        return `
+          <a href="${game.duongDan}" class="game-card glass-panel group rounded-3xl border-2 border-indigo-500/30 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-600/30 border border-cyan-400/40 flex items-center justify-center text-3xl shrink-0 group-hover:scale-105 transition">
+                  ${game.icon || '🎯'}
+                </div>
+                <div class="flex flex-col items-end gap-1.5">
+                  ${badgeHtml}
+                  <span class="text-[11px] font-bold text-cyan-300 text-right">${game.chuong || ''}</span>
+                </div>
+              </div>
+
+              <h3 class="text-lg font-black text-white group-hover:text-cyan-300 transition leading-snug mb-2">
+                ${game.tenBai}
+              </h3>
+              <p class="text-xs sm:text-sm text-indigo-200/85 leading-relaxed mb-5">
+                ${game.moTa || ''}
+              </p>
+            </div>
+
+            <div class="pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-amber-300">
+                <span>🏆</span>
+                <span>Đua Top BXH</span>
+              </div>
+              <span class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-xs sm:text-sm shadow-md group-hover:brightness-110 transition">
+                CHƠI NGAY →
+              </span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function openGuideModal() {
+      document.getElementById('guideModal').classList.remove('hidden');
+    }
+    function closeGuideModal() {
+      document.getElementById('guideModal').classList.add('hidden');
+    }
+
+    updateGradeCounts();
+    chonKhoi(8);
+  </script>
+</body>
+</html>

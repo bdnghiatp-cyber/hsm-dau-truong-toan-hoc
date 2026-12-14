@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ĐẠI CHIẾN ĐA THỨC - Ôn Tập Toán 8</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #090d24;
+      --bg-card: #131a3d;
+      --bg-card-light: #1c2554;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    input {
+      user-select: text;
+    }
+
+    .math-expr {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.015em;
+    }
+    .math-expr sup {
+      font-size: 0.65em;
+      vertical-align: super;
+      line-height: 0;
+      margin-left: 1px;
+      font-weight: 800;
+    }
+
+    .btn-arcade {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .btn-arcade:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+    .btn-arcade:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+    .btn-arcade:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .option-card {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, opacity 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.01);
+    }
+    .option-card:active:not(:disabled) {
+      transform: translateY(2px) scale(0.99);
+    }
+    .option-eliminated {
+      opacity: 0.18 !important;
+      pointer-events: none;
+      transform: scale(0.96) !important;
+      filter: grayscale(1);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-10px) rotate(-0.6deg); }
+      30% { transform: translateX(10px) rotate(0.6deg); }
+      45% { transform: translateX(-8px) rotate(-0.4deg); }
+      60% { transform: translateX(8px) rotate(0.4deg); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: screenShake 0.45s ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.85); }
+    }
+    .streak-fire {
+      animation: pulseGlow 1.2s ease-in-out infinite;
+    }
+
+    @keyframes iceShimmer {
+      0%, 100% { box-shadow: 0 0 16px rgba(56, 189, 248, 0.55); }
+      50% { box-shadow: 0 0 30px rgba(125, 211, 252, 0.95); }
+    }
+    .timer-frozen {
+      animation: iceShimmer 1.4s ease-in-out infinite;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Top Navigation / Status Bar -->
+  <header class="w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 z-20">
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Nút quay về Trang chủ (chọn bài khác) -->
+      <a href="../index.html" class="btn-arcade flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border-2 border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm shadow-md" title="Quay về trang chọn bài học">
+        <span>🏠</span>
+        <span class="hidden sm:inline">Trang chủ</span>
+      </a>
+
+      <button id="homeLogoBtn" onclick="confirmReturnHome()" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 border-2 border-cyan-300/40 group-hover:scale-105 transition">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="text-sm sm:text-base font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-amber-300 leading-tight">
+            ĐẠI CHIẾN ĐA THỨC
+          </div>
+          <div class="text-[11px] sm:text-xs font-semibold text-indigo-300">Toán 8 • Ôn Tập Siêu Tốc</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
+      <!-- Player Badge -->
+      <button id="playerBadgeBtn" onclick="openLoginModal()" class="hidden btn-arcade flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border-2 border-emerald-400/40 text-emerald-200 font-bold text-xs sm:text-sm shadow-md" title="Đổi thông tin học sinh">
+        <span>👤</span>
+        <span id="headerPlayerInfo" class="truncate max-w-[140px] sm:max-w-[200px]">Học sinh</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Đổi</span>
+      </button>
+
+      <!-- Leaderboard Quick Button -->
+      <button onclick="openLeaderboard()" class="btn-arcade flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border-2 border-amber-400/50 text-amber-200 font-bold text-xs sm:text-sm shadow-md">
+        <span>🏆</span>
+        <span class="hidden sm:inline">Bảng Xếp Hạng</span>
+        <span class="sm:hidden">BXH</span>
+      </button>
+
+      <!-- Handbook Quick Button -->
+      <button onclick="openHandbook()" class="btn-arcade flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-indigo-900/80 hover:bg-indigo-800 border-2 border-indigo-400/40 text-cyan-200 font-bold text-xs sm:text-sm shadow-md">
+        <span>📘</span>
+        <span class="hidden sm:inline">Sổ Tay 7 HĐT</span>
+        <span class="sm:hidden">7 HĐT</span>
+      </button>
+
+      <!-- Sound Mute/Unmute Toggle -->
+      <button id="soundToggleBtn" onclick="toggleSound()" class="btn-arcade flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-800/90 hover:bg-slate-700 border-2 border-slate-500/40 text-amber-300 text-lg shadow-md" title="Bật/Tắt âm thanh">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="appContainer" class="flex-1 w-full max-w-6xl mx-auto px-4 py-3 sm:py-5 flex flex-col justify-center">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="startScreen" class="animate-pop flex flex-col items-center text-center">
+      <div class="relative mb-5 sm:mb-7">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 font-bold text-xs sm:text-sm mb-3 tracking-wide">
+          ⚡ GAMESHOW TOÁN HỌC LỚP 8 ⚡
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div class="animate-float w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 p-1 shadow-2xl shadow-orange-500/30">
+            <div class="w-full h-full rounded-[20px] bg-slate-900/90 flex items-center justify-center">
+              <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="26" fill="url(#gradMascot)" opacity="0.2"/>
+                <path d="M18 22L28 42M28 22L18 42" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                <text x="32" y="29" fill="#fbbf24" font-size="16" font-weight="900" font-family="sans-serif">2</text>
+                <path d="M36 38H50M43 31V45" stroke="#34d399" stroke-width="4.5" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="gradMascot" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#22d3ee"/>
+                    <stop offset="1" stop-color="#f59e0b"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <div class="text-center sm:text-left">
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-amber-300 drop-shadow-sm">
+              ĐẠI CHIẾN ĐA THỨC
+            </h1>
+            <p class="text-indigo-200 text-sm sm:text-lg font-medium mt-1.5 max-w-xl">
+              Chinh phục <span class="text-cyan-300 font-bold">7 Hằng Đẳng Thức Đáng Nhớ</span> &amp; <span class="text-emerald-300 font-bold">Phân Tích Đa Thức Thành Nhân Tử</span>!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Game Mode Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 w-full max-w-5xl mb-6">
+        <button onclick="startGame('identities')" class="btn-arcade text-left group relative overflow-hidden rounded-3xl bg-gradient-to-b from-indigo-900/90 to-slate-900/95 border-2 border-cyan-400/50 hover:border-cyan-300 p-5 sm:p-6 shadow-xl shadow-cyan-950/50 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-2xl">✨</span>
+              <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-extrabold">25 GIÂY / CÂU</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white group-hover:text-cyan-300 transition mb-2">
+              7 Hằng Đẳng Thức
+            </h2>
+            <p class="text-indigo-200/90 text-sm leading-relaxed mb-4">
+              Khai triển, thu gọn, tính nhanh và tìm hạng tử còn thiếu siêu tốc.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+            <div class="text-xs font-bold text-slate-300">
+              🏆 Kỷ lục cá nhân: <span id="best-identities" class="text-amber-300 text-sm">0</span>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs sm:text-sm shadow-md">
+              CHƠI NGAY →
+            </span>
+          </div>
+        </button>
+
+        <button onclick="startGame('factoring')" class="btn-arcade text-left group relative overflow-hidden rounded-3xl bg-gradient-to-b from-indigo-900/90 to-slate-900/95 border-2 border-emerald-400/50 hover:border-emerald-300 p-5 sm:p-6 shadow-xl shadow-emerald-950/50 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-2xl">🧩</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">25 GIÂY / CÂU</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white group-hover:text-emerald-300 transition mb-2">
+              Phân Tích Nhân Tử
+            </h2>
+            <p class="text-indigo-200/90 text-sm leading-relaxed mb-4">
+              Đặt nhân tử chung, dùng hằng đẳng thức, nhóm hạng tử &amp; phối hợp nhiều phương pháp.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+            <div class="text-xs font-bold text-slate-300">
+              🏆 Kỷ lục cá nhân: <span id="best-factoring" class="text-amber-300 text-sm">0</span>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs sm:text-sm shadow-md">
+              CHƠI NGAY →
+            </span>
+          </div>
+        </button>
+
+        <button onclick="startGame('challenge')" class="btn-arcade text-left group relative overflow-hidden rounded-3xl bg-gradient-to-b from-purple-900/80 to-slate-900/95 border-2 border-amber-400/60 hover:border-amber-300 p-5 sm:p-6 shadow-xl shadow-amber-950/40 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl">🔥</span>
+              <span class="px-3 py-1 rounded-full bg-amber-500/25 text-amber-300 text-xs font-extrabold">20 GIÂY • x1.25 ĐIỂM</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white group-hover:text-amber-300 transition mb-2">
+              Siêu Thử Thách
+            </h2>
+            <p class="text-indigo-200/90 text-sm leading-relaxed mb-4">
+              Tổng hợp cả 2 chủ đề! Tốc độ cao hơn, điểm thưởng lớn hơn cho cao thủ.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+            <div class="text-xs font-bold text-slate-300">
+              🏆 Kỷ lục cá nhân: <span id="best-challenge" class="text-amber-300 text-sm">0</span>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-xs sm:text-sm shadow-md">
+              CHIẾN NGAY →
+            </span>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold text-indigo-200">
+        <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">🎯 10 câu ngẫu nhiên / lượt</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">🔥 Chuỗi Combo lên tới x3 điểm</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">⌨️ Hỗ trợ phím tắt 1–4 hoặc A–D</span>
+      </div>
+    </section>
+
+    <!-- ==================== 2. GAMEPLAY SCREEN ==================== -->
+    <section id="gameScreen" class="hidden flex-col gap-4 w-full max-w-5xl mx-auto">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 items-center bg-slate-900/80 border-2 border-indigo-500/30 rounded-2xl p-3 sm:p-4 shadow-lg">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center font-black text-cyan-300 text-sm sm:text-base">
+            <span id="hudQIndex">1</span>/10
+          </div>
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-indigo-300 font-bold">Chế độ</div>
+            <div id="hudModeName" class="text-xs sm:text-sm font-extrabold text-white truncate max-w-[130px] sm:max-w-none">7 Hằng Đẳng Thức</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-end sm:items-center">
+          <div class="text-[11px] uppercase tracking-wider text-indigo-300 font-bold">Điểm số</div>
+          <div id="hudScore" class="text-xl sm:text-2xl font-black text-amber-300 tabular-nums">0</div>
+        </div>
+
+        <div class="flex items-center justify-start sm:justify-center">
+          <div id="hudStreakBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600/50 text-slate-300 font-extrabold text-xs sm:text-sm transition-all">
+            <span>🔥</span>
+            <span id="hudStreakText">Combo: 0</span>
+            <span id="hudMultiplier" class="hidden ml-1 px-1.5 py-0.5 rounded-md bg-amber-400 text-slate-950 text-xs font-black">x1.5</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2">
+          <div id="hudTimerBox" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-800 border-2 border-cyan-400/40 font-black text-base sm:text-lg text-cyan-300 tabular-nums transition-all">
+            <span id="hudTimerIcon">⏱️</span>
+            <span id="hudTimerText">25s</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full h-3 bg-slate-800/90 rounded-full overflow-hidden border border-white/10">
+        <div id="timerBar" class="h-full w-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-100 ease-linear rounded-full"></div>
+      </div>
+
+      <div id="questionCard" class="relative rounded-3xl bg-gradient-to-b from-indigo-950/95 to-slate-900/95 border-2 border-indigo-400/40 p-5 sm:p-8 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-extrabold">
+            7 Hằng Đẳng Thức
+          </span>
+          <div class="flex items-center gap-2">
+            <button id="pwr5050" onclick="usePowerup('5050')" class="btn-arcade flex items-center gap-1 px-3 py-1.5 rounded-xl bg-violet-600/90 hover:bg-violet-500 border border-violet-300/40 text-white font-extrabold text-xs sm:text-sm shadow">
+              <span>✂️</span> 50/50
+            </button>
+            <button id="pwrHint" onclick="usePowerup('hint')" class="btn-arcade flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500/90 hover:bg-amber-400 border border-amber-200/40 text-slate-950 font-extrabold text-xs sm:text-sm shadow">
+              <span>💡</span> Gợi ý
+            </button>
+            <button id="pwrFreeze" onclick="usePowerup('freeze')" class="btn-arcade flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-500/90 hover:bg-sky-400 border border-sky-200/40 text-slate-950 font-extrabold text-xs sm:text-sm shadow">
+              <span>❄️</span> Đóng băng
+            </button>
+          </div>
+        </div>
+
+        <div id="qPrompt" class="text-lg sm:text-2xl font-bold text-indigo-100 mb-2">
+          Khai triển hằng đẳng thức sau:
+        </div>
+        <div id="qExpression" class="math-expr text-2xl sm:text-4xl md:text-5xl font-black text-white py-3 sm:py-4 text-center bg-slate-950/50 rounded-2xl border border-white/10 tracking-wide">
+          (x + 3)<sup>2</sup>
+        </div>
+
+        <div id="hintBox" class="hidden mt-4 p-3.5 sm:p-4 rounded-2xl bg-amber-500/15 border-2 border-amber-400/50 text-amber-200 text-sm sm:text-base font-semibold flex items-start gap-2.5 animate-pop">
+          <span class="text-xl leading-none">💡</span>
+          <div id="hintText" class="math-expr"></div>
+        </div>
+      </div>
+
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4"></div>
+
+      <div id="feedbackPanel" class="hidden rounded-3xl p-5 sm:p-6 border-2 shadow-2xl animate-pop">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex-1">
+            <div id="feedbackTitle" class="text-xl sm:text-2xl font-black mb-1.5 flex items-center gap-2"></div>
+            <div class="text-xs sm:text-sm uppercase tracking-wider font-bold text-slate-300 mb-1">Lời giải chi tiết:</div>
+            <div id="feedbackExplanation" class="math-expr text-base sm:text-xl font-bold text-white bg-slate-950/50 px-4 py-2.5 rounded-xl border border-white/10"></div>
+          </div>
+          <button id="nextQuestionBtn" onclick="nextQuestion()" class="btn-arcade shrink-0 px-6 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-base sm:text-lg shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2">
+            <span>Câu tiếp theo</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. END SCREEN ==================== -->
+    <section id="endScreen" class="hidden flex-col items-center text-center max-w-4xl mx-auto w-full animate-pop">
+      <div class="w-full rounded-3xl bg-gradient-to-b from-indigo-900/90 to-slate-900/95 border-2 border-amber-400/50 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div id="newRecordBadge" class="hidden inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-xs sm:text-sm mb-3 shadow-lg">
+          🏆 KỶ LỤC CÁ NHÂN MỚI!
+        </div>
+
+        <div id="rankEmoji" class="text-6xl sm:text-7xl mb-2 animate-float">🏆</div>
+        <div class="text-xs sm:text-sm uppercase tracking-widest font-extrabold text-cyan-300 mb-1">DANH HIỆU ĐẠT ĐƯỢC</div>
+        <h2 id="rankTitle" class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-white to-cyan-300 mb-2">
+          Bậc Thầy Đại Số
+        </h2>
+
+        <!-- Thông báo kết quả & Thứ hạng trực tuyến -->
+        <div id="endPlayerSummary" class="text-sm sm:text-base font-bold text-emerald-300 mb-6 flex flex-wrap items-center justify-center gap-2">
+          👤 Đang cập nhật thứ hạng...
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 mb-7">
+          <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4">
+            <div class="text-xs sm:text-sm font-bold text-indigo-300 mb-1">Tổng điểm</div>
+            <div id="endScore" class="text-2xl sm:text-4xl font-black text-amber-300 tabular-nums">0</div>
+          </div>
+          <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4">
+            <div class="text-xs sm:text-sm font-bold text-indigo-300 mb-1">Chính xác</div>
+            <div id="endAccuracy" class="text-2xl sm:text-4xl font-black text-emerald-400 tabular-nums">0%</div>
+          </div>
+          <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4">
+            <div class="text-xs sm:text-sm font-bold text-indigo-300 mb-1">Combo tối đa</div>
+            <div id="endMaxStreak" class="text-2xl sm:text-4xl font-black text-rose-400 tabular-nums">0</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <button onclick="replayCurrentMode()" class="btn-arcade px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black text-base sm:text-lg shadow-lg">
+            🔄 Chơi lại
+          </button>
+          <button onclick="openLeaderboard()" class="btn-arcade px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-base sm:text-lg shadow-lg">
+            🏆 Bảng Xếp Hạng
+          </button>
+          <button onclick="returnToStart()" class="btn-arcade px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-400/50 text-white font-black text-base sm:text-lg shadow-lg">
+            🎮 Đổi chế độ
+          </button>
+          <button id="reviewMissedBtn" onclick="openMissedModal()" class="btn-arcade px-6 py-3.5 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border-2 border-rose-400/50 text-rose-200 font-black text-base sm:text-lg shadow-lg">
+            📝 Xem lại câu sai (<span id="missedCountText">0</span>)
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: ĐĂNG NHẬP HỌC SINH ==================== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-cyan-400/50 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-pop">
+      <div class="text-center mb-5">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-3xl shadow-lg">
+          🎓
+        </div>
+        <h3 class="text-2xl font-black text-white">Đăng Nhập Học Sinh</h3>
+        <p class="text-sm text-indigo-300 mt-1">Nhập họ tên và lớp để ghi danh lên Bảng xếp hạng</p>
+      </div>
+      <form id="loginForm" onsubmit="submitLogin(event)" class="space-y-4">
+        <div>
+          <label for="inputFullName" class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1.5">Họ và tên *</label>
+          <input id="inputFullName" type="text" required maxlength="40" placeholder="Ví dụ: Nguyễn Văn An"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border-2 border-indigo-500/40 focus:border-cyan-400 text-white font-semibold outline-none transition" />
+        </div>
+        <div>
+          <label for="inputClassName" class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1.5">Lớp *</label>
+          <input id="inputClassName" type="text" required maxlength="15" placeholder="Ví dụ: 8A1"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border-2 border-indigo-500/40 focus:border-cyan-400 text-white font-semibold outline-none transition" />
+        </div>
+        <div id="loginError" class="hidden text-xs font-bold text-rose-400">Vui lòng nhập đầy đủ Họ tên và Lớp!</div>
+        <div class="flex gap-3 pt-2">
+          <button id="cancelLoginBtn" type="button" onclick="closeLoginModal()" class="hidden flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">
+            Hủy
+          </button>
+          <button type="submit" class="btn-arcade flex-1 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-base shadow-lg">
+            Vào Chơi Ngay →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BẢNG XẾP HẠNG ==================== -->
+  <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-400/50 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl animate-pop">
+      <div class="flex items-center justify-between p-5 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🏆</span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-amber-300 leading-tight">Bảng Xếp Hạng Trực Tuyến</h3>
+            <div id="lbSyncStatus" class="text-xs font-semibold text-indigo-300">Top 100 thành tích cao nhất</div>
+          </div>
+        </div>
+        <button onclick="closeLeaderboard()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black text-lg flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="px-5 pt-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setLeaderboardFilter('all')" id="lbTab-all" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-slate-950">Tất cả</button>
+          <button onclick="setLeaderboardFilter('identities')" id="lbTab-identities" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700">7 Hằng Đẳng Thức</button>
+          <button onclick="setLeaderboardFilter('factoring')" id="lbTab-factoring" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700">Phân Tích Nhân Tử</button>
+          <button onclick="setLeaderboardFilter('challenge')" id="lbTab-challenge" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700">Siêu Thử Thách</button>
+        </div>
+        <button onclick="refreshOnlineLeaderboard()" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold">
+          🔄 Làm mới
+        </button>
+      </div>
+
+      <div id="leaderboardBody" class="p-5 overflow-y-auto flex-1">
+        <!-- Table rendered by JS -->
+      </div>
+
+      <div class="p-4 border-t border-white/10 flex items-center justify-between gap-3">
+        <span class="text-xs text-slate-400 font-medium">💡 Bảng xếp hạng cập nhật tự động sau mỗi lượt chơi</span>
+        <button onclick="closeLeaderboard()" class="btn-arcade px-6 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SỔ TAY 7 HẰNG ĐẲNG THỨC ==================== -->
+  <div id="handbookModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-cyan-400/50 rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl animate-pop">
+      <div class="flex items-center justify-between p-5 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📘</span>
+          <h3 class="text-xl sm:text-2xl font-black text-cyan-300">Sổ Tay 7 Hằng Đẳng Thức Đáng Nhớ</h3>
+        </div>
+        <button onclick="closeHandbook()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black text-lg flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3 text-left">
+        <div class="p-3.5 rounded-2xl bg-indigo-950/70 border border-indigo-500/30">
+          <div class="text-xs font-bold text-cyan-300 mb-1">1. Bình phương của một tổng</div>
+          <div class="math-expr text-lg sm:text-xl font-black text-white">(A + B)<sup>2</sup> = A<sup>2</sup> + 2AB + B<sup>2</sup></div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-950/70 border border-indigo-500/30">
+          <div class="text-xs font-bold text-cyan-300 mb-1">2. Bình phương của một hiệu</div>
+          <div class="math-expr text-lg sm:text-xl font-black text-white">(A − B)<sup>2</sup> = A<sup>2</sup> − 2AB + B<sup>2</sup></div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-950/70 border border-indigo-500/30">
+          <div class="text-xs font-bold text-emerald-300 mb-1">3. Hiệu hai bình phương</div>
+          <div class="math-expr text-lg sm:text-xl font-black text-white">A<sup>2</sup> − B<sup>2</sup> = (A − B)(A + B)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-950/70 border border-indigo-500/30">
+          <div class="text-xs font-bold text-amber-300 mb-1">4. Lập phương của một tổng</div>
+          <div class="math-expr text-lg sm:text-xl font-black text-white">(A + B)<sup>3</sup> = A<sup>3</sup> + 3A<sup>2</sup>B + 3AB<sup>2</sup> + B<sup>3</sup></div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-950/70 border border-indigo-500/30">
+          <div class="text-xs font-bold text-amber-300 mb-1">5. Lập phương của một hiệu</div>
+          <div class="math-expr text-lg sm:text-xl font-black text-white">(A − B)<sup>3</sup> = A<sup>3</sup> − 3A<sup>2</sup>B + 3AB<sup>2</sup> − B<sup>3</sup></div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-950/70 border border-indigo-500/30">
+          <div class="text-xs font-bold text-rose-300 mb-1">6. Tổng hai lập phương</div>
+          <div class="math-expr text-lg sm:text-xl font-black text-white">A<sup>3</sup> + B<sup>3</sup> = (A + B)(A<sup>2</sup> − AB + B<sup>2</sup>)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-950/70 border border-indigo-500/30">
+          <div class="text-xs font-bold text-rose-300 mb-1">7. Hiệu hai lập phương</div>
+          <div class="math-expr text-lg sm:text-xl font-black text-white">A<sup>3</sup> − B<sup>3</sup> = (A − B)(A<sup>2</sup> + AB + B<sup>2</sup>)</div>
+        </div>
+      </div>
+      <div class="p-4 border-t border-white/10 text-right">
+        <button onclick="closeHandbook()" class="btn-arcade px-6 py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-black">Đã nhớ! Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: XEM LẠI CÂU SAI ==================== -->
+  <div id="missedModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-rose-400/50 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl animate-pop">
+      <div class="flex items-center justify-between p-5 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📝</span>
+          <h3 class="text-xl sm:text-2xl font-black text-rose-300">Ôn Lại Các Câu Chưa Đúng</h3>
+        </div>
+        <button onclick="closeMissedModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black text-lg flex items-center justify-center">✕</button>
+      </div>
+      <div id="missedList" class="p-5 overflow-y-auto space-y-4 text-left"></div>
+      <div class="p-4 border-t border-white/10 text-right">
+        <button onclick="closeMissedModal()" class="btn-arcade px-6 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-black">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. QUESTION BANK
+       ========================================================================= */
+    const QUESTIONS_IDENTITIES = [
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Khai triển biểu thức sau:",
+        expr: "(x + 3)<sup>2</sup>",
+        options: ["x<sup>2</sup> + 6x + 9", "x<sup>2</sup> + 3x + 9", "x<sup>2</sup> + 6x + 6", "x<sup>2</sup> + 9"],
+        correct: 0,
+        hint: "Dùng HĐT 1: (A + B)<sup>2</sup> = A<sup>2</sup> + 2AB + B<sup>2</sup> với A = x, B = 3.",
+        explanation: "(x + 3)<sup>2</sup> = x<sup>2</sup> + 2 · x · 3 + 3<sup>2</sup> = x<sup>2</sup> + 6x + 9"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Khai triển biểu thức sau:",
+        expr: "(2x − 1)<sup>2</sup>",
+        options: ["4x<sup>2</sup> − 4x + 1", "2x<sup>2</sup> − 4x + 1", "4x<sup>2</sup> − 2x + 1", "4x<sup>2</sup> − 1"],
+        correct: 0,
+        hint: "Dùng HĐT 2: (A − B)<sup>2</sup> = A<sup>2</sup> − 2AB + B<sup>2</sup> với A = 2x, B = 1.",
+        explanation: "(2x − 1)<sup>2</sup> = (2x)<sup>2</sup> − 2 · 2x · 1 + 1<sup>2</sup> = 4x<sup>2</sup> − 4x + 1"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Khai triển biểu thức sau:",
+        expr: "(x + 2)<sup>3</sup>",
+        options: ["x<sup>3</sup> + 6x<sup>2</sup> + 12x + 8", "x<sup>3</sup> + 6x<sup>2</sup> + 6x + 8", "x<sup>3</sup> + 2x<sup>2</sup> + 4x + 8", "x<sup>3</sup> + 8"],
+        correct: 0,
+        hint: "Dùng HĐT 4: (A + B)<sup>3</sup> = A<sup>3</sup> + 3A<sup>2</sup>B + 3AB<sup>2</sup> + B<sup>3</sup> với A = x, B = 2.",
+        explanation: "(x + 2)<sup>3</sup> = x<sup>3</sup> + 3x<sup>2</sup>·2 + 3x·2<sup>2</sup> + 2<sup>3</sup> = x<sup>3</sup> + 6x<sup>2</sup> + 12x + 8"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Khai triển biểu thức sau:",
+        expr: "(x − 1)<sup>3</sup>",
+        options: ["x<sup>3</sup> − 3x<sup>2</sup> + 3x − 1", "x<sup>3</sup> − 3x<sup>2</sup> − 3x − 1", "x<sup>3</sup> − x<sup>2</sup> + x − 1", "x<sup>3</sup> − 1"],
+        correct: 0,
+        hint: "Dùng HĐT 5: (A − B)<sup>3</sup> = A<sup>3</sup> − 3A<sup>2</sup>B + 3AB<sup>2</sup> − B<sup>3</sup> (dấu đan xen + − + −).",
+        explanation: "(x − 1)<sup>3</sup> = x<sup>3</sup> − 3x<sup>2</sup>·1 + 3x·1<sup>2</sup> − 1<sup>3</sup> = x<sup>3</sup> − 3x<sup>2</sup> + 3x − 1"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Thu gọn tích sau bằng hằng đẳng thức:",
+        expr: "(x − 5)(x + 5)",
+        options: ["x<sup>2</sup> − 25", "x<sup>2</sup> + 25", "x<sup>2</sup> − 10x + 25", "x<sup>2</sup> − 10"],
+        correct: 0,
+        hint: "Dùng HĐT 3: (A − B)(A + B) = A<sup>2</sup> − B<sup>2</sup>.",
+        explanation: "(x − 5)(x + 5) = x<sup>2</sup> − 5<sup>2</sup> = x<sup>2</sup> − 25"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Thu gọn tích sau bằng hằng đẳng thức:",
+        expr: "(2x − 3y)(2x + 3y)",
+        options: ["4x<sup>2</sup> − 9y<sup>2</sup>", "2x<sup>2</sup> − 3y<sup>2</sup>", "4x<sup>2</sup> + 9y<sup>2</sup>", "4x<sup>2</sup> − 6xy + 9y<sup>2</sup>"],
+        correct: 0,
+        hint: "Dùng HĐT 3 với A = 2x và B = 3y. Chú ý bình phương cả hệ số!",
+        explanation: "(2x − 3y)(2x + 3y) = (2x)<sup>2</sup> − (3y)<sup>2</sup> = 4x<sup>2</sup> − 9y<sup>2</sup>"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Thu gọn biểu thức sau:",
+        expr: "(x + 2)(x<sup>2</sup> − 2x + 4)",
+        options: ["x<sup>3</sup> + 8", "x<sup>3</sup> − 8", "(x + 2)<sup>3</sup>", "x<sup>3</sup> + 4"],
+        correct: 0,
+        hint: "Nhận dạng HĐT 6: (A + B)(A<sup>2</sup> − AB + B<sup>2</sup>) = A<sup>3</sup> + B<sup>3</sup>.",
+        explanation: "(x + 2)(x<sup>2</sup> − 2x + 4) = x<sup>3</sup> + 2<sup>3</sup> = x<sup>3</sup> + 8"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Thu gọn biểu thức sau:",
+        expr: "(x − 3)(x<sup>2</sup> + 3x + 9)",
+        options: ["x<sup>3</sup> − 27", "x<sup>3</sup> + 27", "(x − 3)<sup>3</sup>", "x<sup>3</sup> − 9"],
+        correct: 0,
+        hint: "Nhận dạng HĐT 7: (A − B)(A<sup>2</sup> + AB + B<sup>2</sup>) = A<sup>3</sup> − B<sup>3</sup>.",
+        explanation: "(x − 3)(x<sup>2</sup> + 3x + 9) = x<sup>3</sup> − 3<sup>3</sup> = x<sup>3</sup> − 27"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Tìm số thích hợp điền vào chỗ trống (...):",
+        expr: "x<sup>2</sup> + 6x + ... = (x + 3)<sup>2</sup>",
+        options: ["9", "3", "6", "12"],
+        correct: 0,
+        hint: "Hạng tử còn thiếu chính là B<sup>2</sup> với B = 3.",
+        explanation: "(x + 3)<sup>2</sup> = x<sup>2</sup> + 6x + 3<sup>2</sup> = x<sup>2</sup> + 6x + 9"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Tìm đơn thức thích hợp điền vào chỗ trống (...):",
+        expr: "4x<sup>2</sup> − ... + 9 = (2x − 3)<sup>2</sup>",
+        options: ["12x", "6x", "24x", "12x<sup>2</sup>"],
+        correct: 0,
+        hint: "Hạng tử ở giữa là 2AB với A = 2x và B = 3.",
+        explanation: "(2x − 3)<sup>2</sup> = (2x)<sup>2</sup> − 2 · 2x · 3 + 3<sup>2</sup> = 4x<sup>2</sup> − 12x + 9"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Tính nhanh bằng hằng đẳng thức:",
+        expr: "101<sup>2</sup>",
+        options: ["10 201", "10 101", "10 001", "10 401"],
+        correct: 0,
+        hint: "Viết 101<sup>2</sup> = (100 + 1)<sup>2</sup> rồi áp dụng HĐT 1.",
+        explanation: "101<sup>2</sup> = (100 + 1)<sup>2</sup> = 10 000 + 200 + 1 = 10 201"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Tính nhanh bằng hằng đẳng thức:",
+        expr: "99<sup>2</sup>",
+        options: ["9 801", "9 901", "9 899", "9 601"],
+        correct: 0,
+        hint: "Viết 99<sup>2</sup> = (100 − 1)<sup>2</sup> rồi áp dụng HĐT 2.",
+        explanation: "99<sup>2</sup> = (100 − 1)<sup>2</sup> = 10 000 − 200 + 1 = 9 801"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Tính nhanh giá trị biểu thức:",
+        expr: "52<sup>2</sup> − 48<sup>2</sup>",
+        options: ["400", "200", "40", "16"],
+        correct: 0,
+        hint: "Dùng HĐT 3: A<sup>2</sup> − B<sup>2</sup> = (A − B)(A + B).",
+        explanation: "52<sup>2</sup> − 48<sup>2</sup> = (52 − 48)(52 + 48) = 4 · 100 = 400"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Viết biểu thức sau dưới dạng bình phương của một hiệu:",
+        expr: "x<sup>2</sup> − 10x + 25",
+        options: ["(x − 5)<sup>2</sup>", "(x + 5)<sup>2</sup>", "(x − 25)<sup>2</sup>", "(x − 10)<sup>2</sup>"],
+        correct: 0,
+        hint: "Nhận xét 10x = 2 · x · 5 và 25 = 5<sup>2</sup>.",
+        explanation: "x<sup>2</sup> − 10x + 25 = x<sup>2</sup> − 2 · x · 5 + 5<sup>2</sup> = (x − 5)<sup>2</sup>"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Khai triển biểu thức sau:",
+        expr: "(3x + 2y)<sup>2</sup>",
+        options: ["9x<sup>2</sup> + 12xy + 4y<sup>2</sup>", "9x<sup>2</sup> + 6xy + 4y<sup>2</sup>", "3x<sup>2</sup> + 12xy + 2y<sup>2</sup>", "9x<sup>2</sup> + 4y<sup>2</sup>"],
+        correct: 0,
+        hint: "Dùng HĐT 1 với A = 3x, B = 2y. Chú ý 2AB = 2 · 3x · 2y.",
+        explanation: "(3x + 2y)<sup>2</sup> = (3x)<sup>2</sup> + 2 · 3x · 2y + (2y)<sup>2</sup> = 9x<sup>2</sup> + 12xy + 4y<sup>2</sup>"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Rút gọn biểu thức sau:",
+        expr: "(x + 1)<sup>2</sup> − (x − 1)<sup>2</sup>",
+        options: ["4x", "2x", "2x<sup>2</sup> + 2", "0"],
+        correct: 0,
+        hint: "Khai triển từng bình phương rồi trừ, hoặc dùng HĐT A<sup>2</sup> − B<sup>2</sup>.",
+        explanation: "(x + 1)<sup>2</sup> − (x − 1)<sup>2</sup> = (x<sup>2</sup> + 2x + 1) − (x<sup>2</sup> − 2x + 1) = 4x"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Viết biểu thức sau dưới dạng lập phương của một hiệu:",
+        expr: "x<sup>3</sup> − 6x<sup>2</sup> + 12x − 8",
+        options: ["(x − 2)<sup>3</sup>", "(x + 2)<sup>3</sup>", "(x − 4)<sup>3</sup>", "(x − 8)<sup>3</sup>"],
+        correct: 0,
+        hint: "Chú ý 8 = 2<sup>3</sup> và các dấu đan xen + − + −.",
+        explanation: "x<sup>3</sup> − 6x<sup>2</sup> + 12x − 8 = x<sup>3</sup> − 3x<sup>2</sup>·2 + 3x·2<sup>2</sup> − 2<sup>3</sup> = (x − 2)<sup>3</sup>"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Viết biểu thức sau dưới dạng tích (Tổng hai lập phương):",
+        expr: "8x<sup>3</sup> + 1",
+        options: ["(2x + 1)(4x<sup>2</sup> − 2x + 1)", "(2x + 1)(4x<sup>2</sup> + 2x + 1)", "(2x − 1)(4x<sup>2</sup> + 2x + 1)", "(2x + 1)(2x<sup>2</sup> − 2x + 1)"],
+        correct: 0,
+        hint: "Viết 8x<sup>3</sup> + 1 = (2x)<sup>3</sup> + 1<sup>3</sup> rồi dùng HĐT 6.",
+        explanation: "8x<sup>3</sup> + 1 = (2x)<sup>3</sup> + 1<sup>3</sup> = (2x + 1)(4x<sup>2</sup> − 2x + 1)"
+      }
+    ];
+
+    const QUESTIONS_FACTORING = [
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "3x<sup>2</sup> − 6x",
+        options: ["3x(x − 2)", "3x(x − 6)", "3(x<sup>2</sup> − 2x)", "x(3x − 6)"],
+        correct: 0,
+        hint: "Dùng phương pháp đặt nhân tử chung lớn nhất là 3x.",
+        explanation: "3x<sup>2</sup> − 6x = 3x · x − 3x · 2 = 3x(x − 2)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "5x(x − 1) − 3(x − 1)",
+        options: ["(x − 1)(5x − 3)", "(x − 1)(5x + 3)", "(x + 1)(5x − 3)", "2x(x − 1)"],
+        correct: 0,
+        hint: "Đặt nhân tử chung là (x − 1).",
+        explanation: "5x(x − 1) − 3(x − 1) = (x − 1)(5x − 3)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "2x(x − y) + 4(y − x)",
+        options: ["2(x − y)(x − 2)", "2(x − y)(x + 2)", "(x − y)(2x + 4)", "2(y − x)(x − 2)"],
+        correct: 0,
+        hint: "Đổi dấu: 4(y − x) = −4(x − y), sau đó đặt nhân tử chung.",
+        explanation: "2x(x − y) + 4(y − x) = 2x(x − y) − 4(x − y) = (x − y)(2x − 4) = 2(x − y)(x − 2)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>2</sup> − 16",
+        options: ["(x − 4)(x + 4)", "(x − 4)<sup>2</sup>", "(x − 8)(x + 8)", "(x − 16)(x + 1)"],
+        correct: 0,
+        hint: "Dùng HĐT hiệu hai bình phương: x<sup>2</sup> − 4<sup>2</sup>.",
+        explanation: "x<sup>2</sup> − 16 = x<sup>2</sup> − 4<sup>2</sup> = (x − 4)(x + 4)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "4x<sup>2</sup> − 9y<sup>2</sup>",
+        options: ["(2x − 3y)(2x + 3y)", "(4x − 9y)(4x + 9y)", "(2x − 3y)<sup>2</sup>", "(2x − 9y)(2x + 9y)"],
+        correct: 0,
+        hint: "Viết dưới dạng (2x)<sup>2</sup> − (3y)<sup>2</sup> rồi dùng HĐT 3.",
+        explanation: "4x<sup>2</sup> − 9y<sup>2</sup> = (2x)<sup>2</sup> − (3y)<sup>2</sup> = (2x − 3y)(2x + 3y)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>2</sup> + 8x + 16",
+        options: ["(x + 4)<sup>2</sup>", "(x − 4)<sup>2</sup>", "(x + 8)<sup>2</sup>", "(x + 4)(x − 4)"],
+        correct: 0,
+        hint: "Dùng HĐT bình phương của một tổng với A = x, B = 4.",
+        explanation: "x<sup>2</sup> + 8x + 16 = x<sup>2</sup> + 2 · x · 4 + 4<sup>2</sup> = (x + 4)<sup>2</sup>"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>3</sup> − 27",
+        options: ["(x − 3)(x<sup>2</sup> + 3x + 9)", "(x − 3)(x<sup>2</sup> − 3x + 9)", "(x + 3)(x<sup>2</sup> − 3x + 9)", "(x − 3)<sup>3</sup>"],
+        correct: 0,
+        hint: "Viết x<sup>3</sup> − 27 = x<sup>3</sup> − 3<sup>3</sup> rồi dùng HĐT 7.",
+        explanation: "x<sup>3</sup> − 27 = x<sup>3</sup> − 3<sup>3</sup> = (x − 3)(x<sup>2</sup> + 3x + 9)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "(x + 1)<sup>2</sup> − 4",
+        options: ["(x − 1)(x + 3)", "(x − 3)(x + 5)", "(x + 1)(x − 3)", "(x − 1)(x + 5)"],
+        correct: 0,
+        hint: "Viết 4 = 2<sup>2</sup> rồi dùng HĐT A<sup>2</sup> − B<sup>2</sup> với A = x + 1, B = 2.",
+        explanation: "(x + 1)<sup>2</sup> − 4 = (x + 1)<sup>2</sup> − 2<sup>2</sup> = (x + 1 − 2)(x + 1 + 2) = (x − 1)(x + 3)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>2</sup> + xy + 2x + 2y",
+        options: ["(x + y)(x + 2)", "(x + y)(x − 2)", "(x − y)(x + 2)", "(x + 2y)(x + 1)"],
+        correct: 0,
+        hint: "Nhóm 2 hạng tử đầu và 2 hạng tử cuối: (x<sup>2</sup> + xy) + (2x + 2y).",
+        explanation: "x<sup>2</sup> + xy + 2x + 2y = x(x + y) + 2(x + y) = (x + y)(x + 2)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>2</sup> − y<sup>2</sup> + 5x − 5y",
+        options: ["(x − y)(x + y + 5)", "(x + y)(x − y + 5)", "(x − y)(x + y − 5)", "(x − y)(x − y + 5)"],
+        correct: 0,
+        hint: "Nhóm (x<sup>2</sup> − y<sup>2</sup>) + (5x − 5y) để xuất hiện nhân tử chung (x − y).",
+        explanation: "x<sup>2</sup> − y<sup>2</sup> + 5x − 5y = (x − y)(x + y) + 5(x − y) = (x − y)(x + y + 5)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "ax − ay + bx − by",
+        options: ["(x − y)(a + b)", "(x + y)(a − b)", "(x − y)(a − b)", "(x + y)(a + b)"],
+        correct: 0,
+        hint: "Nhóm (ax − ay) + (bx − by) rồi đặt nhân tử chung.",
+        explanation: "ax − ay + bx − by = a(x − y) + b(x − y) = (x − y)(a + b)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "2x<sup>2</sup> − 8",
+        options: ["2(x − 2)(x + 2)", "2(x − 4)(x + 4)", "(2x − 4)(x + 2)", "2(x − 2)<sup>2</sup>"],
+        correct: 0,
+        hint: "Đặt nhân tử chung 2 trước, sau đó dùng HĐT hiệu hai bình phương.",
+        explanation: "2x<sup>2</sup> − 8 = 2(x<sup>2</sup> − 4) = 2(x − 2)(x + 2)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "3x<sup>2</sup> − 6x + 3",
+        options: ["3(x − 1)<sup>2</sup>", "3(x + 1)<sup>2</sup>", "3(x − 1)(x + 1)", "(3x − 1)<sup>2</sup>"],
+        correct: 0,
+        hint: "Đặt nhân tử chung 3, bên trong là HĐT bình phương của một hiệu.",
+        explanation: "3x<sup>2</sup> − 6x + 3 = 3(x<sup>2</sup> − 2x + 1) = 3(x − 1)<sup>2</sup>"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>3</sup> − x",
+        options: ["x(x − 1)(x + 1)", "x(x − 1)<sup>2</sup>", "x<sup>2</sup>(x − 1)", "(x − 1)(x<sup>2</sup> + 1)"],
+        correct: 0,
+        hint: "Đặt x làm nhân tử chung, rồi phân tích tiếp x<sup>2</sup> − 1.",
+        explanation: "x<sup>3</sup> − x = x(x<sup>2</sup> − 1) = x(x − 1)(x + 1)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>2</sup> − 2xy + y<sup>2</sup> − 9",
+        options: ["(x − y − 3)(x − y + 3)", "(x + y − 3)(x + y + 3)", "(x − y − 9)(x − y + 9)", "(x − y − 3)<sup>2</sup>"],
+        correct: 0,
+        hint: "Nhóm 3 hạng tử đầu thành (x − y)<sup>2</sup>, sau đó trừ 3<sup>2</sup>.",
+        explanation: "x<sup>2</sup> − 2xy + y<sup>2</sup> − 9 = (x − y)<sup>2</sup> − 3<sup>2</sup> = (x − y − 3)(x − y + 3)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "2x<sup>2</sup> + 4x + 2 − 2y<sup>2</sup>",
+        options: ["2(x + 1 − y)(x + 1 + y)", "2(x − 1 − y)(x − 1 + y)", "2(x + 2 − y)(x + 2 + y)", "(2x + 2 − y)(x + 1 + y)"],
+        correct: 0,
+        hint: "Đặt 2 ra ngoài, nhóm (x<sup>2</sup> + 2x + 1) − y<sup>2</sup>.",
+        explanation: "2x<sup>2</sup> + 4x + 2 − 2y<sup>2</sup> = 2[(x + 1)<sup>2</sup> − y<sup>2</sup>] = 2(x + 1 − y)(x + 1 + y)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>2</sup> − 5x + 6",
+        options: ["(x − 2)(x − 3)", "(x + 2)(x + 3)", "(x − 1)(x − 6)", "(x − 2)(x + 3)"],
+        correct: 0,
+        hint: "Tách −5x = −2x − 3x rồi nhóm hạng tử.",
+        explanation: "x<sup>2</sup> − 5x + 6 = x<sup>2</sup> − 2x − 3x + 6 = x(x − 2) − 3(x − 2) = (x − 2)(x − 3)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "8x<sup>3</sup> + 27",
+        options: ["(2x + 3)(4x<sup>2</sup> − 6x + 9)", "(2x + 3)(4x<sup>2</sup> + 6x + 9)", "(2x − 3)(4x<sup>2</sup> + 6x + 9)", "(2x + 3)(2x<sup>2</sup> − 6x + 9)"],
+        correct: 0,
+        hint: "Viết 8x<sup>3</sup> + 27 = (2x)<sup>3</sup> + 3<sup>3</sup> rồi dùng HĐT 6.",
+        explanation: "8x<sup>3</sup> + 27 = (2x)<sup>3</sup> + 3<sup>3</sup> = (2x + 3)(4x<sup>2</sup> − 6x + 9)"
+      }
+    ];
+
+    /* =========================================================================
+       2. WEB AUDIO API SOUND SYNTHESIZER
+       ========================================================================= */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, type, duration, volume = 0.14, delay = 0) {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      click() { playTone(520, 'sine', 0.07, 0.08); },
+      correct() {
+        playTone(587.33, 'triangle', 0.14, 0.15, 0);
+        playTone(880, 'triangle', 0.25, 0.16, 0.09);
+      },
+      combo() {
+        playTone(659.25, 'triangle', 0.12, 0.14, 0);
+        playTone(880, 'triangle', 0.14, 0.15, 0.08);
+        playTone(1174.66, 'sine', 0.28, 0.16, 0.16);
+      },
+      wrong() {
+        playTone(190, 'sawtooth', 0.18, 0.11, 0);
+        playTone(145, 'sawtooth', 0.28, 0.12, 0.12);
+      },
+      powerup() {
+        playTone(523.25, 'sine', 0.1, 0.12, 0);
+        playTone(659.25, 'sine', 0.1, 0.12, 0.06);
+        playTone(1046.5, 'sine', 0.2, 0.14, 0.12);
+      },
+      victory() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => playTone(n, 'triangle', 0.28, 0.15, idx * 0.11));
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) SFX.click();
+    }
+
+    /* =========================================================================
+       3. CONFETTI CANVAS ENGINE
+       ========================================================================= */
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 110) {
+      const colors = ['#22d3ee', '#fbbf24', '#34d399', '#f43f5e', '#a78bfa', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 7,
+          h: 5 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 5,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        if (p.y > confettiCanvas.height - 80) p.life -= 0.02;
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < confettiCanvas.height + 30);
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /* =========================================================================
+       4. PLAYER LOGIN & ONLINE LEADERBOARD (GOOGLE APPS SCRIPT + GAME_ID)
+       ========================================================================= */
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIAPf-_SYUZpyZ-TKGW-CnE8li-Fhs6-XRrddqjgWkYox7xuz-Wq3dVFIzlY1HYS60DQ/exec";
+    const GAME_ID = "k8-hdt-pt";
+
+    const PLAYER_KEY = 'dcdt_current_player';
+    const LEADERBOARD_KEY = `dcdt_leaderboard_${GAME_ID}`;
+    let currentPlayer = null;
+    let lbFilter = 'all';
+    let onlineLeaderboard = [];
+
+    function isScriptConfigured() {
+      return SCRIPT_URL && SCRIPT_URL.startsWith('https://script.google.com/');
+    }
+
+    function loadPlayer() {
+      try {
+        const raw = localStorage.getItem(PLAYER_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.name && parsed.className) {
+            currentPlayer = parsed;
+          }
+        }
+      } catch (e) {}
+      updatePlayerUI();
+    }
+
+    function updatePlayerUI() {
+      const badge = document.getElementById('playerBadgeBtn');
+      const info = document.getElementById('headerPlayerInfo');
+      if (currentPlayer) {
+        info.textContent = `${currentPlayer.name} (${currentPlayer.className})`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function openLoginModal(allowCancel = true) {
+      SFX.click();
+      const modal = document.getElementById('loginModal');
+      const cancelBtn = document.getElementById('cancelLoginBtn');
+      const nameInput = document.getElementById('inputFullName');
+      const classInput = document.getElementById('inputClassName');
+
+      if (currentPlayer) {
+        nameInput.value = currentPlayer.name;
+        classInput.value = currentPlayer.className;
+      }
+      cancelBtn.classList.toggle('hidden', !allowCancel || !currentPlayer);
+      document.getElementById('loginError').classList.add('hidden');
+      modal.classList.remove('hidden');
+      setTimeout(() => nameInput.focus(), 80);
+    }
+
+    function closeLoginModal() {
+      if (!currentPlayer) return;
+      SFX.click();
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    function submitLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('inputFullName').value.trim();
+      const className = document.getElementById('inputClassName').value.trim().toUpperCase();
+      if (!name || !className) {
+        document.getElementById('loginError').classList.remove('hidden');
+        return;
+      }
+      SFX.click();
+      currentPlayer = { name, className };
+      try {
+        localStorage.setItem(PLAYER_KEY, JSON.stringify(currentPlayer));
+      } catch (err) {}
+      updatePlayerUI();
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    function getLocalLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LEADERBOARD_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalFallback(entry) {
+      try {
+        const list = getLocalLeaderboard();
+        list.push(entry);
+        list.sort((a, b) => b.score - a.score || b.accuracy - a.accuracy || b.timestamp - a.timestamp);
+        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(list.slice(0, 100)));
+        return list;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function syncAndGetRank(entry) {
+      const payload = { ...entry, gameId: GAME_ID };
+      const localList = saveLocalFallback(payload);
+
+      if (!isScriptConfigured()) {
+        onlineLeaderboard = localList;
+        const overallIdx = onlineLeaderboard.findIndex(
+          item => item.name === entry.name && item.className === entry.className && item.score === entry.score
+        );
+        const modeList = onlineLeaderboard.filter(item => item.mode === entry.mode);
+        const modeIdx = modeList.findIndex(
+          item => item.name === entry.name && item.className === entry.className && item.score === entry.score
+        );
+        return {
+          online: false,
+          overallRank: overallIdx !== -1 ? overallIdx + 1 : null,
+          modeRank: modeIdx !== -1 ? modeIdx + 1 : null,
+          totalPlayers: onlineLeaderboard.length
+        };
+      }
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        await new Promise(resolve => setTimeout(resolve, 700));
+
+        const res = await fetch(`${SCRIPT_URL}?gameId=${encodeURIComponent(GAME_ID)}`);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          onlineLeaderboard = data;
+          const overallIdx = onlineLeaderboard.findIndex(
+            item => item.name === entry.name && item.className === entry.className && Number(item.score) === entry.score
+          );
+          const modeList = onlineLeaderboard.filter(item => item.mode === entry.mode);
+          const modeIdx = modeList.findIndex(
+            item => item.name === entry.name && item.className === entry.className && Number(item.score) === entry.score
+          );
+          return {
+            online: true,
+            overallRank: overallIdx !== -1 ? overallIdx + 1 : null,
+            modeRank: modeIdx !== -1 ? modeIdx + 1 : null,
+            totalPlayers: onlineLeaderboard.length
+          };
+        }
+      } catch (err) {
+        console.error('Lỗi đồng bộ BXH:', err);
+      }
+
+      onlineLeaderboard = localList;
+      return { online: false, overallRank: null, modeRank: null, totalPlayers: localList.length };
+    }
+
+    async function refreshOnlineLeaderboard() {
+      const container = document.getElementById('leaderboardBody');
+      const statusEl = document.getElementById('lbSyncStatus');
+      container.innerHTML = `
+        <div class="text-center py-10 text-cyan-300 font-bold animate-pulse">
+          ⏳ Đang tải bảng xếp hạng mới nhất...
+        </div>
+      `;
+
+      if (isScriptConfigured()) {
+        try {
+          const res = await fetch(`${SCRIPT_URL}?gameId=${encodeURIComponent(GAME_ID)}`);
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            onlineLeaderboard = data;
+            statusEl.textContent = `Đã đồng bộ trực tuyến • ${onlineLeaderboard.length} lượt chơi`;
+            renderLeaderboard();
+            return;
+          }
+        } catch (e) {
+          statusEl.textContent = 'Không thể kết nối máy chủ, đang hiển thị dữ liệu trên máy';
+        }
+      } else {
+        statusEl.textContent = 'Chế độ ngoại tuyến (chưa gắn link Google Sheets)';
+      }
+
+      onlineLeaderboard = getLocalLeaderboard();
+      renderLeaderboard();
+    }
+
+    function openLeaderboard() {
+      SFX.click();
+      document.getElementById('leaderboardModal').classList.remove('hidden');
+      refreshOnlineLeaderboard();
+    }
+
+    function closeLeaderboard() {
+      SFX.click();
+      document.getElementById('leaderboardModal').classList.add('hidden');
+    }
+
+    function setLeaderboardFilter(filter) {
+      SFX.click();
+      lbFilter = filter;
+      ['all', 'identities', 'factoring', 'challenge'].forEach(f => {
+        const btn = document.getElementById(`lbTab-${f}`);
+        if (f === filter) {
+          btn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-slate-950';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700';
+        }
+      });
+      renderLeaderboard();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function renderLeaderboard() {
+      const container = document.getElementById('leaderboardBody');
+      let list = [...onlineLeaderboard];
+      if (lbFilter !== 'all') {
+        list = list.filter(item => item.mode === lbFilter);
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 text-indigo-300">
+            <div class="text-4xl mb-2">📊</div>
+            <div class="font-bold">Chưa có thành tích nào được ghi nhận ở mục này.</div>
+            <div class="text-xs text-slate-400 mt-1">Hãy hoàn thành một lượt chơi để ghi danh lên bảng vàng!</div>
+          </div>
+        `;
+        return;
+      }
+
+      const modeLabels = {
+        identities: '7 HĐT',
+        factoring: 'Nhân tử',
+        challenge: 'Siêu thử thách'
+      };
+
+      let rowsHtml = '';
+      list.forEach((item, idx) => {
+        const rank = idx + 1;
+        let medal = `<span class="font-black text-slate-400">#${rank}</span>`;
+        if (rank === 1) medal = '<span class="text-xl">🥇</span>';
+        else if (rank === 2) medal = '<span class="text-xl">🥈</span>';
+        else if (rank === 3) medal = '<span class="text-xl">🥉</span>';
+
+        const isMe = currentPlayer && item.name === currentPlayer.name && item.className === currentPlayer.className;
+        const rowBg = isMe ? 'bg-cyan-500/20 border-cyan-400/50' : 'bg-slate-950/60 border-white/10';
+
+        rowsHtml += `
+          <tr class="border-b ${rowBg}">
+            <td class="py-3 px-3 text-center">${medal}</td>
+            <td class="py-3 px-3 font-bold text-white">${escapeHtml(item.name)}</td>
+            <td class="py-3 px-3 font-bold text-cyan-300 text-center">${escapeHtml(item.className)}</td>
+            <td class="py-3 px-3 text-xs font-semibold text-indigo-200 text-center">${modeLabels[item.mode] || item.mode}</td>
+            <td class="py-3 px-3 font-black text-amber-300 text-right tabular-nums">${Number(item.score).toLocaleString('vi-VN')}</td>
+            <td class="py-3 px-3 font-bold text-emerald-400 text-center tabular-nums">${item.accuracy}%</td>
+            <td class="py-3 px-3 font-bold text-rose-300 text-center tabular-nums">🔥${item.maxStreak}</td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="overflow-x-auto rounded-2xl border border-white/10">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-800/90 text-indigo-200 uppercase text-[11px] tracking-wider">
+                <th class="py-3 px-3 text-center">Hạng</th>
+                <th class="py-3 px-3">Họ tên</th>
+                <th class="py-3 px-3 text-center">Lớp</th>
+                <th class="py-3 px-3 text-center">Chế độ</th>
+                <th class="py-3 px-3 text-right">Điểm</th>
+                <th class="py-3 px-3 text-center">Đúng</th>
+                <th class="py-3 px-3 text-center">Combo</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       5. GAME STATE & CORE LOGIC
+       ========================================================================= */
+    const MODE_CONFIG = {
+      identities: { name: "7 Hằng Đẳng Thức", time: 25, bonusMult: 1.0 },
+      factoring:  { name: "Phân Tích Nhân Tử", time: 25, bonusMult: 1.0 },
+      challenge:  { name: "Siêu Thử Thách",    time: 20, bonusMult: 1.25 }
+    };
+
+    let state = {
+      screen: 'start',
+      mode: 'identities',
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      correctCount: 0,
+      streak: 0,
+      maxStreak: 0,
+      timeLeft: 25,
+      maxTime: 25,
+      timerInterval: null,
+      isFrozen: false,
+      answered: false,
+      currentOptions: [],
+      powerups: { '5050': true, hint: true, freeze: true },
+      missedQuestions: []
+    };
+
+    function getBestScore(mode) {
+      try {
+        return parseInt(localStorage.getItem(`dcdt_best_${GAME_ID}_${mode}`) || '0', 10);
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function saveBestScore(mode, score) {
+      try {
+        const prev = getBestScore(mode);
+        if (score > prev) {
+          localStorage.setItem(`dcdt_best_${GAME_ID}_${mode}`, String(score));
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function refreshStartScores() {
+      document.getElementById('best-identities').textContent = getBestScore('identities').toLocaleString('vi-VN');
+      document.getElementById('best-factoring').textContent = getBestScore('factoring').toLocaleString('vi-VN');
+      document.getElementById('best-challenge').textContent = getBestScore('challenge').toLocaleString('vi-VN');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(name) {
+      state.screen = name;
+      document.getElementById('startScreen').classList.toggle('hidden', name !== 'start');
+      document.getElementById('gameScreen').classList.toggle('hidden', name !== 'game');
+      document.getElementById('gameScreen').classList.toggle('flex', name === 'game');
+      document.getElementById('endScreen').classList.toggle('hidden', name !== 'end');
+      document.getElementById('endScreen').classList.toggle('flex', name === 'end');
+    }
+
+    function startGame(mode) {
+      if (!currentPlayer) {
+        openLoginModal(false);
+        return;
+      }
+      SFX.click();
+      state.mode = mode;
+      const cfg = MODE_CONFIG[mode];
+
+      let pool = [];
+      if (mode === 'identities') {
+        pool = shuffleArray(QUESTIONS_IDENTITIES).slice(0, 10);
+      } else if (mode === 'factoring') {
+        pool = shuffleArray(QUESTIONS_FACTORING).slice(0, 10);
+      } else {
+        const p1 = shuffleArray(QUESTIONS_IDENTITIES).slice(0, 5);
+        const p2 = shuffleArray(QUESTIONS_FACTORING).slice(0, 5);
+        pool = shuffleArray([...p1, ...p2]);
+      }
+
+      state.questions = pool;
+      state.currentIndex = 0;
+      state.score = 0;
+      state.correctCount = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.maxTime = cfg.time;
+      state.powerups = { '5050': true, hint: true, freeze: true };
+      state.missedQuestions = [];
+
+      document.getElementById('hudModeName').textContent = cfg.name;
+      updatePowerupButtons();
+      updateHUD();
+      showScreen('game');
+      renderQuestion();
+    }
+
+    function replayCurrentMode() {
+      startGame(state.mode);
+    }
+
+    function returnToStart() {
+      clearInterval(state.timerInterval);
+      SFX.click();
+      refreshStartScores();
+      showScreen('start');
+    }
+
+    function confirmReturnHome() {
+      if (state.screen === 'game') clearInterval(state.timerInterval);
+      returnToStart();
+    }
+
+    /* =========================================================================
+       6. RENDER QUESTION & TIMER
+       ========================================================================= */
+    const OPTION_STYLES = [
+      { label: 'A', bg: 'from-cyan-600/30 to-cyan-900/50', border: 'border-cyan-400/50 hover:border-cyan-300', badge: 'bg-cyan-400 text-slate-950' },
+      { label: 'B', bg: 'from-amber-600/30 to-amber-900/50', border: 'border-amber-400/50 hover:border-amber-300', badge: 'bg-amber-400 text-slate-950' },
+      { label: 'C', bg: 'from-violet-600/30 to-violet-900/50', border: 'border-violet-400/50 hover:border-violet-300', badge: 'bg-violet-400 text-slate-950' },
+      { label: 'D', bg: 'from-rose-600/30 to-rose-900/50', border: 'border-rose-400/50 hover:border-rose-300', badge: 'bg-rose-400 text-slate-950' }
+    ];
+
+    function renderQuestion() {
+      clearInterval(state.timerInterval);
+      state.answered = false;
+      state.isFrozen = false;
+      state.timeLeft = state.maxTime;
+
+      const q = state.questions[state.currentIndex];
+      document.getElementById('hudQIndex').textContent = state.currentIndex + 1;
+      document.getElementById('qCategoryBadge').textContent = q.category;
+      document.getElementById('qPrompt').textContent = q.prompt;
+      document.getElementById('qExpression').innerHTML = q.expr;
+
+      document.getElementById('hintBox').classList.add('hidden');
+      document.getElementById('feedbackPanel').classList.add('hidden');
+      document.getElementById('hudTimerBox').classList.remove('timer-frozen', 'border-sky-300', 'text-sky-200');
+      document.getElementById('hudTimerIcon').textContent = '⏱️';
+
+      const mapped = q.options.map((html, idx) => ({ html, isCorrect: idx === q.correct }));
+      state.currentOptions = shuffleArray(mapped);
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      state.currentOptions.forEach((opt, idx) => {
+        const st = OPTION_STYLES[idx];
+        const btn = document.createElement('button');
+        btn.id = `optBtn-${idx}`;
+        btn.onclick = () => selectOption(idx);
+        btn.className = `option-card w-full text-left p-4 sm:p-5 rounded-2xl bg-gradient-to-br ${st.bg} border-2 ${st.border} shadow-lg flex items-center gap-3.5 sm:gap-4`;
+        btn.innerHTML = `
+          <span class="shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl ${st.badge} font-black text-lg sm:text-xl flex items-center justify-center shadow">
+            ${st.label}
+          </span>
+          <span class="math-expr text-lg sm:text-2xl font-extrabold text-white leading-snug">
+            ${opt.html}
+          </span>
+        `;
+        grid.appendChild(btn);
+      });
+
+      updatePowerupButtons();
+      startTimer();
+    }
+
+    function startTimer() {
+      updateTimerUI();
+      const tickMs = 100;
+      state.timerInterval = setInterval(() => {
+        if (state.isFrozen || state.answered) return;
+        state.timeLeft = Math.max(0, state.timeLeft - tickMs / 1000);
+        updateTimerUI();
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          handleTimeout();
+        }
+      }, tickMs);
+    }
+
+    function updateTimerUI() {
+      const pct = (state.timeLeft / state.maxTime) * 100;
+      const bar = document.getElementById('timerBar');
+      const text = document.getElementById('hudTimerText');
+      text.textContent = `${Math.ceil(state.timeLeft)}s`;
+      bar.style.width = `${pct}%`;
+
+      if (state.isFrozen) {
+        bar.className = 'h-full bg-gradient-to-r from-sky-300 to-cyan-200 transition-all duration-100 rounded-full';
+      } else if (pct > 50) {
+        bar.className = 'h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-100 rounded-full';
+      } else if (pct > 25) {
+        bar.className = 'h-full bg-gradient-to-r from-amber-400 to-orange-400 transition-all duration-100 rounded-full';
+      } else {
+        bar.className = 'h-full bg-gradient-to-r from-rose-500 to-red-500 transition-all duration-100 rounded-full';
+      }
+    }
+
+    /* =========================================================================
+       7. POWER-UPS
+       ========================================================================= */
+    function updatePowerupButtons() {
+      const disabledAll = state.answered;
+      document.getElementById('pwr5050').disabled = disabledAll || !state.powerups['5050'];
+      document.getElementById('pwrHint').disabled = disabledAll || !state.powerups.hint;
+      document.getElementById('pwrFreeze').disabled = disabledAll || !state.powerups.freeze || state.isFrozen;
+    }
+
+    function usePowerup(type) {
+      if (state.answered || !state.powerups[type]) return;
+      SFX.powerup();
+      state.powerups[type] = false;
+
+      if (type === '5050') {
+        const wrongIndices = [];
+        state.currentOptions.forEach((o, i) => { if (!o.isCorrect) wrongIndices.push(i); });
+        const toHide = shuffleArray(wrongIndices).slice(0, 2);
+        toHide.forEach(idx => {
+          const btn = document.getElementById(`optBtn-${idx}`);
+          if (btn) {
+            btn.disabled = true;
+            btn.classList.add('option-eliminated');
+          }
+        });
+      } else if (type === 'hint') {
+        const q = state.questions[state.currentIndex];
+        document.getElementById('hintText').innerHTML = q.hint;
+        document.getElementById('hintBox').classList.remove('hidden');
+      } else if (type === 'freeze') {
+        state.isFrozen = true;
+        document.getElementById('hudTimerIcon').textContent = '❄️';
+        document.getElementById('hudTimerBox').classList.add('timer-frozen', 'border-sky-300', 'text-sky-200');
+        updateTimerUI();
+      }
+      updatePowerupButtons();
+    }
+
+    /* =========================================================================
+       8. ANSWER HANDLING, SCORING & STREAK
+       ========================================================================= */
+    function getStreakMultiplier(streak) {
+      if (streak >= 6) return 3;
+      if (streak >= 4) return 2;
+      if (streak >= 2) return 1.5;
+      return 1;
+    }
+
+    function selectOption(chosenIdx) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      const q = state.questions[state.currentIndex];
+      const isCorrect = state.currentOptions[chosenIdx].isCorrect;
+      const correctIdx = state.currentOptions.findIndex(o => o.isCorrect);
+
+      state.currentOptions.forEach((opt, idx) => {
+        const btn = document.getElementById(`optBtn-${idx}`);
+        btn.disabled = true;
+        if (idx === correctIdx) {
+          btn.className = 'option-card w-full text-left p-4 sm:p-5 rounded-2xl bg-emerald-500/30 border-2 border-emerald-400 shadow-lg shadow-emerald-500/20 flex items-center gap-3.5 sm:gap-4';
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.className = 'option-card w-full text-left p-4 sm:p-5 rounded-2xl bg-rose-500/30 border-2 border-rose-400 shadow-lg shadow-rose-500/20 flex items-center gap-3.5 sm:gap-4';
+        } else {
+          btn.classList.add('opacity-40');
+        }
+      });
+
+      let earned = 0;
+      if (isCorrect) {
+        state.correctCount++;
+        state.streak++;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+
+        const basePoints = 100;
+        const speedBonus = Math.round((state.timeLeft / state.maxTime) * 50);
+        const streakMult = getStreakMultiplier(state.streak);
+        const modeMult = MODE_CONFIG[state.mode].bonusMult;
+        earned = Math.round((basePoints + speedBonus) * streakMult * modeMult);
+        state.score += earned;
+
+        if (state.streak >= 2) SFX.combo(); else SFX.correct();
+        showFeedback(true, `✅ CHÍNH XÁC! +${earned} điểm`, q.explanation);
+      } else {
+        state.streak = 0;
+        SFX.wrong();
+        triggerShake();
+        state.missedQuestions.push({
+          prompt: q.prompt,
+          expr: q.expr,
+          yourAnswer: state.currentOptions[chosenIdx].html,
+          correctAnswer: state.currentOptions[correctIdx].html,
+          explanation: q.explanation
+        });
+        showFeedback(false, '❌ CHƯA CHÍNH XÁC!', q.explanation);
+      }
+
+      updatePowerupButtons();
+      updateHUD();
+    }
+
+    function handleTimeout() {
+      if (state.answered) return;
+      state.answered = true;
+      state.streak = 0;
+      SFX.wrong();
+      triggerShake();
+
+      const q = state.questions[state.currentIndex];
+      const correctIdx = state.currentOptions.findIndex(o => o.isCorrect);
+
+      state.currentOptions.forEach((opt, idx) => {
+        const btn = document.getElementById(`optBtn-${idx}`);
+        btn.disabled = true;
+        if (idx === correctIdx) {
+          btn.className = 'option-card w-full text-left p-4 sm:p-5 rounded-2xl bg-emerald-500/30 border-2 border-emerald-400 shadow-lg flex items-center gap-3.5 sm:gap-4';
+        } else {
+          btn.classList.add('opacity-40');
+        }
+      });
+
+      state.missedQuestions.push({
+        prompt: q.prompt,
+        expr: q.expr,
+        yourAnswer: '<em>(Hết giờ)</em>',
+        correctAnswer: state.currentOptions[correctIdx].html,
+        explanation: q.explanation
+      });
+
+      showFeedback(false, '⏰ HẾT GIỜ RỒI!', q.explanation);
+      updatePowerupButtons();
+      updateHUD();
+    }
+
+    function triggerShake() {
+      const container = document.getElementById('gameScreen');
+      container.classList.remove('animate-shake');
+      void container.offsetWidth;
+      container.classList.add('animate-shake');
+    }
+
+    function showFeedback(isSuccess, title, explanation) {
+      const panel = document.getElementById('feedbackPanel');
+      const titleEl = document.getElementById('feedbackTitle');
+      const expEl = document.getElementById('feedbackExplanation');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+
+      panel.classList.remove('hidden', 'bg-emerald-950/90', 'border-emerald-400/60', 'bg-rose-950/90', 'border-rose-400/60');
+      if (isSuccess) {
+        panel.classList.add('bg-emerald-950/90', 'border-emerald-400/60');
+        titleEl.className = 'text-xl sm:text-2xl font-black mb-1.5 text-emerald-300';
+      } else {
+        panel.classList.add('bg-rose-950/90', 'border-rose-400/60');
+        titleEl.className = 'text-xl sm:text-2xl font-black mb-1.5 text-rose-300';
+      }
+
+      titleEl.textContent = title;
+      expEl.innerHTML = explanation;
+      nextBtn.innerHTML = state.currentIndex === state.questions.length - 1
+        ? '<span>Xem kết quả</span><span>🏆</span>'
+        : '<span>Câu tiếp theo</span><span>→</span>';
+    }
+
+    function updateHUD() {
+      document.getElementById('hudScore').textContent = state.score.toLocaleString('vi-VN');
+      const badge = document.getElementById('hudStreakBadge');
+      const text = document.getElementById('hudStreakText');
+      const multEl = document.getElementById('hudMultiplier');
+
+      text.textContent = `Combo: ${state.streak}`;
+      const mult = getStreakMultiplier(state.streak);
+      if (mult > 1) {
+        multEl.textContent = `x${mult}`;
+        multEl.classList.remove('hidden');
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border-2 border-amber-400 text-amber-200 font-extrabold text-xs sm:text-sm streak-fire transition-all';
+      } else {
+        multEl.classList.add('hidden');
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600/50 text-slate-300 font-extrabold text-xs sm:text-sm transition-all';
+      }
+    }
+
+    function nextQuestion() {
+      SFX.click();
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    /* =========================================================================
+       9. END SCREEN & RANKING ANNOUNCEMENT
+       ========================================================================= */
+    async function finishGame() {
+      clearInterval(state.timerInterval);
+      const accuracy = Math.round((state.correctCount / state.questions.length) * 100);
+      const isNewRecord = saveBestScore(state.mode, state.score);
+
+      let rank = { title: 'Tập Sự Đa Thức', emoji: '🌱' };
+      if (accuracy >= 90) {
+        rank = { title: 'Bậc Thầy Đại Số', emoji: '🏆' };
+      } else if (accuracy >= 70) {
+        rank = { title: 'Phù Thủy Hằng Đẳng Thức', emoji: '🧙‍♂️' };
+      } else if (accuracy >= 50) {
+        rank = { title: 'Chiến Binh Nhân Tử', emoji: '⚔️' };
+      }
+
+      document.getElementById('rankEmoji').textContent = rank.emoji;
+      document.getElementById('rankTitle').textContent = rank.title;
+      document.getElementById('endScore').textContent = state.score.toLocaleString('vi-VN');
+      document.getElementById('endAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('endMaxStreak').textContent = state.maxStreak;
+      document.getElementById('newRecordBadge').classList.toggle('hidden', !isNewRecord || state.score === 0);
+
+      const missedCount = state.missedQuestions.length;
+      document.getElementById('missedCountText').textContent = missedCount;
+      document.getElementById('reviewMissedBtn').classList.toggle('hidden', missedCount === 0);
+
+      const summaryEl = document.getElementById('endPlayerSummary');
+      summaryEl.innerHTML = currentPlayer
+        ? `<span>⏳ Đang gửi kết quả của <strong>${escapeHtml(currentPlayer.name)}</strong> (${escapeHtml(currentPlayer.className)}) lên Bảng xếp hạng...</span>`
+        : '';
+
+      showScreen('end');
+      SFX.victory();
+      if (accuracy >= 60) launchConfetti(130);
+
+      if (currentPlayer) {
+        const resultInfo = await syncAndGetRank({
+          name: currentPlayer.name,
+          className: currentPlayer.className,
+          mode: state.mode,
+          score: state.score,
+          accuracy: accuracy,
+          maxStreak: state.maxStreak,
+          timestamp: Date.now()
+        });
+
+        let rankBadges = '';
+        if (resultInfo.overallRank) {
+          rankBadges += `<span class="px-3 py-1 rounded-xl bg-amber-400 text-slate-950 font-black shadow">🏅 Hạng #${resultInfo.overallRank}/${resultInfo.totalPlayers} toàn bảng</span>`;
+        }
+        if (resultInfo.modeRank) {
+          rankBadges += `<span class="px-3 py-1 rounded-xl bg-cyan-400 text-slate-950 font-black shadow">🎯 Hạng #${resultInfo.modeRank} chế độ này</span>`;
+        }
+
+        summaryEl.innerHTML = `
+          <span>👤 <strong>${escapeHtml(currentPlayer.name)}</strong> • Lớp <strong>${escapeHtml(currentPlayer.className)}</strong></span>
+          ${rankBadges}
+        `;
+      }
+    }
+
+    /* =========================================================================
+       10. MODALS & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    function openHandbook() {
+      SFX.click();
+      document.getElementById('handbookModal').classList.remove('hidden');
+    }
+    function closeHandbook() {
+      SFX.click();
+      document.getElementById('handbookModal').classList.add('hidden');
+    }
+
+    function openMissedModal() {
+      SFX.click();
+      const list = document.getElementById('missedList');
+      list.innerHTML = '';
+      state.missedQuestions.forEach((m, i) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-slate-950/70 border border-white/10 space-y-2';
+        card.innerHTML = `
+          <div class="text-xs font-extrabold text-rose-300 uppercase">Câu sai #${i + 1}</div>
+          <div class="text-sm text-indigo-200 font-semibold">${m.prompt}</div>
+          <div class="math-expr text-xl font-black text-white">${m.expr}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm pt-1">
+            <div class="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 math-expr">
+              <span class="font-bold">Bạn chọn:</span> ${m.yourAnswer}
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 math-expr">
+              <span class="font-bold">Đáp án đúng:</span> ${m.correctAnswer}
+            </div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-indigo-950/80 border border-indigo-400/30 text-cyan-200 text-sm sm:text-base font-bold math-expr">
+            💡 ${m.explanation}
+          </div>
+        `;
+        list.appendChild(card);
+      });
+      document.getElementById('missedModal').classList.remove('hidden');
+    }
+
+    function closeMissedModal() {
+      SFX.click();
+      document.getElementById('missedModal').classList.add('hidden');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeHandbook();
+        closeMissedModal();
+        closeLeaderboard();
+        closeLoginModal();
+        return;
+      }
+      if (state.screen !== 'game') return;
+      if (!document.getElementById('handbookModal').classList.contains('hidden')) return;
+      if (!document.getElementById('leaderboardModal').classList.contains('hidden')) return;
+      if (!document.getElementById('loginModal').classList.contains('hidden')) return;
+
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        const map = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+        if (key in map) {
+          const idx = map[key];
+          const btn = document.getElementById(`optBtn-${idx}`);
+          if (btn && !btn.disabled) selectOption(idx);
+        }
+      } else {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nextQuestion();
+        }
+      }
+    });
+
+    window.onload = function () {
+      refreshStartScores();
+      loadPlayer();
+      if (!currentPlayer) {
+        openLoginModal(false);
+      }
+    };
+  </script>
+</body>
+</html>
