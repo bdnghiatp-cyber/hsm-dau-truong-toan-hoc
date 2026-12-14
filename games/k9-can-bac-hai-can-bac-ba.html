@@ -99,7 +99,7 @@
       animation: shakeErr 0.38s ease;
     }
 
-    /* Sửa lỗi Tailwind CSS biến SVG của MathJax thành display:block gây xuống dòng */
+    /* Giữ công thức MathJax nằm cùng dòng với chữ */
     mjx-container,
     mjx-container[jax="SVG"] {
       display: inline-block !important;
@@ -487,8 +487,6 @@
 
     /* =========================================================================
        2. NGÂN HÀNG CÂU HỎI 2 BỘ ĐỀ TƯƠNG TỰ (BỘ LẦN 1 VÀ BỘ LẦN 2)
-       - Lần 1: 10 câu Vòng 1 + 10 câu Vòng 2 + 10 câu Vòng 3
-       - Lần 2: 10 câu tương tự Vòng 1 + 10 câu tương tự Vòng 2 + 10 câu tương tự Vòng 3
        ========================================================================= */
     const BANK_ROUND_1_SET_1 = [
       {
@@ -1226,7 +1224,7 @@
     }
 
     /* =========================================================================
-       5. GAME STATE & QUẢN LÝ LẦN CHƠI (LẦN 1 vs LẦN 2 CÂU HỎI TƯƠNG TỰ)
+       5. GAME STATE, GIẢI MÃ THỜI GIAN GOOGLE SHEETS & ĐỀ LẦN 1 / LẦN 2
        ========================================================================= */
     let currentStudent = { name: "", className: "" };
     let allQuestions = [];
@@ -1272,23 +1270,50 @@
       return copy;
     }
 
-    // Chuyển đổi chuỗi "MM:SS" thành tổng số giây để so sánh xếp hạng chính xác
+    /**
+     * Giải mã chính xác cả chuỗi MM:SS thông thường lẫn chuỗi ngày ISO năm 1899
+     * do Google Sheets tự động ép kiểu (ví dụ "1899-12-30T01:12:30.000Z" -> 8 phút 19 giây = 499 giây).
+     */
     function parseTimeToSeconds(timeVal) {
       if (typeof timeVal === 'number' && !isNaN(timeVal)) return timeVal;
-      const str = String(timeVal || '').trim();
+      let str = String(timeVal || '').trim().replace(/^'/, '');
+
+      // Trường hợp 1: Chuỗi ngày ISO do Google Sheets tự chuyển từ định dạng giờ (1899-12-30T...)
+      if (str.includes('T') && str.endsWith('Z')) {
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) {
+          // Google Sheets lưu 02:58 dưới dạng 2 giờ 58 phút theo múi giờ Việt Nam (UTC+7)
+          const vnDate = new Date(d.getTime() + 7 * 3600 * 1000);
+          const mins = vnDate.getUTCHours();
+          const secs = vnDate.getUTCMinutes();
+          return mins * 60 + secs;
+        }
+      }
+
+      // Trường hợp 2: Chuỗi "MM:SS" hoặc "HH:MM:SS" chuẩn
       if (str.includes(':')) {
         const parts = str.split(':').map(Number);
         if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
           return parts[0] * 60 + parts[1];
         }
         if (parts.length === 3 && !isNaN(parts[0]) && !isNaN(parts[1]) && !isNaN(parts[2])) {
-          return parts[0] * 3600 + parts[1] * 60 + parts[2];
+          // Google Sheets hiển thị MM:SS dưới dạng HH:MM:00
+          return parts[0] * 60 + parts[1];
         }
       }
-      return 999999; // Nếu dữ liệu cũ không có thời gian thì xếp sau người có thời gian
+
+      return 999999;
     }
 
-    // Hàm sắp xếp chuẩn: 1. Điểm cao nhất -> 2. Thời gian ít nhất -> 3. Chính xác cao hơn
+    function formatDuration(sec) {
+      const sNum = Number(sec) || 0;
+      if (sNum >= 999999) return '—';
+      const m = Math.floor(sNum / 60);
+      const s = sNum % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Sắp xếp chuẩn: 1. Tổng điểm cao nhất -> 2. Thời gian hoàn thành ít nhất -> 3. Chính xác cao hơn
     function sortLeaderboardList(list) {
       return [...list].sort((a, b) => {
         const scoreDiff = Number(b.score || 0) - Number(a.score || 0);
@@ -1300,13 +1325,6 @@
 
         return Number(b.accuracy || 0) - Number(a.accuracy || 0);
       });
-    }
-
-    function formatDuration(sec) {
-      const sNum = Number(sec) || 0;
-      const m = Math.floor(sNum / 60);
-      const s = sNum % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     function startTimer() {
@@ -1374,7 +1392,6 @@
 
     function restartFullAdventure() {
       SFX.click();
-      // Tăng số lần chơi của học sinh này: Lần lẻ (1, 3...) dùng Bộ đề 1; Lần chẵn (2, 4...) dùng Bộ đề 2 tương tự
       currentAttemptNumber = incrementStudentPlayCount(currentStudent.name, currentStudent.className);
       const useSecondSet = (currentAttemptNumber % 2 === 0);
 
@@ -1797,19 +1814,20 @@
       const payload = {
         name: entry.name,
         className: entry.className,
-        mode: timeFormatted,
+        // Thêm dấu nháy đơn phía trước để Google Sheets lưu dạng văn bản nguyên vẹn, không biến thành năm 1899
+        mode: `'${timeFormatted}`,
         score: entry.totalScore,
         accuracy: entry.accuracy,
         maxStreak: entry.totalCorrect,
         gameId: GAME_ID
       };
 
-      const localList = saveFallbackLeaderboard({ ...payload, timeSec: entry.timeSec, timestamp: Date.now() });
+      const localList = saveFallbackLeaderboard({ ...payload, mode: timeFormatted, timeSec: entry.timeSec, timestamp: Date.now() });
 
       if (!isScriptConfigured()) {
         onlineLeaderboard = localList;
         const idx = onlineLeaderboard.findIndex(
-          x => x.name === entry.name && x.className === entry.className && Number(x.score) === entry.totalScore && String(x.mode) === timeFormatted
+          x => x.name === entry.name && x.className === entry.className && Number(x.score) === entry.totalScore && parseTimeToSeconds(x.timeSec !== undefined ? x.timeSec : x.mode) === entry.timeSec
         );
         return { online: false, rank: idx !== -1 ? idx + 1 : 1, total: onlineLeaderboard.length };
       }
@@ -1822,15 +1840,14 @@
           body: JSON.stringify(payload)
         });
 
-        await new Promise(r => setTimeout(r, 850));
+        await new Promise(r => setTimeout(r, 900));
 
         const res = await fetch(`${SCRIPT_URL}?gameId=${encodeURIComponent(GAME_ID)}`);
         const data = await res.json();
         if (Array.isArray(data)) {
-          // Bắt buộc sắp xếp lại phía client theo: Điểm cao nhất -> Thời gian ít nhất
           onlineLeaderboard = sortLeaderboardList(data);
           const idx = onlineLeaderboard.findIndex(
-            x => x.name === entry.name && x.className === entry.className && Number(x.score) === entry.totalScore && String(x.mode) === timeFormatted
+            x => x.name === entry.name && x.className === entry.className && Number(x.score) === entry.totalScore && Math.abs(parseTimeToSeconds(x.mode) - entry.timeSec) <= 1
           );
           const fallbackIdx = idx !== -1 ? idx : onlineLeaderboard.findIndex(
             x => x.name === entry.name && x.className === entry.className && Number(x.score) === entry.totalScore
@@ -1882,7 +1899,9 @@
         const rank = idx + 1;
         const isMe = currentStudent && currentStudent.name && item.name === currentStudent.name && item.className === currentStudent.className;
         const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
-        const timeStr = item.mode && String(item.mode).includes(':') ? item.mode : '—';
+
+        const parsedSec = parseTimeToSeconds(item.timeSec !== undefined ? item.timeSec : item.mode);
+        const timeStr = formatDuration(parsedSec);
 
         const tr = document.createElement('tr');
         tr.className = `border-b border-white/10 ${isMe ? 'bg-cyan-500/20 font-extrabold' : 'hover:bg-white/5'}`;
