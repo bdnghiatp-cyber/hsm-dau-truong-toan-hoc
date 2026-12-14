@@ -9,5 +9,14 @@ const DANH_SACH_GAME = [
     icon: "⚔️",
     trangThai: "Mới" // Có thể để: "Mới", "Hot", hoặc ""
   },
- 
+ // --- KHỐI 9 ---
+  {
+    khoi: 9,
+    chuong: "Chương III • Căn bậc hai và căn bậc ba",
+    tenBai: "Đấu Trường Căn Thức (18 câu • 3 vòng thử thách)",
+    moTa: "Ôn tập căn bậc hai, căn thức bậc hai, biến đổi biểu thức chứa căn và căn bậc ba với 3 dạng câu hỏi.",
+    duongDan: "games/k9-can-bac-hai-can-bac-ba.html",
+    icon: "🚀",
+    trangThai: "MỚI"
+  }
 ];
