@@ -81,9 +81,21 @@
     .animate-float-soft {
       animation: floatSoft 4s ease-in-out infinite;
     }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      animation: eqPulse 0.8s ease-in-out infinite;
+      transform-origin: bottom;
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen relative overflow-x-hidden">
+
+  <!-- Trình phát nhạc nền -->
+  <audio id="bgMusic" src="audio/thay-nghia-day-toan.mp3" loop preload="auto"></audio>
 
   <!-- Decorative Math Symbols Background -->
   <div class="pointer-events-none fixed inset-0 overflow-hidden opacity-15 z-0 select-none">
@@ -120,12 +132,23 @@
 
       <!-- Right Actions & Search -->
       <div class="flex flex-wrap items-center justify-center gap-2.5 w-full lg:w-auto">
+        <!-- Nút Bật/Tắt nhạc nền -->
+        <button id="musicToggleBtn" onclick="toggleMusic()" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition" title="Bật hoặc tạm dừng nhạc nền">
+          <span id="musicIcon">🎵</span>
+          <span id="musicText">Bật nhạc nền</span>
+          <span id="musicEq" class="hidden inline-flex items-end gap-0.5 h-3">
+            <span class="eq-bar w-0.5 h-3 bg-emerald-400 rounded-full" style="animation-delay:0s"></span>
+            <span class="eq-bar w-0.5 h-3 bg-cyan-400 rounded-full" style="animation-delay:0.2s"></span>
+            <span class="eq-bar w-0.5 h-3 bg-amber-300 rounded-full" style="animation-delay:0.4s"></span>
+          </span>
+        </button>
+
         <button onclick="openGuideModal()" class="px-3.5 py-2 rounded-xl bg-indigo-950/90 hover:bg-indigo-900 border border-indigo-400/35 text-cyan-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
           <span>📘</span>
           <span>Hướng Dẫn Tham Gia</span>
         </button>
 
-        <div class="relative flex-1 sm:flex-initial sm:w-72">
+        <div class="relative flex-1 sm:flex-initial sm:w-64">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
           <input id="searchInput" type="text" oninput="renderGames()" placeholder="Tìm nhanh tên bài học, chương..."
             class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900/95 border border-cyan-500/30 focus:border-cyan-400 text-xs sm:text-sm text-white placeholder-slate-400 outline-none transition" />
@@ -309,14 +332,85 @@
   <!-- Nạp danh sách bài học từ file danh-sach-game.js (nếu có) -->
   <script src="danh-sach-game.js"></script>
   <script>
-    // Dữ liệu mẫu mặc định nếu chưa tạo file danh-sach-game.js
+    /* =========================================================================
+       1. QUẢN LÝ PHÁT NHẠC NỀN ("Thầy Nghĩa dạy Toán")
+       ========================================================================= */
+    const bgMusic = document.getElementById('bgMusic');
+    bgMusic.volume = 0.45; // Âm lượng 45% êm dịu
+    let isMusicPlaying = false;
+
+    function updateMusicUI(playing) {
+      isMusicPlaying = playing;
+      const btn = document.getElementById('musicToggleBtn');
+      const icon = document.getElementById('musicIcon');
+      const text = document.getElementById('musicText');
+      const eq = document.getElementById('musicEq');
+
+      if (playing) {
+        icon.textContent = '⏸️';
+        text.textContent = 'Đang phát nhạc';
+        eq.classList.remove('hidden');
+        btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400 text-emerald-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-md shadow-emerald-500/15';
+      } else {
+        icon.textContent = '🎵';
+        text.textContent = 'Bật nhạc nền';
+        eq.classList.add('hidden');
+        btn.className = 'px-3.5 py-2 rounded-xl bg-indigo-950/90 hover:bg-indigo-900 border border-indigo-400/35 text-cyan-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition';
+      }
+    }
+
+    function tryPlayMusic() {
+      if (isMusicPlaying) return;
+      bgMusic.play().then(() => {
+        updateMusicUI(true);
+        removeAutoUnlockListeners();
+      }).catch(() => {
+        // Trình duyệt chặn autoplay khi chưa chạm vào trang: đợi thao tác chạm/click đầu tiên
+        updateMusicUI(false);
+      });
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        bgMusic.pause();
+        updateMusicUI(false);
+        removeAutoUnlockListeners();
+      } else {
+        bgMusic.play().then(() => {
+          updateMusicUI(true);
+          removeAutoUnlockListeners();
+        }).catch(() => {
+          alert('Không tìm thấy file nhạc "audio/thay-nghia-day-toan.mp3". Thầy/Cô vui lòng kiểm tra lại thư mục audio/ trên GitHub nhé!');
+        });
+      }
+    }
+
+    function unlockAudioOnFirstInteraction() {
+      if (!isMusicPlaying) {
+        tryPlayMusic();
+      }
+    }
+
+    function removeAutoUnlockListeners() {
+      document.removeEventListener('click', unlockAudioOnFirstInteraction);
+      document.removeEventListener('touchstart', unlockAudioOnFirstInteraction);
+      document.removeEventListener('keydown', unlockAudioOnFirstInteraction);
+    }
+
+    document.addEventListener('click', unlockAudioOnFirstInteraction);
+    document.addEventListener('touchstart', unlockAudioOnFirstInteraction);
+    document.addEventListener('keydown', unlockAudioOnFirstInteraction);
+
+    /* =========================================================================
+       2. HIỂN THỊ DANH SÁCH TRÒ CHƠI THEO KHỐI
+       ========================================================================= */
     const DEFAULT_GAMES = [
       {
         khoi: 8,
         chuong: "Chương II • Hằng đẳng thức đáng nhớ",
         tenBai: "Đại Chiến Đa Thức: 7 Hằng Đẳng Thức & Phân Tích Nhân Tử",
         moTa: "Chinh phục 7 hằng đẳng thức đáng nhớ và các phương pháp phân tích đa thức thành nhân tử siêu tốc.",
-        duongDan: "games/k8-phan-tich-nhan-tu.html",
+        duongDan: "games/k8-hdt-pt.html",
         icon: "⚔️",
         trangThai: "HOT"
       }
@@ -430,8 +524,11 @@
       document.getElementById('guideModal').classList.add('hidden');
     }
 
-    updateGradeCounts();
-    chonKhoi(8);
+    window.addEventListener('load', () => {
+      updateGradeCounts();
+      chonKhoi(8);
+      tryPlayMusic();
+    });
   </script>
 </body>
 </html>
