@@ -137,13 +137,13 @@
   <!-- TOP NAVIGATION BAR -->
   <header class="relative z-20 w-full max-w-6xl mx-auto px-4 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-2.5">
-      <a href="../index.html" class="btn-3d glass-hud px-3.5 py-2 rounded-xl border border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg">
+      <a href="../index.html" onclick="handleSafeExitBeforeNavigate()" class="btn-3d glass-hud px-3.5 py-2 rounded-xl border border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg">
         <span>🏠</span>
         <span>Trang chủ</span>
       </a>
       <div class="glass-hud px-3.5 py-2 rounded-xl border border-white/10 hidden sm:flex items-center gap-2">
         <span class="px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 font-black text-xs">TOÁN 9</span>
-        <span class="text-xs font-bold text-indigo-200">Hành Trình Chinh Phục Đỉnh Căn Thức 3D</span>
+        <span class="text-xs font-bold text-indigo-200">Hành Trình Chinh Phục Đỉnh Căn Thức 3D • Phiên Bản Mới</span>
       </div>
     </div>
 
@@ -171,13 +171,13 @@
     <section id="startScreen" class="animate-stage max-w-4xl mx-auto w-full">
       <div class="glass-card rounded-3xl border-2 border-cyan-400/35 p-6 sm:p-9 shadow-2xl text-center">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-extrabold text-xs sm:text-sm mb-3">
-          🗺️ BẢN ĐỒ PHIÊU LƯU TOÁN HỌC 3D • LỚP 9
+          🗺️ BẢN ĐỒ PHIÊU LƯU TOÁN HỌC 3D • LỚP 9 (BỘ ĐỀ MỚI)
         </div>
         <h1 class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-amber-300 tracking-tight mb-2">
           CHINH PHỤC ĐỈNH CĂN THỨC
         </h1>
         <p class="text-indigo-200 text-sm sm:text-base max-w-2xl mx-auto mb-6 leading-relaxed">
-          Vượt qua <strong class="text-white">30 thử thách</strong> trên bản đồ 3D gồm 3 vùng đất kỳ bí về <em>Căn bậc hai và Căn bậc ba</em>. Hệ thống tự động ghi nhận số lần vào thi ngay khi nhấn Bắt đầu!
+          Mỗi học sinh có tối đa <strong class="text-amber-300">2 lượt thi</strong> với <strong class="text-cyan-300">2 bộ câu hỏi hoàn toàn khác nhau</strong> (30 câu/lượt). Hệ thống tự động lưu điểm và thời gian thực tế ngay cả khi thoát đột ngột!
         </p>
 
         <!-- 3 Stages Map Cards -->
@@ -217,7 +217,7 @@
         <form id="loginForm" onsubmit="handleStartAdventure(event)" class="max-w-xl mx-auto bg-slate-950/75 border border-indigo-400/35 rounded-2xl p-5 text-left">
           <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-3 flex flex-wrap items-center justify-between gap-1">
             <span>🎓 Nhập danh tính nhà thám hiểm</span>
-            <span id="attemptStatusTag" class="text-amber-300">Tổng điểm tối đa: 400 điểm</span>
+            <span id="attemptStatusTag" class="text-amber-300">Mỗi HS tối đa 2 lượt • Tối đa 400đ</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
             <div class="sm:col-span-2">
@@ -231,7 +231,7 @@
           </div>
 
           <div class="text-[11px] text-amber-200/85 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3 py-2 mb-3.5">
-            ⚠️ <strong>Lưu ý chống gian lận:</strong> Ngay khi nhấn <em>Khởi hành</em>, hệ thống sẽ chốt <strong>lượt thi</strong> của em lên Bảng xếp hạng (kể cả khi thoát giữa chừng hoặc tải lại trang).
+            🛡️ <strong>Cơ chế ghi nhận tự động:</strong> Mỗi học sinh được thi <strong>2 lượt với 2 bộ đề khác nhau</strong>. Nếu thoát trang giữa chừng, hệ thống vẫn tự động lưu lại <strong>điểm số &amp; thời gian thực tế tại thời điểm thoát</strong>.
           </div>
 
           <div id="loginError" class="hidden text-xs font-bold text-rose-400 mb-3">⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!</div>
@@ -249,10 +249,10 @@
       <div class="glass-hud rounded-2xl border border-amber-400/45 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shadow-lg">
         <div class="flex items-center gap-2 font-bold text-amber-200">
           <span>🛡️</span>
-          <span id="liveAttemptBannerText">Bạn đang thi LẦN THỨ 1 • Hệ thống đã ghi nhận lượt thi trên máy chủ</span>
+          <span id="liveAttemptBannerText">Bạn đang thi LẦN THỨ 1 / 2 • Bộ đề mới #1</span>
         </div>
         <div id="liveSyncIndicator" class="text-[11px] font-bold text-emerald-300">
-          ● Đã chốt danh sách thi
+          ● Tự động lưu tiến độ theo thời gian thực
         </div>
       </div>
 
@@ -266,7 +266,7 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <span id="stageTitleText" class="text-sm sm:text-base font-black text-cyan-300">VÒNG 1: ĐẢO KHỞI ĐỘNG</span>
                 <span id="stageCoeffBadge" class="px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 font-black text-[11px]">HỆ SỐ 1 (10đ/câu)</span>
-                <span id="hudAttemptBadge" class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/50 text-amber-200 font-black text-[11px]">Lần thi #1</span>
+                <span id="hudAttemptBadge" class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/50 text-amber-200 font-black text-[11px]">Lượt 1/2</span>
               </div>
               <div id="stageSubDesc" class="text-xs text-indigo-200">Trắc nghiệm chọn 1 đáp án đúng A, B, C, D</div>
             </div>
@@ -406,7 +406,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h3 class="text-base sm:text-lg font-black text-amber-300">🏆 BẢNG XẾP HẠNG TRỰC TUYẾN</h3>
-              <div id="lbSyncStatus" class="text-xs text-indigo-300">Xếp hạng: Điểm cao nhất ➔ Thời gian ít nhất (Ghi nhận mọi lần vào thi)</div>
+              <div id="lbSyncStatus" class="text-xs text-indigo-300">Xếp hạng: Điểm cao nhất ➔ Thời gian ít nhất</div>
             </div>
             <button onclick="refreshOnlineLeaderboard()" class="btn-3d px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold">
               🔄 Làm mới BXH
@@ -454,14 +454,15 @@
 
   <script>
     /* =========================================================================
-       1. CẤU HÌNH KẾT NỐI GOOGLE SHEETS & MÃ BÀI HỌC (GAME_ID)
+       1. CẤU HÌNH KẾT NỐI GOOGLE SHEETS & MÃ BÀI HỌC (GAME_ID MỚI ĐỂ THI LẠI TỪ ĐẦU)
        ========================================================================= */
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIAPf-_SYUZpyZ-TKGW-CnE8li-Fhs6-XRrddqjgWkYox7xuz-Wq3dVFIzlY1HYS60DQ/exec";
-    const GAME_ID = "k9-can-bac-hai-can-bac-ba";
+    const GAME_ID = "k9-can-bac-hai-can-bac-ba-v2";
     const PLAYER_KEY = "dcdt_current_player";
     const FALLBACK_LB_KEY = `dcdt_leaderboard_${GAME_ID}`;
     const PLAY_COUNT_KEY = `dcdt_playcount_${GAME_ID}`;
-    const ACTIVE_SESSION_KEY = `dcdt_active_session_${GAME_ID}`;
+    const LIVE_BACKUP_KEY = `dcdt_live_backup_${GAME_ID}`;
+    const MAX_ATTEMPTS_PER_STUDENT = 2;
 
     const STAGE_CONFIG = [
       {
@@ -503,473 +504,470 @@
     ];
 
     /* =========================================================================
-       2. NGÂN HÀNG CÂU HỎI 2 BỘ ĐỀ TƯƠNG TỰ (BỘ LẦN 1 VÀ BỘ LẦN 2)
+       2. HỆ THỐNG 60 CÂU HỎI MỚI HOÀN TOÀN (2 BỘ ĐỀ KHÁC NHAU CHO 2 LƯỢT THI)
+          - BỘ ĐỀ LƯỢT 1: 10 câu Vòng 1 + 10 câu Vòng 2 + 10 câu Vòng 3
+          - BỘ ĐỀ LƯỢT 2: 10 câu Vòng 1 + 10 câu Vòng 2 + 10 câu Vòng 3 (tương tự, số liệu mới)
        ========================================================================= */
     const BANK_ROUND_1_SET_1 = [
       {
-        id: "S1_R1_01",
-        question: "Căn bậc hai số học của $49$ là:",
-        options: ["$7$", "$-7$", "$7$ và $-7$", "$\\sqrt{7}$ và $-\\sqrt{7}$"],
+        id: "N1_R1_01",
+        question: "Căn bậc hai số học của $64$ là:",
+        options: ["$8$", "$-8$", "$8$ và $-8$", "$\\sqrt{8}$ và $-\\sqrt{8}$"],
         answer: 0,
-        explanation: "Vì $7 > 0$ và $7^2 = 49$ nên căn bậc hai số học của $49$ là $\\sqrt{49} = 7$."
+        explanation: "Vì $8 > 0$ và $8^2 = 64$ nên căn bậc hai số học của $64$ là $\\sqrt{64} = 8$."
       },
       {
-        id: "S1_R1_02",
-        question: "Trong các khẳng định sau, khẳng định nào <b>đúng</b>?",
-        options: [
-          "Mọi số thực đều có căn bậc hai.",
-          "Các số thực âm không có căn bậc ba.",
-          "Mọi số thực đều có căn bậc hai số học.",
-          "Các số thực dương có hai căn bậc hai đối nhau."
-        ],
-        answer: 3,
-        explanation: "Mỗi số thực dương $a$ có đúng hai căn bậc hai đối nhau là $\\sqrt{a}$ và $-\\sqrt{a}$."
-      },
-      {
-        id: "S1_R1_03",
-        question: "Cho biết $3,1^2 = 9,61$. Giá trị của $\\sqrt{0,000961}$ là:",
-        options: ["$3,1$", "$0,31$", "$0,031$", "$0,000031$"],
+        id: "N1_R1_02",
+        question: "Trong các số sau, số nào <b>không</b> có căn bậc hai số học?",
+        options: ["$0$", "$2,5$", "$-16$", "$\\dfrac{1}{9}$"],
         answer: 2,
-        explanation: "Ta có $0,031^2 = 0,000961$ và $0,031 > 0$ nên $\\sqrt{0,000961} = 0,031$."
+        explanation: "Chỉ các số thực không âm ($a \\ge 0$) mới có căn bậc hai số học. Số $-16 < 0$ nên không có căn bậc hai."
       },
       {
-        id: "S1_R1_04",
-        question: "Biểu thức nào sau đây có giá trị <b>khác</b> với các biểu thức còn lại?",
+        id: "N1_R1_03",
+        question: "Cho biết $2,7^2 = 7,29$. Giá trị của $\\sqrt{0,000729}$ là:",
+        options: ["$2,7$", "$0,27$", "$0,027$", "$0,0027$"],
+        answer: 2,
+        explanation: "Ta có $0,027^2 = 0,000729$ và $0,027 > 0$ nên $\\sqrt{0,000729} = 0,027$."
+      },
+      {
+        id: "N1_R1_04",
+        question: "Biểu thức nào sau đây có giá trị bằng $-5$?",
         options: [
-          "$\\sqrt{7^2}$",
-          "$\\sqrt{(-7)^2}$",
-          "$(-\\sqrt{7})^2$",
-          "$-(\\sqrt{7})^2$"
+          "$\\sqrt{(-5)^2}$",
+          "$(-\\sqrt{5})^2$",
+          "$-\\sqrt{5^2}$",
+          "$\\sqrt{25}$"
         ],
-        answer: 3,
-        explanation: "Ba biểu thức đầu đều bằng $7$, riêng $-(\\sqrt{7})^2 = -7$."
+        answer: 2,
+        explanation: "Ta có $-\\sqrt{5^2} = -5$, còn ba biểu thức kia đều có giá trị bằng $5$."
       },
       {
-        id: "S1_R1_05",
-        question: "Điều kiện xác định của căn thức bậc hai $\\sqrt{2x - 6}$ là:",
-        options: ["$x \\ge 3$", "$x > 3$", "$x \\le 3$", "$x \\ge -3$"],
+        id: "N1_R1_05",
+        question: "Điều kiện xác định của căn thức bậc hai $\\sqrt{5x + 15}$ là:",
+        options: ["$x \\ge -3$", "$x > -3$", "$x \\le -3$", "$x \\ge 3$"],
         answer: 0,
-        explanation: "Căn thức $\\sqrt{2x - 6}$ xác định khi $2x - 6 \\ge 0 \\Leftrightarrow x \\ge 3$."
+        explanation: "Căn thức $\\sqrt{5x + 15}$ xác định khi $5x + 15 \\ge 0 \\Leftrightarrow x \\ge -3$."
       },
       {
-        id: "S1_R1_06",
-        question: "Rút gọn biểu thức $\\sqrt[3]{(4 - \\sqrt{17})^3}$ ta được:",
+        id: "N1_R1_06",
+        question: "Rút gọn biểu thức $\\sqrt[3]{(5 - \\sqrt{29})^3}$ ta được:",
         options: [
-          "$4 + \\sqrt{17}$",
-          "$4 - \\sqrt{17}$",
-          "$\\sqrt{17} - 4$",
-          "$-4 - \\sqrt{17}$"
+          "$5 + \\sqrt{29}$",
+          "$5 - \\sqrt{29}$",
+          "$\\sqrt{29} - 5$",
+          "$-5 - \\sqrt{29}$"
         ],
         answer: 1,
-        explanation: "Áp dụng $\\sqrt[3]{A^3} = A$ với mọi $A$, ta được $4 - \\sqrt{17}$."
+        explanation: "Áp dụng tính chất $\\sqrt[3]{A^3} = A$ với mọi biểu thức $A$, ta được $5 - \\sqrt{29}$."
       },
       {
-        id: "S1_R1_07",
-        question: "Đưa thừa số ra ngoài dấu căn của biểu thức $\\sqrt{45}$ ta được:",
-        options: ["$9\\sqrt{5}$", "$3\\sqrt{5}$", "$5\\sqrt{3}$", "$15\\sqrt{3}$"],
+        id: "N1_R1_07",
+        question: "Đưa thừa số ra ngoài dấu căn của biểu thức $\\sqrt{48}$ ta được:",
+        options: ["$16\\sqrt{3}$", "$4\\sqrt{3}$", "$3\\sqrt{4}$", "$2\\sqrt{12}$"],
         answer: 1,
-        explanation: "Ta có $\\sqrt{45} = \\sqrt{3^2 \\cdot 5} = 3\\sqrt{5}$."
+        explanation: "Ta có $\\sqrt{48} = \\sqrt{4^2 \\cdot 3} = 4\\sqrt{3}$."
       },
       {
-        id: "S1_R1_08",
-        question: "Trục căn thức ở mẫu của biểu thức $\\dfrac{6}{\\sqrt{3}}$ ta được kết quả là:",
-        options: ["$\\sqrt{3}$", "$2\\sqrt{3}$", "$3\\sqrt{2}$", "$6\\sqrt{3}$"],
+        id: "N1_R1_08",
+        question: "Trục căn thức ở mẫu của biểu thức $\\dfrac{14}{\\sqrt{7}}$ ta được kết quả là:",
+        options: ["$\\sqrt{7}$", "$2\\sqrt{7}$", "$7\\sqrt{2}$", "$14\\sqrt{7}$"],
         answer: 1,
-        explanation: "Nhân cả tử và mẫu với $\\sqrt{3}$: $\\dfrac{6\\sqrt{3}}{3} = 2\\sqrt{3}$."
+        explanation: "Nhân cả tử và mẫu với $\\sqrt{7}$: $\\dfrac{14\\sqrt{7}}{7} = 2\\sqrt{7}$."
       },
       {
-        id: "S1_R1_09",
-        question: "Với $a < 0$, đưa thừa số $a$ vào trong dấu căn của biểu thức $a\\sqrt{5}$ ta được:",
-        options: ["$\\sqrt{5a^2}$", "$-\\sqrt{5a^2}$", "$\\sqrt{5a}$", "$-\\sqrt{5a}$"],
+        id: "N1_R1_09",
+        question: "Với $m < 0$, đưa thừa số $m$ vào trong dấu căn của biểu thức $m\\sqrt{6}$ ta được:",
+        options: ["$\\sqrt{6m^2}$", "$-\\sqrt{6m^2}$", "$\\sqrt{6m}$", "$-\\sqrt{6m}$"],
         answer: 1,
-        explanation: "Vì $a < 0$ nên khi đưa vào trong dấu căn phải đặt dấu trừ phía trước: $a\\sqrt{5} = -\\sqrt{5a^2}$."
+        explanation: "Vì $m < 0$ nên khi đưa thừa số âm vào trong dấu căn phải đặt dấu trừ phía trước: $m\\sqrt{6} = -\\sqrt{6m^2}$."
       },
       {
-        id: "S1_R1_10",
-        question: "Rút gọn biểu thức $\\sqrt{(1 - \\sqrt{3})^2} - \\sqrt{3}$ ta được:",
-        options: ["$1$", "$-1$", "$1 - 2\\sqrt{3}$", "$2\\sqrt{3} - 1$"],
+        id: "N1_R1_10",
+        question: "Rút gọn biểu thức $\\sqrt{(2 - \\sqrt{7})^2} - \\sqrt{7}$ ta được:",
+        options: ["$2$", "$-2$", "$2 - 2\\sqrt{7}$", "$2\\sqrt{7} - 2$"],
         answer: 1,
-        explanation: "$\\sqrt{(1 - \\sqrt{3})^2} = |1 - \\sqrt{3}| = \\sqrt{3} - 1$. Do đó $(\\sqrt{3} - 1) - \\sqrt{3} = -1$."
+        explanation: "$\\sqrt{(2 - \\sqrt{7})^2} = |2 - \\sqrt{7}| = \\sqrt{7} - 2$ (vì $\\sqrt{7} > 2$). Do đó $(\\sqrt{7} - 2) - \\sqrt{7} = -2$."
       }
     ];
 
     const BANK_ROUND_1_SET_2 = [
       {
-        id: "S2_R1_01",
-        question: "Căn bậc hai số học của $81$ là:",
-        options: ["$9$", "$-9$", "$9$ và $-9$", "$\\sqrt{9}$ và $-\\sqrt{9}$"],
+        id: "N2_R1_01",
+        question: "Căn bậc hai số học của $121$ là:",
+        options: ["$11$", "$-11$", "$11$ và $-11$", "$\\sqrt{11}$ và $-\\sqrt{11}$"],
         answer: 0,
-        explanation: "Vì $9 > 0$ và $9^2 = 81$ nên căn bậc hai số học của $81$ là $\\sqrt{81} = 9$."
+        explanation: "Vì $11 > 0$ và $11^2 = 121$ nên căn bậc hai số học của $121$ là $\\sqrt{121} = 11$."
       },
       {
-        id: "S2_R1_02",
-        question: "Trong các khẳng định sau, khẳng định nào <b>sai</b>?",
+        id: "N2_R1_02",
+        question: "Trong các khẳng định sau, khẳng định nào <b>đúng</b>?",
         options: [
-          "Số $0$ có đúng một căn bậc hai là $0$.",
-          "Mọi số thực đều có duy nhất một căn bậc ba.",
-          "Số thực âm có hai căn bậc hai đối nhau.",
-          "Số thực dương $a$ có căn bậc hai số học là $\\sqrt{a}$."
+          "Số $-125$ có căn bậc ba là $-5$.",
+          "Số $-125$ có căn bậc hai là $-5$.",
+          "Số $-125$ không có căn bậc ba.",
+          "Số $125$ có hai căn bậc ba là $5$ và $-5$."
         ],
-        answer: 2,
-        explanation: "Số thực âm không có căn bậc hai (chỉ số dương mới có hai căn bậc hai đối nhau)."
+        answer: 0,
+        explanation: "Vì $(-5)^3 = -125$ nên căn bậc ba duy nhất của $-125$ là $-5$."
       },
       {
-        id: "S2_R1_03",
-        question: "Cho biết $4,2^2 = 17,64$. Giá trị của $\\sqrt{0,001764}$ là:",
-        options: ["$4,2$", "$0,42$", "$0,042$", "$0,0042$"],
+        id: "N2_R1_03",
+        question: "Cho biết $3,4^2 = 11,56$. Giá trị của $\\sqrt{0,001156}$ là:",
+        options: ["$3,4$", "$0,34$", "$0,034$", "$0,0034$"],
         answer: 2,
-        explanation: "Ta có $0,042^2 = 0,001764$ và $0,042 > 0$ nên $\\sqrt{0,001764} = 0,042$."
+        explanation: "Ta có $0,034^2 = 0,001156$ và $0,034 > 0$ nên $\\sqrt{0,001156} = 0,034$."
       },
       {
-        id: "S2_R1_04",
+        id: "N2_R1_04",
         question: "Biểu thức nào sau đây có giá trị <b>khác</b> với các biểu thức còn lại?",
         options: [
-          "$\\sqrt{11^2}$",
-          "$\\sqrt{(-11)^2}$",
-          "$(-\\sqrt{11})^2$",
-          "$-\\sqrt{(-11)^2}$"
+          "$\\sqrt{9^2}$",
+          "$\\sqrt{(-9)^2}$",
+          "$(-\\sqrt{9})^2$",
+          "$-(\\sqrt{9})^2$"
         ],
         answer: 3,
-        explanation: "Ba biểu thức đầu đều bằng $11$, riêng $-\\sqrt{(-11)^2} = -11$."
+        explanation: "Ba biểu thức đầu đều bằng $9$, riêng $-(\\sqrt{9})^2 = -9$."
       },
       {
-        id: "S2_R1_05",
-        question: "Điều kiện xác định của căn thức bậc hai $\\sqrt{3x - 12}$ là:",
-        options: ["$x \\ge 4$", "$x > 4$", "$x \\le 4$", "$x \\ge -4$"],
+        id: "N2_R1_05",
+        question: "Điều kiện xác định của căn thức bậc hai $\\sqrt{4x - 20}$ là:",
+        options: ["$x \\ge 5$", "$x > 5$", "$x \\le 5$", "$x \\ge -5$"],
         answer: 0,
-        explanation: "Căn thức $\\sqrt{3x - 12}$ xác định khi $3x - 12 \\ge 0 \\Leftrightarrow x \\ge 4$."
+        explanation: "Căn thức $\\sqrt{4x - 20}$ xác định khi $4x - 20 \\ge 0 \\Leftrightarrow x \\ge 5$."
       },
       {
-        id: "S2_R1_06",
-        question: "Rút gọn biểu thức $\\sqrt[3]{(3 - \\sqrt{10})^3}$ ta được:",
+        id: "N2_R1_06",
+        question: "Rút gọn biểu thức $\\sqrt[3]{(6 - \\sqrt{40})^3}$ ta được:",
         options: [
-          "$3 + \\sqrt{10}$",
-          "$3 - \\sqrt{10}$",
-          "$\\sqrt{10} - 3$",
-          "$-3 - \\sqrt{10}$"
+          "$6 + \\sqrt{40}$",
+          "$6 - \\sqrt{40}$",
+          "$\\sqrt{40} - 6$",
+          "$-6 - \\sqrt{40}$"
         ],
         answer: 1,
-        explanation: "Áp dụng $\\sqrt[3]{A^3} = A$ với mọi biểu thức $A$, ta được $3 - \\sqrt{10}$."
+        explanation: "Áp dụng $\\sqrt[3]{A^3} = A$ với mọi biểu thức $A$, ta được $6 - \\sqrt{40}$."
       },
       {
-        id: "S2_R1_07",
-        question: "Đưa thừa số ra ngoài dấu căn của biểu thức $\\sqrt{75}$ ta được:",
-        options: ["$25\\sqrt{3}$", "$5\\sqrt{3}$", "$3\\sqrt{5}$", "$15\\sqrt{5}$"],
+        id: "N2_R1_07",
+        question: "Đưa thừa số ra ngoài dấu căn của biểu thức $\\sqrt{50}$ ta được:",
+        options: ["$25\\sqrt{2}$", "$5\\sqrt{2}$", "$2\\sqrt{5}$", "$10\\sqrt{5}$"],
         answer: 1,
-        explanation: "Ta có $\\sqrt{75} = \\sqrt{5^2 \\cdot 3} = 5\\sqrt{3}$."
+        explanation: "Ta có $\\sqrt{50} = \\sqrt{5^2 \\cdot 2} = 5\\sqrt{2}$."
       },
       {
-        id: "S2_R1_08",
-        question: "Trục căn thức ở mẫu của biểu thức $\\dfrac{10}{\\sqrt{5}}$ ta được kết quả là:",
-        options: ["$\\sqrt{5}$", "$2\\sqrt{5}$", "$5\\sqrt{2}$", "$10\\sqrt{5}$"],
+        id: "N2_R1_08",
+        question: "Trục căn thức ở mẫu của biểu thức $\\dfrac{15}{\\sqrt{5}}$ ta được kết quả là:",
+        options: ["$\\sqrt{5}$", "$3\\sqrt{5}$", "$5\\sqrt{3}$", "$15\\sqrt{5}$"],
         answer: 1,
-        explanation: "Nhân cả tử và mẫu với $\\sqrt{5}$: $\\dfrac{10\\sqrt{5}}{5} = 2\\sqrt{5}$."
+        explanation: "Nhân cả tử và mẫu với $\\sqrt{5}$: $\\dfrac{15\\sqrt{5}}{5} = 3\\sqrt{5}$."
       },
       {
-        id: "S2_R1_09",
-        question: "Với $b < 0$, đưa thừa số $b$ vào trong dấu căn của biểu thức $b\\sqrt{7}$ ta được:",
-        options: ["$\\sqrt{7b^2}$", "$-\\sqrt{7b^2}$", "$\\sqrt{7b}$", "$-\\sqrt{7b}$"],
+        id: "N2_R1_09",
+        question: "Với $n < 0$, đưa thừa số $n$ vào trong dấu căn của biểu thức $n\\sqrt{11}$ ta được:",
+        options: ["$\\sqrt{11n^2}$", "$-\\sqrt{11n^2}$", "$\\sqrt{11n}$", "$-\\sqrt{11n}$"],
         answer: 1,
-        explanation: "Vì $b < 0$ nên khi đưa vào trong dấu căn phải đặt dấu trừ phía trước: $b\\sqrt{7} = -\\sqrt{7b^2}$."
+        explanation: "Vì $n < 0$ nên khi đưa vào trong dấu căn phải đặt dấu trừ phía trước: $n\\sqrt{11} = -\\sqrt{11n^2}$."
       },
       {
-        id: "S2_R1_10",
-        question: "Rút gọn biểu thức $\\sqrt{(2 - \\sqrt{5})^2} - \\sqrt{5}$ ta được:",
-        options: ["$2$", "$-2$", "$2 - 2\\sqrt{5}$", "$2\\sqrt{5} - 2$"],
+        id: "N2_R1_10",
+        question: "Rút gọn biểu thức $\\sqrt{(3 - \\sqrt{11})^2} - \\sqrt{11}$ ta được:",
+        options: ["$3$", "$-3$", "$3 - 2\\sqrt{11}$", "$2\\sqrt{11} - 3$"],
         answer: 1,
-        explanation: "$\\sqrt{(2 - \\sqrt{5})^2} = |2 - \\sqrt{5}| = \\sqrt{5} - 2$. Do đó $(\\sqrt{5} - 2) - \\sqrt{5} = -2$."
+        explanation: "$\\sqrt{(3 - \\sqrt{11})^2} = |3 - \\sqrt{11}| = \\sqrt{11} - 3$ (vì $\\sqrt{11} > 3$). Do đó $(\\sqrt{11} - 3) - \\sqrt{11} = -3$."
       }
     ];
 
     const BANK_ROUND_2_SET_1 = [
       {
-        id: "S1_R2_01",
-        question: "Với mọi biểu thức đại số $A$, ta luôn có $\\sqrt{A^2} = A$.",
+        id: "N1_R2_01",
+        question: "Với mọi biểu thức đại số $M$, ta luôn có $\\sqrt{M^2} = -M$.",
         answer: false,
-        explanation: "Sai. Hằng đẳng thức đúng là $\\sqrt{A^2} = |A|$ với mọi biểu thức $A$."
+        explanation: "Sai. Hằng đẳng thức đúng là $\\sqrt{M^2} = |M|$ với mọi biểu thức $M$."
       },
       {
-        id: "S1_R2_02",
-        question: "Căn thức bậc ba $\\sqrt[3]{2x - 5}$ luôn xác định với mọi số thực $x$.",
+        id: "N1_R2_02",
+        question: "Căn thức bậc ba $\\sqrt[3]{7x - 1}$ xác định với mọi số thực $x$.",
         answer: true,
-        explanation: "Đúng. Mọi số thực đều có căn bậc ba nên $\\sqrt[3]{A}$ xác định với mọi $x \\in \\mathbb{R}$."
+        explanation: "Đúng. Mọi số thực đều có căn bậc ba nên $\\sqrt[3]{7x - 1}$ xác định với mọi $x \\in \\mathbb{R}$."
       },
       {
-        id: "S1_R2_03",
-        question: "Số $4$ có hai căn bậc hai là $2$ và $-2$.",
+        id: "N1_R2_03",
+        question: "Số $36$ có hai căn bậc hai đối nhau là $6$ và $-6$.",
         answer: true,
-        explanation: "Đúng. Vì $2^2 = 4$ và $(-2)^2 = 4$ nên $4$ có hai căn bậc hai đối nhau là $2$ và $-2$."
+        explanation: "Đúng. Vì $6^2 = 36$ và $(-6)^2 = 36$ nên $36$ có hai căn bậc hai là $6$ và $-6$."
       },
       {
-        id: "S1_R2_04",
-        question: "Đẳng thức $\\sqrt{A \\cdot B} = \\sqrt{A} \\cdot \\sqrt{B}$ đúng với mọi số thực $A, B$ bất kì.",
+        id: "N1_R2_04",
+        question: "Với $A \\ge 0$ và $B \\ge 0$, ta có $\\sqrt{A \\cdot B} = \\sqrt{A} \\cdot \\sqrt{B}$.",
+        answer: true,
+        explanation: "Đúng. Đây chính là quy tắc khai phương một tích của hai số không âm."
+      },
+      {
+        id: "N1_R2_05",
+        question: "So sánh hai số: $5\\sqrt{2} < 4\\sqrt{3}$.",
         answer: false,
-        explanation: "Sai. Quy tắc khai phương một tích chỉ đúng khi $A \\ge 0$ và $B \\ge 0$."
+        explanation: "Sai. Vì $5\\sqrt{2} = \\sqrt{50}$ và $4\\sqrt{3} = \\sqrt{48}$, mà $50 > 48$ nên $5\\sqrt{2} > 4\\sqrt{3}$."
       },
       {
-        id: "S1_R2_05",
-        question: "So sánh hai số: $3\\sqrt{2} > 2\\sqrt{3}$.",
+        id: "N1_R2_06",
+        question: "Với mọi biểu thức $A$, ta có $\\sqrt[3]{A^3} = A$.",
         answer: true,
-        explanation: "Đúng. Vì $3\\sqrt{2} = \\sqrt{18}$ và $2\\sqrt{3} = \\sqrt{12}$, mà $18 > 12$."
+        explanation: "Đúng. Đây là tính chất đặc trưng của căn bậc ba, đúng với mọi biểu thức $A$."
       },
       {
-        id: "S1_R2_06",
-        question: "Với mọi biểu thức $A$, ta có $\\sqrt[3]{A^3} = |A|$.",
-        answer: false,
-        explanation: "Sai. Với căn bậc ba ta có $\\sqrt[3]{A^3} = A$ với mọi $A$, không dùng dấu giá trị tuyệt đối."
-      },
-      {
-        id: "S1_R2_07",
-        question: "Số $-8$ có căn bậc ba duy nhất là $-2$.",
+        id: "N1_R2_07",
+        question: "Số $-64$ có căn bậc ba duy nhất là $-4$.",
         answer: true,
-        explanation: "Đúng. Vì $(-2)^3 = -8$ và mỗi số thực chỉ có duy nhất một căn bậc ba."
+        explanation: "Đúng. Vì $(-4)^3 = -64$ và mỗi số thực chỉ có duy nhất một căn bậc ba."
       },
       {
-        id: "S1_R2_08",
-        question: "Điều kiện xác định của căn thức $\\sqrt{-3x}$ là $x \\ge 0$.",
-        answer: false,
-        explanation: "Sai. Biểu thức dưới dấu căn không âm khi $-3x \\ge 0 \\Leftrightarrow x \\le 0$."
-      },
-      {
-        id: "S1_R2_09",
-        question: "Giá trị của biểu thức $\\sqrt{2 - 2\\sqrt{2} + 1}$ bằng $1 - \\sqrt{2}$.",
-        answer: false,
-        explanation: "Sai. $\\sqrt{(\\sqrt{2} - 1)^2} = |\\sqrt{2} - 1| = \\sqrt{2} - 1$ (vì $\\sqrt{2} > 1$)."
-      },
-      {
-        id: "S1_R2_10",
-        question: "Với $x < 0$, rút gọn biểu thức $\\sqrt{9x^2}$ ta được kết quả là $-3x$.",
+        id: "N1_R2_08",
+        question: "Điều kiện xác định của căn thức $\\sqrt{8 - 2x}$ là $x \\le 4$.",
         answer: true,
-        explanation: "Đúng. $\\sqrt{9x^2} = |3x| = -3x$ vì $x < 0$."
+        explanation: "Đúng. Biểu thức dưới dấu căn không âm khi $8 - 2x \\ge 0 \\Leftrightarrow x \\le 4$."
+      },
+      {
+        id: "N1_R2_09",
+        question: "Giá trị của biểu thức $\\sqrt{5 - 2\\sqrt{5} + 1}$ bằng $1 - \\sqrt{5}$.",
+        answer: false,
+        explanation: "Sai. $\\sqrt{(\\sqrt{5} - 1)^2} = |\\sqrt{5} - 1| = \\sqrt{5} - 1$ (vì $\\sqrt{5} > 1$)."
+      },
+      {
+        id: "N1_R2_10",
+        question: "Với $x < 0$, rút gọn biểu thức $\\sqrt{25x^2}$ ta được kết quả là $-5x$.",
+        answer: true,
+        explanation: "Đúng. $\\sqrt{25x^2} = |5x| = -5x$ vì $x < 0$."
       }
     ];
 
     const BANK_ROUND_2_SET_2 = [
       {
-        id: "S2_R2_01",
-        question: "Với mọi biểu thức đại số $B$, ta luôn có $\\sqrt{B^2} = |B|$.",
+        id: "N2_R2_01",
+        question: "Với biểu thức $A < 0$, ta có $\\sqrt{A^2} = -A$.",
         answer: true,
-        explanation: "Đúng. Đây chính là hằng đẳng thức căn bậc hai cơ bản $\\sqrt{B^2} = |B|$."
+        explanation: "Đúng. Vì $\\sqrt{A^2} = |A|$ và khi $A < 0$ thì $|A| = -A$."
       },
       {
-        id: "S2_R2_02",
-        question: "Căn thức bậc ba $\\sqrt[3]{4x + 7}$ chỉ xác định khi $4x + 7 \\ge 0$.",
+        id: "N2_R2_02",
+        question: "Căn thức bậc ba $\\sqrt[3]{3 - 9x}$ chỉ xác định khi $x \\le \\dfrac{1}{3}$.",
         answer: false,
-        explanation: "Sai. Căn thức bậc ba $\\sqrt[3]{4x + 7}$ xác định với mọi số thực $x$."
+        explanation: "Sai. Căn thức bậc ba xác định với mọi số thực $x$, không cần điều kiện không âm."
       },
       {
-        id: "S2_R2_03",
-        question: "Số $25$ có căn bậc hai số học là $5$ và $-5$.",
+        id: "N2_R2_03",
+        question: "Căn bậc hai số học của $100$ là $10$.",
+        answer: true,
+        explanation: "Đúng. Vì $10 > 0$ và $10^2 = 100$."
+      },
+      {
+        id: "N2_R2_04",
+        question: "Đẳng thức $\\sqrt{\\dfrac{A}{B}} = \\dfrac{\\sqrt{A}}{\\sqrt{B}}$ đúng với mọi số thực $A$ và $B \\ne 0$.",
         answer: false,
-        explanation: "Sai. Căn bậc hai số học của $25$ chỉ là số dương $5$ (còn $5$ và $-5$ là hai căn bậc hai của $25$)."
+        explanation: "Sai. Quy tắc khai phương một thương chỉ đúng khi $A \\ge 0$ và $B > 0$."
       },
       {
-        id: "S2_R2_04",
-        question: "Với $A \\ge 0$ và $B > 0$, ta luôn có $\\sqrt{\\dfrac{A}{B}} = \\dfrac{\\sqrt{A}}{\\sqrt{B}}$.",
+        id: "N2_R2_05",
+        question: "So sánh hai số: $2\\sqrt{7} > 3\\sqrt{3}$.",
         answer: true,
-        explanation: "Đúng. Đây là quy tắc khai phương một thương khi $A \\ge 0$ và $B > 0$."
+        explanation: "Đúng. Vì $2\\sqrt{7} = \\sqrt{28}$ và $3\\sqrt{3} = \\sqrt{27}$, mà $28 > 27$."
       },
       {
-        id: "S2_R2_05",
-        question: "So sánh hai số: $4\\sqrt{3} < 5\\sqrt{2}$.",
-        answer: true,
-        explanation: "Đúng. Vì $4\\sqrt{3} = \\sqrt{48}$ và $5\\sqrt{2} = \\sqrt{50}$, mà $48 < 50$."
-      },
-      {
-        id: "S2_R2_06",
-        question: "Với mọi số thực $x$, ta luôn có $(\\sqrt[3]{x})^3 = x$.",
-        answer: true,
-        explanation: "Đúng. Theo định nghĩa căn bậc ba, lập phương của $\\sqrt[3]{x}$ luôn bằng chính $x$."
-      },
-      {
-        id: "S2_R2_07",
-        question: "Số $-27$ có căn bậc ba là $-3$.",
-        answer: true,
-        explanation: "Đúng. Vì $(-3)^3 = -27$ nên $\\sqrt[3]{-27} = -3$."
-      },
-      {
-        id: "S2_R2_08",
-        question: "Điều kiện xác định của căn thức $\\sqrt{5 - x}$ là $x \\le 5$.",
-        answer: true,
-        explanation: "Đúng. Căn thức xác định khi $5 - x \\ge 0 \\Leftrightarrow x \\le 5$."
-      },
-      {
-        id: "S2_R2_09",
-        question: "Giá trị của biểu thức $\\sqrt{3 - 2\\sqrt{3} + 1}$ bằng $\\sqrt{3} - 1$.",
-        answer: true,
-        explanation: "Đúng. $\\sqrt{(\\sqrt{3} - 1)^2} = |\\sqrt{3} - 1| = \\sqrt{3} - 1$ (vì $\\sqrt{3} > 1$)."
-      },
-      {
-        id: "S2_R2_10",
-        question: "Với $y < 0$, rút gọn biểu thức $\\sqrt{16y^2}$ ta được kết quả là $4y$.",
+        id: "N2_R2_06",
+        question: "Với mọi số thực $a$, ta có $\\sqrt[3]{a^3} = |a|$.",
         answer: false,
-        explanation: "Sai. $\\sqrt{16y^2} = |4y| = -4y$ vì $y < 0$."
+        explanation: "Sai. Với căn bậc ba ta có $\\sqrt[3]{a^3} = a$, không có dấu giá trị tuyệt đối."
+      },
+      {
+        id: "N2_R2_07",
+        question: "Số $-1000$ có căn bậc ba là $-10$.",
+        answer: true,
+        explanation: "Đúng. Vì $(-10)^3 = -1000$ nên $\\sqrt[3]{-1000} = -10$."
+      },
+      {
+        id: "N2_R2_08",
+        question: "Điều kiện xác định của căn thức $\\sqrt{-6x}$ là $x \\ge 0$.",
+        answer: false,
+        explanation: "Sai. Biểu thức dưới dấu căn không âm khi $-6x \\ge 0 \\Leftrightarrow x \\le 0$."
+      },
+      {
+        id: "N2_R2_09",
+        question: "Giá trị của biểu thức $\\sqrt{6 - 2\\sqrt{6} + 1}$ bằng $\\sqrt{6} - 1$.",
+        answer: true,
+        explanation: "Đúng. $\\sqrt{(\\sqrt{6} - 1)^2} = |\\sqrt{6} - 1| = \\sqrt{6} - 1$ (vì $\\sqrt{6} > 1$)."
+      },
+      {
+        id: "N2_R2_10",
+        question: "Với $x < 0$, rút gọn biểu thức $\\sqrt{36x^2}$ ta được kết quả là $6x$.",
+        answer: false,
+        explanation: "Sai. $\\sqrt{36x^2} = |6x| = -6x$ vì $x < 0$."
       }
     ];
 
     const BANK_ROUND_3_SET_1 = [
       {
-        id: "S1_R3_01",
-        question: "Tính giá trị biểu thức: $A = (\\sqrt{4,1})^2 - (-\\sqrt{6,1})^2$",
-        answer: -2,
+        id: "N1_R3_01",
+        question: "Tính giá trị biểu thức: $A = (\\sqrt{3,8})^2 - (-\\sqrt{7,8})^2$",
+        answer: -4,
         tolerance: 0,
         hint: "Nhập một số nguyên (có thể nhập dấu trừ $-$ ở đầu).",
-        explanation: "$A = 4,1 - 6,1 = -2$."
+        explanation: "$A = 3,8 - 7,8 = -4$."
       },
       {
-        id: "S1_R3_02",
-        question: "Tính giá trị biểu thức: $B = (\\sqrt{101})^2 - \\sqrt{(-99)^2}$",
-        answer: 2,
+        id: "N1_R3_02",
+        question: "Tính giá trị biểu thức: $B = (\\sqrt{65})^2 - \\sqrt{(-60)^2}$",
+        answer: 5,
         tolerance: 0,
         hint: "Nhập một số nguyên.",
-        explanation: "$B = 101 - |-99| = 101 - 99 = 2$."
+        explanation: "$B = 65 - |-60| = 65 - 60 = 5$."
       },
       {
-        id: "S1_R3_03",
-        question: "Tính giá trị của căn thức bậc hai $\\sqrt{b^2 - 4ac}$ với $a = 4,\\; b = -5,\\; c = -6$.",
+        id: "N1_R3_03",
+        question: "Tính giá trị của căn thức bậc hai $\\sqrt{b^2 - 4ac}$ với $a = 3,\\; b = -7,\\; c = -6$.",
         answer: 11,
         tolerance: 0,
         hint: "Nhập một số nguyên dương.",
-        explanation: "$\\sqrt{(-5)^2 - 4 \\cdot 4 \\cdot (-6)} = \\sqrt{25 + 96} = \\sqrt{121} = 11$."
+        explanation: "$\\sqrt{(-7)^2 - 4 \\cdot 3 \\cdot (-6)} = \\sqrt{49 + 72} = \\sqrt{121} = 11$."
       },
       {
-        id: "S1_R3_04",
-        question: "Không dùng máy tính cầm tay, tính giá trị biểu thức: $P = \\sqrt{4,9} \\cdot \\sqrt{1000}$",
-        answer: 70,
+        id: "N1_R3_04",
+        question: "Không dùng máy tính cầm tay, tính giá trị biểu thức: $P = \\sqrt{6,4} \\cdot \\sqrt{1000}$",
+        answer: 80,
         tolerance: 0,
         hint: "Nhập một số nguyên.",
-        explanation: "$P = \\sqrt{4,9 \\cdot 1000} = \\sqrt{4900} = 70$."
+        explanation: "$P = \\sqrt{6,4 \\cdot 1000} = \\sqrt{6400} = 80$."
       },
       {
-        id: "S1_R3_05",
-        question: "Không dùng máy tính cầm tay, tính giá trị biểu thức: $M = \\sqrt{8 + \\sqrt{15}} \\cdot \\sqrt{8 - \\sqrt{15}}$",
-        answer: 7,
-        tolerance: 0,
-        hint: "Nhập một số nguyên.",
-        explanation: "$M = \\sqrt{8^2 - (\\sqrt{15})^2} = \\sqrt{64 - 15} = \\sqrt{49} = 7$."
-      },
-      {
-        id: "S1_R3_06",
-        question: "Tìm $x$, biết rằng: $\\sqrt[3]{-x + 1} = 2$",
-        answer: -7,
-        tolerance: 0,
-        hint: "Nhập một số nguyên.",
-        explanation: "Lập phương hai vế ta được $-x + 1 = 8 \\Rightarrow x = -7$."
-      },
-      {
-        id: "S1_R3_07",
-        question: "Tìm $x$, biết rằng: $5x - \\sqrt[3]{64x^3} = 25$",
-        answer: 25,
-        tolerance: 0,
-        hint: "Nhập một số nguyên.",
-        explanation: "Vì $\\sqrt[3]{64x^3} = 4x$ nên $5x - 4x = 25 \\Rightarrow x = 25$."
-      },
-      {
-        id: "S1_R3_08",
-        question: "Độ dài cạnh khối lập phương có thể tích bằng $0,512\\text{ dm}^3$ là bao nhiêu xăng-ti-mét ($\\text{cm}$)?",
+        id: "N1_R3_05",
+        question: "Không dùng máy tính cầm tay, tính giá trị biểu thức: $M = \\sqrt{9 + \\sqrt{17}} \\cdot \\sqrt{9 - \\sqrt{17}}$",
         answer: 8,
         tolerance: 0,
-        hint: "Chú ý đổi đơn vị từ $\\text{dm}$ sang $\\text{cm}$.",
-        explanation: "Cạnh khối lập phương là $\\sqrt[3]{0,512} = 0,8\\text{ dm} = 8\\text{ cm}$."
+        hint: "Nhập một số nguyên.",
+        explanation: "$M = \\sqrt{9^2 - (\\sqrt{17})^2} = \\sqrt{81 - 17} = \\sqrt{64} = 8$."
       },
       {
-        id: "S1_R3_09",
-        question: "Một vật rơi tự do từ độ cao $396,9\\text{ m}$ theo công thức $S = 4,9t^2$ ($S$ tính bằng mét, $t$ tính bằng giây). Vật chạm đất sau bao nhiêu giây?",
-        answer: 9,
+        id: "N1_R3_06",
+        question: "Tìm $x$, biết rằng: $\\sqrt[3]{-x + 3} = 2$",
+        answer: -5,
+        tolerance: 0,
+        hint: "Nhập một số nguyên.",
+        explanation: "Lập phương hai vế ta được $-x + 3 = 8 \\Rightarrow x = -5$."
+      },
+      {
+        id: "N1_R3_07",
+        question: "Tìm $x$, biết rằng: $6x - \\sqrt[3]{64x^3} = 34$",
+        answer: 17,
+        tolerance: 0,
+        hint: "Nhập một số nguyên.",
+        explanation: "Vì $\\sqrt[3]{64x^3} = 4x$ nên $6x - 4x = 34 \\Rightarrow 2x = 34 \\Rightarrow x = 17$."
+      },
+      {
+        id: "N1_R3_08",
+        question: "Độ dài cạnh khối lập phương có thể tích bằng $0,343\\text{ dm}^3$ là bao nhiêu xăng-ti-mét ($\\text{cm}$)?",
+        answer: 7,
+        tolerance: 0,
+        hint: "Chú ý đổi đơn vị từ $\\text{dm}$ sang $\\text{cm}$.",
+        explanation: "Cạnh khối lập phương là $\\sqrt[3]{0,343} = 0,7\\text{ dm} = 7\\text{ cm}$."
+      },
+      {
+        id: "N1_R3_09",
+        question: "Một vật rơi tự do từ độ cao $313,6\\text{ m}$ theo công thức $S = 4,9t^2$ ($S$ tính bằng mét, $t$ tính bằng giây). Vật chạm đất sau bao nhiêu giây?",
+        answer: 8,
         tolerance: 0,
         hint: "Nhập số giây (số nguyên).",
-        explanation: "$4,9t^2 = 396,9 \\Rightarrow t^2 = 81 \\Rightarrow t = 9$ giây."
+        explanation: "$4,9t^2 = 313,6 \\Rightarrow t^2 = 64 \\Rightarrow t = 8$ giây."
       },
       {
-        id: "S1_R3_10",
-        question: "Tính giá trị biểu thức: $K = \\sqrt[3]{27} - \\sqrt[3]{0,001} + \\sqrt[3]{\\dfrac{1}{8}}$",
+        id: "N1_R3_10",
+        question: "Tính giá trị biểu thức: $K = \\sqrt[3]{8} - \\sqrt[3]{0,001} + \\sqrt[3]{\\dfrac{27}{8}}$",
         answer: 3.4,
         tolerance: 0.001,
         hint: "Nhập số thập phân (dùng dấu chấm hoặc dấu phẩy, ví dụ: 3.4).",
-        explanation: "$K = 3 - 0,1 + 0,5 = 3,4$."
+        explanation: "$K = 2 - 0,1 + 1,5 = 3,4$."
       }
     ];
 
     const BANK_ROUND_3_SET_2 = [
       {
-        id: "S2_R3_01",
-        question: "Tính giá trị biểu thức: $A = (\\sqrt{5,4})^2 - (-\\sqrt{8,4})^2$",
-        answer: -3,
+        id: "N2_R3_01",
+        question: "Tính giá trị biểu thức: $A = (\\sqrt{6,2})^2 - (-\\sqrt{11,2})^2$",
+        answer: -5,
         tolerance: 0,
         hint: "Nhập một số nguyên (có thể nhập dấu trừ $-$ ở đầu).",
-        explanation: "$A = 5,4 - 8,4 = -3$."
+        explanation: "$A = 6,2 - 11,2 = -5$."
       },
       {
-        id: "S2_R3_02",
-        question: "Tính giá trị biểu thức: $B = (\\sqrt{85})^2 - \\sqrt{(-81)^2}$",
-        answer: 4,
+        id: "N2_R3_02",
+        question: "Tính giá trị biểu thức: $B = (\\sqrt{52})^2 - \\sqrt{(-46)^2}$",
+        answer: 6,
         tolerance: 0,
         hint: "Nhập một số nguyên.",
-        explanation: "$B = 85 - |-81| = 85 - 81 = 4$."
+        explanation: "$B = 52 - |-46| = 52 - 46 = 6$."
       },
       {
-        id: "S2_R3_03",
-        question: "Tính giá trị của căn thức bậc hai $\\sqrt{b^2 - 4ac}$ với $a = 2,\\; b = -7,\\; c = -4$.",
-        answer: 9,
+        id: "N2_R3_03",
+        question: "Tính giá trị của căn thức bậc hai $\\sqrt{b^2 - 4ac}$ với $a = 5,\\; b = -6,\\; c = -8$.",
+        answer: 14,
         tolerance: 0,
         hint: "Nhập một số nguyên dương.",
-        explanation: "$\\sqrt{(-7)^2 - 4 \\cdot 2 \\cdot (-4)} = \\sqrt{49 + 32} = \\sqrt{81} = 9$."
+        explanation: "$\\sqrt{(-6)^2 - 4 \\cdot 5 \\cdot (-8)} = \\sqrt{36 + 160} = \\sqrt{196} = 14$."
       },
       {
-        id: "S2_R3_04",
-        question: "Không dùng máy tính cầm tay, tính giá trị biểu thức: $P = \\sqrt{3,6} \\cdot \\sqrt{1000}$",
-        answer: 60,
+        id: "N2_R3_04",
+        question: "Không dùng máy tính cầm tay, tính giá trị biểu thức: $P = \\sqrt{8,1} \\cdot \\sqrt{1000}$",
+        answer: 90,
         tolerance: 0,
         hint: "Nhập một số nguyên.",
-        explanation: "$P = \\sqrt{3,6 \\cdot 1000} = \\sqrt{3600} = 60$."
+        explanation: "$P = \\sqrt{8,1 \\cdot 1000} = \\sqrt{8100} = 90$."
       },
       {
-        id: "S2_R3_05",
-        question: "Không dùng máy tính cầm tay, tính giá trị biểu thức: $M = \\sqrt{10 + \\sqrt{19}} \\cdot \\sqrt{10 - \\sqrt{19}}$",
+        id: "N2_R3_05",
+        question: "Không dùng máy tính cầm tay, tính giá trị biểu thức: $M = \\sqrt{7 + \\sqrt{13}} \\cdot \\sqrt{7 - \\sqrt{13}}$",
+        answer: 6,
+        tolerance: 0,
+        hint: "Nhập một số nguyên.",
+        explanation: "$M = \\sqrt{7^2 - (\\sqrt{13})^2} = \\sqrt{49 - 13} = \\sqrt{36} = 6$."
+      },
+      {
+        id: "N2_R3_06",
+        question: "Tìm $x$, biết rằng: $\\sqrt[3]{-x - 4} = 2$",
+        answer: -12,
+        tolerance: 0,
+        hint: "Nhập một số nguyên.",
+        explanation: "Lập phương hai vế ta được $-x - 4 = 8 \\Rightarrow x = -12$."
+      },
+      {
+        id: "N2_R3_07",
+        question: "Tìm $x$, biết rằng: $8x - \\sqrt[3]{125x^3} = 42$",
+        answer: 14,
+        tolerance: 0,
+        hint: "Nhập một số nguyên.",
+        explanation: "Vì $\\sqrt[3]{125x^3} = 5x$ nên $8x - 5x = 42 \\Rightarrow 3x = 42 \\Rightarrow x = 14$."
+      },
+      {
+        id: "N2_R3_08",
+        question: "Độ dài cạnh khối lập phương có thể tích bằng $0,729\\text{ dm}^3$ là bao nhiêu xăng-ti-mét ($\\text{cm}$)?",
         answer: 9,
         tolerance: 0,
-        hint: "Nhập một số nguyên.",
-        explanation: "$M = \\sqrt{10^2 - (\\sqrt{19})^2} = \\sqrt{100 - 19} = \\sqrt{81} = 9$."
-      },
-      {
-        id: "S2_R3_06",
-        question: "Tìm $x$, biết rằng: $\\sqrt[3]{-x + 2} = 3$",
-        answer: -25,
-        tolerance: 0,
-        hint: "Nhập một số nguyên.",
-        explanation: "Lập phương hai vế ta được $-x + 2 = 27 \\Rightarrow x = -25$."
-      },
-      {
-        id: "S2_R3_07",
-        question: "Tìm $x$, biết rằng: $7x - \\sqrt[3]{125x^3} = 36$",
-        answer: 18,
-        tolerance: 0,
-        hint: "Nhập một số nguyên.",
-        explanation: "Vì $\\sqrt[3]{125x^3} = 5x$ nên $7x - 5x = 36 \\Rightarrow 2x = 36 \\Rightarrow x = 18$."
-      },
-      {
-        id: "S2_R3_08",
-        question: "Độ dài cạnh khối lập phương có thể tích bằng $0,216\\text{ dm}^3$ là bao nhiêu xăng-ti-mét ($\\text{cm}$)?",
-        answer: 6,
-        tolerance: 0,
         hint: "Chú ý đổi đơn vị từ $\\text{dm}$ sang $\\text{cm}$.",
-        explanation: "Cạnh khối lập phương là $\\sqrt[3]{0,216} = 0,6\\text{ dm} = 6\\text{ cm}$."
+        explanation: "Cạnh khối lập phương là $\\sqrt[3]{0,729} = 0,9\\text{ dm} = 9\\text{ cm}$."
       },
       {
-        id: "S2_R3_09",
-        question: "Một vật rơi tự do từ độ cao $176,4\\text{ m}$ theo công thức $S = 4,9t^2$ ($S$ tính bằng mét, $t$ tính bằng giây). Vật chạm đất sau bao nhiêu giây?",
-        answer: 6,
+        id: "N2_R3_09",
+        question: "Một vật rơi tự do từ độ cao $240,1\\text{ m}$ theo công thức $S = 4,9t^2$ ($S$ tính bằng mét, $t$ tính bằng giây). Vật chạm đất sau bao nhiêu giây?",
+        answer: 7,
         tolerance: 0,
         hint: "Nhập số giây (số nguyên).",
-        explanation: "$4,9t^2 = 176,4 \\Rightarrow t^2 = 36 \\Rightarrow t = 6$ giây."
+        explanation: "$4,9t^2 = 240,1 \\Rightarrow t^2 = 49 \\Rightarrow t = 7$ giây."
       },
       {
-        id: "S2_R3_10",
-        question: "Tính giá trị biểu thức: $K = \\sqrt[3]{64} - \\sqrt[3]{0,008} + \\sqrt[3]{\\dfrac{1}{125}}$",
-        answer: 4.0,
+        id: "N2_R3_10",
+        question: "Tính giá trị biểu thức: $K = \\sqrt[3]{125} - \\sqrt[3]{0,027} + \\sqrt[3]{\\dfrac{27}{1000}}$",
+        answer: 5,
         tolerance: 0.001,
-        hint: "Nhập một số nguyên hoặc số thập phân.",
-        explanation: "$K = 4 - 0,2 + 0,2 = 4$."
+        hint: "Nhập một số nguyên.",
+        explanation: "$K = 5 - 0,3 + 0,3 = 5$."
       }
     ];
 
@@ -1241,7 +1239,7 @@
     }
 
     /* =========================================================================
-       5. CHỐNG GIAN LẬN: CHỐT LƯỢT THI NGAY KHI NHẬP TÊN & ĐỒNG BỘ GOOGLE SHEETS
+       5. GHI NHẬN ĐIỂM & THỜI GIAN THỰC TẾ KHI THOÁT ĐỘT NGỘT + 2 LƯỢT ĐỀ MỚI
        ========================================================================= */
     let currentStudent = { name: "", className: "" };
     let allQuestions = [];
@@ -1255,7 +1253,8 @@
     let elapsedSeconds = 0;
     let onlineLeaderboard = [];
     let currentAttemptNumber = 1;
-    let isCurrentAttemptCompleted = false;
+    let isSessionRunning = false;
+    let hasDispatchedFinalOrExit = false;
 
     function isScriptConfigured() {
       return SCRIPT_URL && SCRIPT_URL.startsWith('https://script.google.com/');
@@ -1282,7 +1281,124 @@
       } catch (e) {}
     }
 
-    // Đếm tổng số lần học sinh này đã từng vào thi (kết hợp cả máy chủ Google Sheets và bộ nhớ trình duyệt)
+    // Kiểm tra xem ở lần trước học sinh có thoát đột ngột mà chưa kịp gửi lên mạng không -> tự động đẩy bù lên Google Sheets
+    function flushUnfinishedBackupIfAny() {
+      try {
+        const raw = localStorage.getItem(LIVE_BACKUP_KEY);
+        if (!raw) return;
+        const backup = JSON.parse(raw);
+        if (backup && !backup.flushed && backup.name && backup.className) {
+          backup.flushed = true;
+          localStorage.setItem(LIVE_BACKUP_KEY, JSON.stringify(backup));
+
+          const timeStr = formatDuration(backup.elapsedSeconds || 0);
+          const payload = {
+            name: backup.name,
+            className: backup.className,
+            mode: `'${timeStr} (Lần ${backup.attemptNum} • Thoát sớm ${backup.answeredCount}/30)`,
+            score: Number(backup.totalScore || 0),
+            accuracy: Number(backup.accuracy || 0),
+            maxStreak: Number(backup.totalCorrect || 0),
+            gameId: GAME_ID
+          };
+
+          saveFallbackLeaderboard({
+            ...payload,
+            mode: `${timeStr} (Lần ${backup.attemptNum} • Thoát sớm ${backup.answeredCount}/30)`,
+            timeSec: Number(backup.elapsedSeconds || 0),
+            timestamp: Date.now()
+          });
+
+          if (isScriptConfigured()) {
+            fetch(SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              keepalive: true,
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            }).catch(() => {});
+          }
+        }
+      } catch (e) {}
+    }
+
+    // Cập nhật liên tục trạng thái hiện tại vào localStorage (điểm số hiện tại & thời gian hiện tại)
+    function updateLiveBackupSnapshot() {
+      if (!isSessionRunning || hasDispatchedFinalOrExit) return;
+      const totalScore = roundScores[0] + roundScores[1] + roundScores[2];
+      const totalCorrect = roundCorrectCounts[0] + roundCorrectCounts[1] + roundCorrectCounts[2];
+      const answeredCount = historyList.length;
+      const accuracy = Math.round((totalCorrect / 30) * 100);
+
+      try {
+        localStorage.setItem(LIVE_BACKUP_KEY, JSON.stringify({
+          name: currentStudent.name,
+          className: currentStudent.className,
+          attemptNum: currentAttemptNumber,
+          totalScore,
+          totalCorrect,
+          answeredCount,
+          accuracy,
+          elapsedSeconds,
+          flushed: false
+        }));
+      } catch (e) {}
+    }
+
+    // Gửi ngay điểm số & thời gian tại thời điểm hiện tại lên Google Sheets nếu học sinh thoát đột ngột
+    function sendSuddenExitRecord() {
+      if (!isSessionRunning || hasDispatchedFinalOrExit) return;
+      hasDispatchedFinalOrExit = true;
+      isSessionRunning = false;
+      stopTimer();
+
+      const totalScore = roundScores[0] + roundScores[1] + roundScores[2];
+      const totalCorrect = roundCorrectCounts[0] + roundCorrectCounts[1] + roundCorrectCounts[2];
+      const answeredCount = historyList.length;
+      const accuracy = Math.round((totalCorrect / 30) * 100);
+      const timeFormatted = formatDuration(elapsedSeconds);
+
+      // Đánh dấu đã gửi để không gửi trùng khi mở lại trang
+      try {
+        const raw = localStorage.getItem(LIVE_BACKUP_KEY);
+        if (raw) {
+          const b = JSON.parse(raw);
+          b.flushed = true;
+          localStorage.setItem(LIVE_BACKUP_KEY, JSON.stringify(b));
+        }
+      } catch (e) {}
+
+      const modeText = `${timeFormatted} (Lần ${currentAttemptNumber} • Thoát sớm ${answeredCount}/30)`;
+      const payload = {
+        name: currentStudent.name,
+        className: currentStudent.className,
+        mode: `'${modeText}`,
+        score: totalScore,
+        accuracy: accuracy,
+        maxStreak: totalCorrect,
+        gameId: GAME_ID
+      };
+
+      saveFallbackLeaderboard({
+        ...payload,
+        mode: modeText,
+        timeSec: elapsedSeconds,
+        timestamp: Date.now()
+      });
+
+      if (isScriptConfigured()) {
+        try {
+          fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {}
+      }
+    }
+
     async function resolveNextAttemptNumber(name, className) {
       let localCount = getLocalPlayCount(name, className);
       let serverCount = 0;
@@ -1309,53 +1425,6 @@
       return nextAttempt;
     }
 
-    // Gửi bản ghi "Đang thi / Chưa hoàn thành (0 điểm)" ngay lập tức khi bắt đầu
-    function logAttemptStartToServer(name, className, attemptNum) {
-      const startTag = `'Lần ${attemptNum} (Đang thi / Thoát sớm)`;
-      const payload = {
-        name: name,
-        className: className,
-        mode: startTag,
-        score: 0,
-        accuracy: 0,
-        maxStreak: 0,
-        gameId: GAME_ID
-      };
-
-      // Lưu vào trạng thái phiên đang hoạt động (để phát hiện nếu học sinh F5/tải lại trang giữa chừng)
-      try {
-        localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
-          name,
-          className,
-          attemptNum,
-          startedAt: Date.now(),
-          completed: false
-        }));
-      } catch (e) {}
-
-      // Lưu dự phòng cục bộ
-      saveFallbackLeaderboard({
-        name,
-        className,
-        mode: `Lần ${attemptNum} (Chưa hoàn thành)`,
-        score: 0,
-        accuracy: 0,
-        maxStreak: 0,
-        timeSec: 999998,
-        timestamp: Date.now()
-      });
-
-      // Gửi thẳng lên Google Sheets ngay giây đầu tiên vào thi
-      if (isScriptConfigured()) {
-        fetch(SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        }).catch(() => {});
-      }
-    }
-
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1377,7 +1446,6 @@
         }
       }
 
-      // Trích xuất chuỗi MM:SS nếu có kèm nhãn (VD: "02:58 • Lần 2")
       const match = str.match(/(\d{1,2}):(\d{2})/);
       if (match) {
         return Number(match[1]) * 60 + Number(match[2]);
@@ -1388,7 +1456,7 @@
 
     function formatDuration(sec) {
       const sNum = Number(sec) || 0;
-      if (sNum >= 999998) return 'Chưa xong';
+      if (sNum >= 999999) return '—';
       const m = Math.floor(sNum / 60);
       const s = sNum % 60;
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
@@ -1411,9 +1479,11 @@
       stopTimer();
       elapsedSeconds = 0;
       document.getElementById('timerText').textContent = "00:00";
+      updateLiveBackupSnapshot();
       timerInterval = setInterval(() => {
         elapsedSeconds++;
         document.getElementById('timerText').textContent = formatDuration(elapsedSeconds);
+        updateLiveBackupSnapshot();
       }, 1000);
     }
 
@@ -1472,35 +1542,38 @@
 
     async function startTrackedAttempt() {
       SFX.click();
+      // Nếu đang có phiên thi dở trước đó thì chốt ghi nhận điểm/thời gian hiện tại trước khi qua lượt mới
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+      }
+
       const startBtn = document.getElementById('startAdventureBtn');
       const replayBtn = document.getElementById('replayNextAttemptBtn');
       if (startBtn) {
         startBtn.disabled = true;
-        startBtn.textContent = '⏳ Đang kiểm tra & chốt lượt thi...';
+        startBtn.textContent = '⏳ Đang kiểm tra lượt thi...';
       }
       if (replayBtn) {
         replayBtn.disabled = true;
-        replayBtn.textContent = '⏳ Đang tạo đề mới...';
+        replayBtn.textContent = '⏳ Đang nạp đề mới...';
       }
 
-      // 1. Xác định chính xác số lần vào thi (từ máy chủ + bộ nhớ máy)
       currentAttemptNumber = await resolveNextAttemptNumber(currentStudent.name, currentStudent.className);
-      isCurrentAttemptCompleted = false;
-
-      // 2. Ghi nhận ngay lập tức lên Google Sheets là học sinh đã bắt đầu lượt thi này
-      logAttemptStartToServer(currentStudent.name, currentStudent.className, currentAttemptNumber);
 
       if (startBtn) {
         startBtn.disabled = false;
         startBtn.textContent = '🚀 KHỞI HÀNH CHINH PHỤC BẢN ĐỒ 3D';
       }
-      if (replayBtn) {
-        replayBtn.disabled = false;
-        replayBtn.textContent = `🔄 Thi tiếp Lần ${currentAttemptNumber + 1} (Đề mới)`;
+
+      // Kiểm tra giới hạn 2 lượt thi
+      if (currentAttemptNumber > MAX_ATTEMPTS_PER_STUDENT) {
+        alert(`Em ${currentStudent.name} (${currentStudent.className}) đã hoàn thành đủ ${MAX_ATTEMPTS_PER_STUDENT} lượt thi cho bài này! Hệ thống sẽ chuyển sang Bảng xếp hạng.`);
+        openLeaderboardScreen();
+        return;
       }
 
-      // 3. Chọn bộ đề theo số lần thi (Lần lẻ -> Bộ 1, Lần chẵn -> Bộ 2 tương tự)
-      const useSecondSet = (currentAttemptNumber % 2 === 0);
+      // Lượt 1 -> Bộ đề mới #1; Lượt 2 -> Bộ đề mới #2 (khác hoàn toàn Lượt 1)
+      const useSecondSet = (currentAttemptNumber === 2);
       const srcR1 = useSecondSet ? BANK_ROUND_1_SET_2 : BANK_ROUND_1_SET_1;
       const srcR2 = useSecondSet ? BANK_ROUND_2_SET_2 : BANK_ROUND_2_SET_1;
       const srcR3 = useSecondSet ? BANK_ROUND_3_SET_2 : BANK_ROUND_3_SET_1;
@@ -1510,16 +1583,17 @@
       const r3 = shuffleArray(srcR3).slice(0, 10).map(q => ({ ...q, roundIdx: 2, qType: 'num' }));
       allQuestions = [...r1, ...r2, ...r3];
 
-      // 4. Thông báo rõ cho học sinh biết đang thi lần thứ bao nhiêu
-      document.getElementById('hudAttemptBadge').textContent = `Lần thi #${currentAttemptNumber}`;
+      document.getElementById('hudAttemptBadge').textContent = `Lượt ${currentAttemptNumber}/${MAX_ATTEMPTS_PER_STUDENT}`;
       document.getElementById('liveAttemptBannerText').innerHTML =
-        `Bạn đang thi <strong>LẦN THỨ ${currentAttemptNumber}</strong> (${useSecondSet ? 'Bộ đề tương tự #2' : 'Bộ đề chuẩn #1'}) • Lượt thi đã được ghi nhận!`;
+        `Bạn đang thi <strong>LẦN THỨ ${currentAttemptNumber} / ${MAX_ATTEMPTS_PER_STUDENT}</strong> (${useSecondSet ? 'Bộ đề #2' : 'Bộ đề #1'}) • Thoát trang sẽ tự lưu điểm &amp; thời gian hiện tại!`;
 
       currentGlobalIdx = 0;
       streak = 0;
       roundScores = [0, 0, 0];
       roundCorrectCounts = [0, 0, 0];
       historyList = [];
+      isSessionRunning = true;
+      hasDispatchedFinalOrExit = false;
 
       steppingStones.forEach((st, idx) => {
         st.material.color.setHex(idx < 10 ? 0x22d3ee : (idx < 20 ? 0xfbbf24 : 0xf43f5e));
@@ -1829,6 +1903,7 @@
       });
 
       updateScoreHud();
+      updateLiveBackupSnapshot();
       renderStageNodes(roundIdx, currentGlobalIdx % 10);
 
       const fb = document.getElementById('feedbackBox');
@@ -1871,7 +1946,7 @@
       const nextCfg = STAGE_CONFIG[nextRoundIdx];
 
       document.getElementById('modalStageEmoji').textContent = nextCfg.icon;
-      document.getElementById('modalStageTag').textContent = `HOÀN THÀNH VÒNG ${prevRoundIdx + 1} (LẦN THI #${currentAttemptNumber})`;
+      document.getElementById('modalStageTag').textContent = `HOÀN THÀNH VÒNG ${prevRoundIdx + 1} (LƯỢT ${currentAttemptNumber}/${MAX_ATTEMPTS_PER_STUDENT})`;
       document.getElementById('modalStageTitle').textContent = `Tiến Vào ${nextCfg.name}`;
       document.getElementById('modalStageSummary').innerHTML =
         `Chúc mừng <strong>${escapeHtml(currentStudent.name)}</strong> đã vượt qua Vòng ${prevRoundIdx + 1} với <strong>${roundScores[prevRoundIdx]} điểm</strong> (đúng ${roundCorrectCounts[prevRoundIdx]}/10 câu)!`;
@@ -2012,9 +2087,10 @@
         const parsedSec = parseTimeToSeconds(item.timeSec !== undefined ? item.timeSec : rawMode);
         const timeStr = formatDuration(parsedSec);
 
-        // Giữ lại thông tin số lần thi nếu có trong cột mode
-        const attemptMatch = rawMode.match(/\(Lần\s*\d+[^)]*\)/i);
-        const attemptLabel = attemptMatch ? `<span class="ml-1 text-[11px] text-amber-300 font-bold">${escapeHtml(attemptMatch[0])}</span>` : '';
+        const attemptMatch = rawMode.match(/\((Lần[^)]+)\)/i);
+        const attemptLabel = attemptMatch
+          ? `<span class="ml-1 text-[11px] ${rawMode.includes('Thoát sớm') ? 'text-rose-300' : 'text-amber-300'} font-bold">${escapeHtml(attemptMatch[0])}</span>`
+          : '';
 
         const tr = document.createElement('tr');
         tr.className = `border-b border-white/10 ${isMe ? 'bg-cyan-500/20 font-extrabold' : 'hover:bg-white/5'}`;
@@ -2032,9 +2108,10 @@
 
     async function finishAllRounds() {
       stopTimer();
-      isCurrentAttemptCompleted = true;
+      isSessionRunning = false;
+      hasDispatchedFinalOrExit = true;
       try {
-        localStorage.removeItem(ACTIVE_SESSION_KEY);
+        localStorage.removeItem(LIVE_BACKUP_KEY);
       } catch (e) {}
 
       SFX.stageUp();
@@ -2045,7 +2122,7 @@
       const totalCorrect = roundCorrectCounts[0] + roundCorrectCounts[1] + roundCorrectCounts[2];
       const accuracy = Math.round((totalCorrect / 30) * 100);
 
-      document.getElementById('resStudentBadge').textContent = `👤 ${currentStudent.name} • Lớp ${currentStudent.className} • Hoàn thành Lần thi #${currentAttemptNumber}`;
+      document.getElementById('resStudentBadge').textContent = `👤 ${currentStudent.name} • Lớp ${currentStudent.className} • Hoàn thành Lần ${currentAttemptNumber}/${MAX_ATTEMPTS_PER_STUDENT}`;
       document.getElementById('finalTotalScore').textContent = totalScore;
       document.getElementById('finalAccuracyLine').textContent = `Đúng ${totalCorrect}/30 câu (${accuracy}%) • Thời gian ${formatDuration(elapsedSeconds)}`;
 
@@ -2058,7 +2135,13 @@
 
       const replayBtn = document.getElementById('replayNextAttemptBtn');
       if (replayBtn) {
-        replayBtn.textContent = `🔄 Thi tiếp Lần ${currentAttemptNumber + 1} (Đề mới)`;
+        if (currentAttemptNumber < MAX_ATTEMPTS_PER_STUDENT) {
+          replayBtn.disabled = false;
+          replayBtn.classList.remove('hidden');
+          replayBtn.textContent = `🔄 Thi tiếp Lần ${currentAttemptNumber + 1} (Đề mới)`;
+        } else {
+          replayBtn.classList.add('hidden');
+        }
       }
 
       const revBox = document.getElementById('reviewSection');
@@ -2101,6 +2184,10 @@
 
     function openLeaderboardScreen() {
       SFX.click();
+      // Nếu học sinh đang thi giữa chừng mà bấm xem BXH (thoát khỏi bài thi), ghi nhận điểm/thời gian hiện tại
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+      }
       if (historyList.length === 0) {
         document.getElementById('resStudentBadge').textContent = currentStudent.name
           ? `👤 ${currentStudent.name} • Lớp ${currentStudent.className}`
@@ -2108,6 +2195,16 @@
         document.getElementById('finalTotalScore').textContent = '—';
         document.getElementById('finalRankText').textContent = 'TOP';
         document.getElementById('finalRankSub').textContent = 'Hoàn thành 3 vòng để ghi danh!';
+      }
+      const replayBtn = document.getElementById('replayNextAttemptBtn');
+      if (replayBtn && currentStudent.name) {
+        const played = getLocalPlayCount(currentStudent.name, currentStudent.className);
+        if (played >= MAX_ATTEMPTS_PER_STUDENT) {
+          replayBtn.classList.add('hidden');
+        } else {
+          replayBtn.classList.remove('hidden');
+          replayBtn.textContent = `🔄 Thi Lần ${played + 1} (Đề mới)`;
+        }
       }
       showOnlyScreen('resultScreen');
       refreshOnlineLeaderboard();
@@ -2125,21 +2222,36 @@
 
     function returnToLogin() {
       SFX.click();
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+      }
       stopTimer();
       updateAttemptHintOnStart();
       showOnlyScreen('startScreen');
+    }
+
+    function handleSafeExitBeforeNavigate() {
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+      }
     }
 
     function updateAttemptHintOnStart() {
       const nameVal = document.getElementById('studentNameInput').value.trim();
       const classVal = document.getElementById('studentClassInput').value.trim();
       const tagEl = document.getElementById('attemptStatusTag');
+      const btnEl = document.getElementById('startAdventureBtn');
       if (nameVal && classVal) {
         const played = getLocalPlayCount(nameVal, classVal);
-        if (played >= 1) {
-          tagEl.textContent = `Đã ghi nhận ${played} lần vào thi • Lượt kế tiếp là LẦN ${played + 1}`;
+        if (played >= MAX_ATTEMPTS_PER_STUDENT) {
+          tagEl.textContent = `Đã dùng hết ${MAX_ATTEMPTS_PER_STUDENT}/${MAX_ATTEMPTS_PER_STUDENT} lượt thi`;
+          if (btnEl) btnEl.textContent = '🏆 XEM KẾT QUẢ & BẢNG XẾP HẠNG';
+        } else if (played >= 1) {
+          tagEl.textContent = `Đã thi ${played}/${MAX_ATTEMPTS_PER_STUDENT} lượt • Lượt kế tiếp là LẦN ${played + 1}`;
+          if (btnEl) btnEl.textContent = `🚀 BẮT ĐẦU THI LẦN ${played + 1} (ĐỀ MỚI)`;
         } else {
-          tagEl.textContent = 'Tổng điểm tối đa: 400 điểm';
+          tagEl.textContent = `Mỗi HS tối đa ${MAX_ATTEMPTS_PER_STUDENT} lượt • Tối đa 400đ`;
+          if (btnEl) btnEl.textContent = '🚀 KHỞI HÀNH CHINH PHỤC BẢN ĐỒ 3D';
         }
       }
     }
@@ -2183,14 +2295,25 @@
       anim();
     }
 
+    // Bắt mọi trường hợp đóng tab, tắt trình duyệt, chuyển ứng dụng trên điện thoại hoặc F5 đột ngột
+    window.addEventListener('pagehide', () => {
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+      }
+    });
+
     window.addEventListener('beforeunload', (e) => {
-      if (allQuestions.length > 0 && !isCurrentAttemptCompleted) {
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
         e.preventDefault();
         e.returnValue = '';
       }
     });
 
     window.onload = function () {
+      // Nếu phiên trước bị tắt đột ngột mà chưa kịp gửi mạng, gửi bù ngay khi mở lại trang
+      flushUnfinishedBackupIfAny();
+
       init3DScene();
       try {
         const saved = JSON.parse(localStorage.getItem(PLAYER_KEY));
