@@ -1,4 +1,14 @@
 const DANH_SACH_GAME = [
+ // --- KHỐI 6 --- 
+ {
+    khoi: 6,
+    chuong: "Chương III • Số nguyên",
+    tenBai: "Hành Trình Chinh Phục Tri Thức 3D: Ôn Tập Số Nguyên",
+    moTa: "Phiêu lưu qua 3 vùng đất (Rừng Ánh Sáng, Sa Mạc Bí Ẩn, Lâu Đài Bóng Tối) để chinh phục số nguyên Toán 6.",
+    duongDan: "games/k6-on-tap-chuong-2.html",
+    icon: "🌲",
+    trangThai: "MỚI"
+  },
   // --- KHỐI 8 ---
   {
     khoi: 8,
