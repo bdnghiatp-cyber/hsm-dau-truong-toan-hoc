@@ -177,7 +177,7 @@
           CHINH PHỤC ĐỈNH CĂN THỨC
         </h1>
         <p class="text-indigo-200 text-sm sm:text-base max-w-2xl mx-auto mb-6 leading-relaxed">
-          Vượt qua <strong class="text-white">30 thử thách</strong> trên bản đồ 3D gồm 3 vùng đất kỳ bí về <em>Căn bậc hai và Căn bậc ba</em>. Khi chơi lại lần 2, hệ thống tự động nạp <strong class="text-cyan-300">bộ câu hỏi tương tự mới hoàn toàn</strong>!
+          Vượt qua <strong class="text-white">30 thử thách</strong> trên bản đồ 3D gồm 3 vùng đất kỳ bí về <em>Căn bậc hai và Căn bậc ba</em>. Hệ thống tự động ghi nhận số lần vào thi ngay khi nhấn Bắt đầu!
         </p>
 
         <!-- 3 Stages Map Cards -->
@@ -215,22 +215,27 @@
 
         <!-- Login Form -->
         <form id="loginForm" onsubmit="handleStartAdventure(event)" class="max-w-xl mx-auto bg-slate-950/75 border border-indigo-400/35 rounded-2xl p-5 text-left">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-3 flex items-center justify-between">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-3 flex flex-wrap items-center justify-between gap-1">
             <span>🎓 Nhập danh tính nhà thám hiểm</span>
             <span id="attemptStatusTag" class="text-amber-300">Tổng điểm tối đa: 400 điểm</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
             <div class="sm:col-span-2">
-              <input id="studentNameInput" type="text" required maxlength="40" placeholder="Họ và tên (VD: Nguyễn Văn An)"
+              <input id="studentNameInput" type="text" required maxlength="40" oninput="updateAttemptHintOnStart()" placeholder="Họ và tên (VD: Nguyễn Văn An)"
                 class="w-full px-4 py-3 rounded-xl bg-slate-900 border-2 border-indigo-500/40 focus:border-cyan-400 text-white font-semibold text-sm outline-none" />
             </div>
             <div>
-              <input id="studentClassInput" type="text" required maxlength="15" placeholder="Lớp (VD: 9A3)"
+              <input id="studentClassInput" type="text" required maxlength="15" oninput="updateAttemptHintOnStart()" placeholder="Lớp (VD: 9A3)"
                 class="w-full px-4 py-3 rounded-xl bg-slate-900 border-2 border-indigo-500/40 focus:border-cyan-400 text-white font-semibold text-sm outline-none" />
             </div>
           </div>
+
+          <div class="text-[11px] text-amber-200/85 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3 py-2 mb-3.5">
+            ⚠️ <strong>Lưu ý chống gian lận:</strong> Ngay khi nhấn <em>Khởi hành</em>, hệ thống sẽ chốt <strong>lượt thi</strong> của em lên Bảng xếp hạng (kể cả khi thoát giữa chừng hoặc tải lại trang).
+          </div>
+
           <div id="loginError" class="hidden text-xs font-bold text-rose-400 mb-3">⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!</div>
-          <button type="submit" class="btn-3d w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 font-black text-base sm:text-lg shadow-xl shadow-cyan-500/20">
+          <button id="startAdventureBtn" type="submit" class="btn-3d w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 font-black text-base sm:text-lg shadow-xl shadow-cyan-500/20">
             🚀 KHỞI HÀNH CHINH PHỤC BẢN ĐỒ 3D
           </button>
         </form>
@@ -239,6 +244,17 @@
 
     <!-- ==================== SCREEN 2: 3D MAP GAMEPLAY ==================== -->
     <section id="gameScreen" class="hidden flex-col gap-3.5 max-w-5xl mx-auto w-full">
+
+      <!-- Live Anti-cheat Attempt Notification Banner -->
+      <div class="glass-hud rounded-2xl border border-amber-400/45 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shadow-lg">
+        <div class="flex items-center gap-2 font-bold text-amber-200">
+          <span>🛡️</span>
+          <span id="liveAttemptBannerText">Bạn đang thi LẦN THỨ 1 • Hệ thống đã ghi nhận lượt thi trên máy chủ</span>
+        </div>
+        <div id="liveSyncIndicator" class="text-[11px] font-bold text-emerald-300">
+          ● Đã chốt danh sách thi
+        </div>
+      </div>
 
       <!-- 3D Map Progress & Live Scoreboard Bar -->
       <div class="glass-hud rounded-2xl border border-white/15 p-3 sm:p-4 shadow-xl">
@@ -250,7 +266,7 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <span id="stageTitleText" class="text-sm sm:text-base font-black text-cyan-300">VÒNG 1: ĐẢO KHỞI ĐỘNG</span>
                 <span id="stageCoeffBadge" class="px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 font-black text-[11px]">HỆ SỐ 1 (10đ/câu)</span>
-                <span id="hudAttemptBadge" class="px-2 py-0.5 rounded-md bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 font-bold text-[11px]">Lượt 1</span>
+                <span id="hudAttemptBadge" class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/50 text-amber-200 font-black text-[11px]">Lần thi #1</span>
               </div>
               <div id="stageSubDesc" class="text-xs text-indigo-200">Trắc nghiệm chọn 1 đáp án đúng A, B, C, D</div>
             </div>
@@ -390,7 +406,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h3 class="text-base sm:text-lg font-black text-amber-300">🏆 BẢNG XẾP HẠNG TRỰC TUYẾN</h3>
-              <div id="lbSyncStatus" class="text-xs text-indigo-300">Xếp hạng: Điểm cao nhất ➔ Thời gian ít nhất</div>
+              <div id="lbSyncStatus" class="text-xs text-indigo-300">Xếp hạng: Điểm cao nhất ➔ Thời gian ít nhất (Ghi nhận mọi lần vào thi)</div>
             </div>
             <button onclick="refreshOnlineLeaderboard()" class="btn-3d px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold">
               🔄 Làm mới BXH
@@ -405,7 +421,7 @@
                   <th class="py-2.5 px-3 text-center">Lớp</th>
                   <th class="py-2.5 px-3 text-right">Tổng điểm</th>
                   <th class="py-2.5 px-3 text-center">Đúng</th>
-                  <th class="py-2.5 px-3 text-center">Thời gian</th>
+                  <th class="py-2.5 px-3 text-center">Thời gian / Trạng thái</th>
                 </tr>
               </thead>
               <tbody id="leaderboardBody"></tbody>
@@ -415,8 +431,8 @@
 
         <!-- Bottom Action Buttons -->
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <button onclick="restartFullAdventure()" class="btn-3d px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-sm sm:text-base shadow-lg">
-            🔄 Chơi lại Lần 2 (Đề mới)
+          <button id="replayNextAttemptBtn" onclick="startTrackedAttempt()" class="btn-3d px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-sm sm:text-base shadow-lg">
+            🔄 Thi tiếp Lần 2 (Đề mới)
           </button>
           <button onclick="toggleReviewSection()" class="btn-3d px-5 py-3 rounded-xl bg-indigo-600/80 hover:bg-indigo-600 border border-indigo-400/40 text-white font-bold text-sm sm:text-base">
             📋 Xem lại 30 câu đã làm
@@ -445,6 +461,7 @@
     const PLAYER_KEY = "dcdt_current_player";
     const FALLBACK_LB_KEY = `dcdt_leaderboard_${GAME_ID}`;
     const PLAY_COUNT_KEY = `dcdt_playcount_${GAME_ID}`;
+    const ACTIVE_SESSION_KEY = `dcdt_active_session_${GAME_ID}`;
 
     const STAGE_CONFIG = [
       {
@@ -1224,7 +1241,7 @@
     }
 
     /* =========================================================================
-       5. GAME STATE, GIẢI MÃ THỜI GIAN GOOGLE SHEETS & ĐỀ LẦN 1 / LẦN 2
+       5. CHỐNG GIAN LẬN: CHỐT LƯỢT THI NGAY KHI NHẬP TÊN & ĐỒNG BỘ GOOGLE SHEETS
        ========================================================================= */
     let currentStudent = { name: "", className: "" };
     let allQuestions = [];
@@ -1238,26 +1255,104 @@
     let elapsedSeconds = 0;
     let onlineLeaderboard = [];
     let currentAttemptNumber = 1;
+    let isCurrentAttemptCompleted = false;
 
-    function getStudentPlayCount(name, className) {
+    function isScriptConfigured() {
+      return SCRIPT_URL && SCRIPT_URL.startsWith('https://script.google.com/');
+    }
+
+    function normalizeStudentKey(name, className) {
+      return `${String(name || '').trim().toLowerCase()}_${String(className || '').trim().toUpperCase()}`;
+    }
+
+    function getLocalPlayCount(name, className) {
       try {
         const map = JSON.parse(localStorage.getItem(PLAY_COUNT_KEY) || '{}');
-        const key = `${name.trim().toLowerCase()}_${className.trim().toUpperCase()}`;
-        return Number(map[key] || 0);
+        return Number(map[normalizeStudentKey(name, className)] || 0);
       } catch (e) {
         return 0;
       }
     }
 
-    function incrementStudentPlayCount(name, className) {
+    function setLocalPlayCount(name, className, count) {
       try {
         const map = JSON.parse(localStorage.getItem(PLAY_COUNT_KEY) || '{}');
-        const key = `${name.trim().toLowerCase()}_${className.trim().toUpperCase()}`;
-        map[key] = Number(map[key] || 0) + 1;
+        map[normalizeStudentKey(name, className)] = count;
         localStorage.setItem(PLAY_COUNT_KEY, JSON.stringify(map));
-        return map[key];
-      } catch (e) {
-        return 1;
+      } catch (e) {}
+    }
+
+    // Đếm tổng số lần học sinh này đã từng vào thi (kết hợp cả máy chủ Google Sheets và bộ nhớ trình duyệt)
+    async function resolveNextAttemptNumber(name, className) {
+      let localCount = getLocalPlayCount(name, className);
+      let serverCount = 0;
+
+      if (isScriptConfigured()) {
+        try {
+          const res = await fetch(`${SCRIPT_URL}?gameId=${encodeURIComponent(GAME_ID)}`);
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            onlineLeaderboard = sortLeaderboardList(data);
+            const normName = name.trim().toLowerCase();
+            const normClass = className.trim().toUpperCase();
+            serverCount = data.filter(item =>
+              String(item.name || '').trim().toLowerCase() === normName &&
+              String(item.className || '').trim().toUpperCase() === normClass
+            ).length;
+          }
+        } catch (e) {}
+      }
+
+      const previousAttempts = Math.max(localCount, serverCount);
+      const nextAttempt = previousAttempts + 1;
+      setLocalPlayCount(name, className, nextAttempt);
+      return nextAttempt;
+    }
+
+    // Gửi bản ghi "Đang thi / Chưa hoàn thành (0 điểm)" ngay lập tức khi bắt đầu
+    function logAttemptStartToServer(name, className, attemptNum) {
+      const startTag = `'Lần ${attemptNum} (Đang thi / Thoát sớm)`;
+      const payload = {
+        name: name,
+        className: className,
+        mode: startTag,
+        score: 0,
+        accuracy: 0,
+        maxStreak: 0,
+        gameId: GAME_ID
+      };
+
+      // Lưu vào trạng thái phiên đang hoạt động (để phát hiện nếu học sinh F5/tải lại trang giữa chừng)
+      try {
+        localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
+          name,
+          className,
+          attemptNum,
+          startedAt: Date.now(),
+          completed: false
+        }));
+      } catch (e) {}
+
+      // Lưu dự phòng cục bộ
+      saveFallbackLeaderboard({
+        name,
+        className,
+        mode: `Lần ${attemptNum} (Chưa hoàn thành)`,
+        score: 0,
+        accuracy: 0,
+        maxStreak: 0,
+        timeSec: 999998,
+        timestamp: Date.now()
+      });
+
+      // Gửi thẳng lên Google Sheets ngay giây đầu tiên vào thi
+      if (isScriptConfigured()) {
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
       }
     }
 
@@ -1270,36 +1365,22 @@
       return copy;
     }
 
-    /**
-     * Giải mã chính xác cả chuỗi MM:SS thông thường lẫn chuỗi ngày ISO năm 1899
-     * do Google Sheets tự động ép kiểu (ví dụ "1899-12-30T01:12:30.000Z" -> 8 phút 19 giây = 499 giây).
-     */
     function parseTimeToSeconds(timeVal) {
       if (typeof timeVal === 'number' && !isNaN(timeVal)) return timeVal;
       let str = String(timeVal || '').trim().replace(/^'/, '');
 
-      // Trường hợp 1: Chuỗi ngày ISO do Google Sheets tự chuyển từ định dạng giờ (1899-12-30T...)
       if (str.includes('T') && str.endsWith('Z')) {
         const d = new Date(str);
         if (!isNaN(d.getTime())) {
-          // Google Sheets lưu 02:58 dưới dạng 2 giờ 58 phút theo múi giờ Việt Nam (UTC+7)
           const vnDate = new Date(d.getTime() + 7 * 3600 * 1000);
-          const mins = vnDate.getUTCHours();
-          const secs = vnDate.getUTCMinutes();
-          return mins * 60 + secs;
+          return vnDate.getUTCHours() * 60 + vnDate.getUTCMinutes();
         }
       }
 
-      // Trường hợp 2: Chuỗi "MM:SS" hoặc "HH:MM:SS" chuẩn
-      if (str.includes(':')) {
-        const parts = str.split(':').map(Number);
-        if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
-          return parts[0] * 60 + parts[1];
-        }
-        if (parts.length === 3 && !isNaN(parts[0]) && !isNaN(parts[1]) && !isNaN(parts[2])) {
-          // Google Sheets hiển thị MM:SS dưới dạng HH:MM:00
-          return parts[0] * 60 + parts[1];
-        }
+      // Trích xuất chuỗi MM:SS nếu có kèm nhãn (VD: "02:58 • Lần 2")
+      const match = str.match(/(\d{1,2}):(\d{2})/);
+      if (match) {
+        return Number(match[1]) * 60 + Number(match[2]);
       }
 
       return 999999;
@@ -1307,13 +1388,12 @@
 
     function formatDuration(sec) {
       const sNum = Number(sec) || 0;
-      if (sNum >= 999999) return '—';
+      if (sNum >= 999998) return 'Chưa xong';
       const m = Math.floor(sNum / 60);
       const s = sNum % 60;
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    // Sắp xếp chuẩn: 1. Tổng điểm cao nhất -> 2. Thời gian hoàn thành ít nhất -> 3. Chính xác cao hơn
     function sortLeaderboardList(list) {
       return [...list].sort((a, b) => {
         const scoreDiff = Number(b.score || 0) - Number(a.score || 0);
@@ -1370,7 +1450,7 @@
       if (id === 'gameScreen') target.classList.add('flex');
     }
 
-    function handleStartAdventure(e) {
+    async function handleStartAdventure(e) {
       e.preventDefault();
       const nameVal = document.getElementById('studentNameInput').value.trim();
       const classVal = document.getElementById('studentClassInput').value.trim().toUpperCase();
@@ -1387,14 +1467,40 @@
       document.getElementById('topStudentLabel').textContent = `${nameVal} (${classVal})`;
       document.getElementById('topStudentBadge').classList.remove('hidden');
 
-      restartFullAdventure();
+      await startTrackedAttempt();
     }
 
-    function restartFullAdventure() {
+    async function startTrackedAttempt() {
       SFX.click();
-      currentAttemptNumber = incrementStudentPlayCount(currentStudent.name, currentStudent.className);
-      const useSecondSet = (currentAttemptNumber % 2 === 0);
+      const startBtn = document.getElementById('startAdventureBtn');
+      const replayBtn = document.getElementById('replayNextAttemptBtn');
+      if (startBtn) {
+        startBtn.disabled = true;
+        startBtn.textContent = '⏳ Đang kiểm tra & chốt lượt thi...';
+      }
+      if (replayBtn) {
+        replayBtn.disabled = true;
+        replayBtn.textContent = '⏳ Đang tạo đề mới...';
+      }
 
+      // 1. Xác định chính xác số lần vào thi (từ máy chủ + bộ nhớ máy)
+      currentAttemptNumber = await resolveNextAttemptNumber(currentStudent.name, currentStudent.className);
+      isCurrentAttemptCompleted = false;
+
+      // 2. Ghi nhận ngay lập tức lên Google Sheets là học sinh đã bắt đầu lượt thi này
+      logAttemptStartToServer(currentStudent.name, currentStudent.className, currentAttemptNumber);
+
+      if (startBtn) {
+        startBtn.disabled = false;
+        startBtn.textContent = '🚀 KHỞI HÀNH CHINH PHỤC BẢN ĐỒ 3D';
+      }
+      if (replayBtn) {
+        replayBtn.disabled = false;
+        replayBtn.textContent = `🔄 Thi tiếp Lần ${currentAttemptNumber + 1} (Đề mới)`;
+      }
+
+      // 3. Chọn bộ đề theo số lần thi (Lần lẻ -> Bộ 1, Lần chẵn -> Bộ 2 tương tự)
+      const useSecondSet = (currentAttemptNumber % 2 === 0);
       const srcR1 = useSecondSet ? BANK_ROUND_1_SET_2 : BANK_ROUND_1_SET_1;
       const srcR2 = useSecondSet ? BANK_ROUND_2_SET_2 : BANK_ROUND_2_SET_1;
       const srcR3 = useSecondSet ? BANK_ROUND_3_SET_2 : BANK_ROUND_3_SET_1;
@@ -1404,9 +1510,10 @@
       const r3 = shuffleArray(srcR3).slice(0, 10).map(q => ({ ...q, roundIdx: 2, qType: 'num' }));
       allQuestions = [...r1, ...r2, ...r3];
 
-      document.getElementById('hudAttemptBadge').textContent = useSecondSet
-        ? `Lần ${currentAttemptNumber} (Đề tương tự)`
-        : `Lần ${currentAttemptNumber} (Đề chuẩn)`;
+      // 4. Thông báo rõ cho học sinh biết đang thi lần thứ bao nhiêu
+      document.getElementById('hudAttemptBadge').textContent = `Lần thi #${currentAttemptNumber}`;
+      document.getElementById('liveAttemptBannerText').innerHTML =
+        `Bạn đang thi <strong>LẦN THỨ ${currentAttemptNumber}</strong> (${useSecondSet ? 'Bộ đề tương tự #2' : 'Bộ đề chuẩn #1'}) • Lượt thi đã được ghi nhận!`;
 
       currentGlobalIdx = 0;
       streak = 0;
@@ -1517,7 +1624,7 @@
       } else if (currentGlobalIdx === 19) {
         nextBtn.textContent = '🏔️ Hoàn thành Vòng 2 ➔ Sang Vòng 3 (Hệ số 2)';
       } else if (currentGlobalIdx === 29) {
-        nextBtn.textContent = '🏆 Cắm cờ đỉnh núi & Xem tổng kết';
+        nextBtn.textContent = '🏆 Nộp bài Lần ' + currentAttemptNumber + ' & Xem xếp hạng';
       } else {
         nextBtn.textContent = 'Bước tới trạm tiếp theo ➔';
       }
@@ -1764,7 +1871,7 @@
       const nextCfg = STAGE_CONFIG[nextRoundIdx];
 
       document.getElementById('modalStageEmoji').textContent = nextCfg.icon;
-      document.getElementById('modalStageTag').textContent = `HOÀN THÀNH VÒNG ${prevRoundIdx + 1}`;
+      document.getElementById('modalStageTag').textContent = `HOÀN THÀNH VÒNG ${prevRoundIdx + 1} (LẦN THI #${currentAttemptNumber})`;
       document.getElementById('modalStageTitle').textContent = `Tiến Vào ${nextCfg.name}`;
       document.getElementById('modalStageSummary').innerHTML =
         `Chúc mừng <strong>${escapeHtml(currentStudent.name)}</strong> đã vượt qua Vòng ${prevRoundIdx + 1} với <strong>${roundScores[prevRoundIdx]} điểm</strong> (đúng ${roundCorrectCounts[prevRoundIdx]}/10 câu)!`;
@@ -1784,12 +1891,8 @@
     }
 
     /* =========================================================================
-       6. FINISH & SYNC ONLINE LEADERBOARD (ĐIỂM CAO NHẤT -> THỜI GIAN ÍT NHẤT)
+       6. FINISH & SYNC ONLINE LEADERBOARD
        ========================================================================= */
-    function isScriptConfigured() {
-      return SCRIPT_URL && SCRIPT_URL.startsWith('https://script.google.com/');
-    }
-
     function getFallbackLeaderboard() {
       try {
         const list = JSON.parse(localStorage.getItem(FALLBACK_LB_KEY));
@@ -1804,25 +1907,30 @@
       list.push(record);
       const sorted = sortLeaderboardList(list);
       try {
-        localStorage.setItem(FALLBACK_LB_KEY, JSON.stringify(sorted.slice(0, 100)));
+        localStorage.setItem(FALLBACK_LB_KEY, JSON.stringify(sorted.slice(0, 150)));
       } catch (e) {}
       return sorted;
     }
 
     async function syncAndGetRank(entry) {
       const timeFormatted = formatDuration(entry.timeSec);
+      const modeWithAttempt = `'${timeFormatted} (Lần ${entry.attemptNum})`;
       const payload = {
         name: entry.name,
         className: entry.className,
-        // Thêm dấu nháy đơn phía trước để Google Sheets lưu dạng văn bản nguyên vẹn, không biến thành năm 1899
-        mode: `'${timeFormatted}`,
+        mode: modeWithAttempt,
         score: entry.totalScore,
         accuracy: entry.accuracy,
         maxStreak: entry.totalCorrect,
         gameId: GAME_ID
       };
 
-      const localList = saveFallbackLeaderboard({ ...payload, mode: timeFormatted, timeSec: entry.timeSec, timestamp: Date.now() });
+      const localList = saveFallbackLeaderboard({
+        ...payload,
+        mode: `${timeFormatted} (Lần ${entry.attemptNum})`,
+        timeSec: entry.timeSec,
+        timestamp: Date.now()
+      });
 
       if (!isScriptConfigured()) {
         onlineLeaderboard = localList;
@@ -1873,7 +1981,7 @@
           const data = await res.json();
           if (Array.isArray(data)) {
             onlineLeaderboard = sortLeaderboardList(data);
-            statusEl.textContent = `Đã đồng bộ trực tuyến • ${onlineLeaderboard.length} lượt tham gia (Điểm cao ➔ Thời gian nhanh)`;
+            statusEl.textContent = `Đã đồng bộ trực tuyến • ${onlineLeaderboard.length} lượt ghi nhận (Điểm cao ➔ Thời gian nhanh)`;
             renderLeaderboardTable();
             return;
           }
@@ -1900,8 +2008,13 @@
         const isMe = currentStudent && currentStudent.name && item.name === currentStudent.name && item.className === currentStudent.className;
         const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
 
-        const parsedSec = parseTimeToSeconds(item.timeSec !== undefined ? item.timeSec : item.mode);
+        const rawMode = String(item.mode || '').replace(/^'/, '');
+        const parsedSec = parseTimeToSeconds(item.timeSec !== undefined ? item.timeSec : rawMode);
         const timeStr = formatDuration(parsedSec);
+
+        // Giữ lại thông tin số lần thi nếu có trong cột mode
+        const attemptMatch = rawMode.match(/\(Lần\s*\d+[^)]*\)/i);
+        const attemptLabel = attemptMatch ? `<span class="ml-1 text-[11px] text-amber-300 font-bold">${escapeHtml(attemptMatch[0])}</span>` : '';
 
         const tr = document.createElement('tr');
         tr.className = `border-b border-white/10 ${isMe ? 'bg-cyan-500/20 font-extrabold' : 'hover:bg-white/5'}`;
@@ -1911,7 +2024,7 @@
           <td class="py-2.5 px-3 text-center text-cyan-300 font-bold">${escapeHtml(item.className)}</td>
           <td class="py-2.5 px-3 text-right font-black text-amber-300">${Number(item.score)} đ</td>
           <td class="py-2.5 px-3 text-center text-emerald-300 font-bold">${item.accuracy}% (${item.maxStreak || 0}/30)</td>
-          <td class="py-2.5 px-3 text-center text-slate-300 font-mono">⏱️ ${escapeHtml(timeStr)}</td>
+          <td class="py-2.5 px-3 text-center text-slate-300 font-mono">⏱️ ${escapeHtml(timeStr)}${attemptLabel}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -1919,6 +2032,11 @@
 
     async function finishAllRounds() {
       stopTimer();
+      isCurrentAttemptCompleted = true;
+      try {
+        localStorage.removeItem(ACTIVE_SESSION_KEY);
+      } catch (e) {}
+
       SFX.stageUp();
       launchConfetti();
       showOnlyScreen('resultScreen');
@@ -1927,7 +2045,7 @@
       const totalCorrect = roundCorrectCounts[0] + roundCorrectCounts[1] + roundCorrectCounts[2];
       const accuracy = Math.round((totalCorrect / 30) * 100);
 
-      document.getElementById('resStudentBadge').textContent = `👤 ${currentStudent.name} • Lớp ${currentStudent.className} • Lần ${currentAttemptNumber}`;
+      document.getElementById('resStudentBadge').textContent = `👤 ${currentStudent.name} • Lớp ${currentStudent.className} • Hoàn thành Lần thi #${currentAttemptNumber}`;
       document.getElementById('finalTotalScore').textContent = totalScore;
       document.getElementById('finalAccuracyLine').textContent = `Đúng ${totalCorrect}/30 câu (${accuracy}%) • Thời gian ${formatDuration(elapsedSeconds)}`;
 
@@ -1937,6 +2055,11 @@
       document.getElementById('resR2Count').textContent = `Đúng ${roundCorrectCounts[1]}/10 câu`;
       document.getElementById('resR3Score').textContent = `${roundScores[2]} / 200 đ`;
       document.getElementById('resR3Count').textContent = `Đúng ${roundCorrectCounts[2]}/10 câu`;
+
+      const replayBtn = document.getElementById('replayNextAttemptBtn');
+      if (replayBtn) {
+        replayBtn.textContent = `🔄 Thi tiếp Lần ${currentAttemptNumber + 1} (Đề mới)`;
+      }
 
       const revBox = document.getElementById('reviewSection');
       revBox.classList.add('hidden');
@@ -1958,6 +2081,7 @@
       const rankInfo = await syncAndGetRank({
         name: currentStudent.name,
         className: currentStudent.className,
+        attemptNum: currentAttemptNumber,
         totalScore,
         totalCorrect,
         accuracy,
@@ -1966,10 +2090,10 @@
 
       document.getElementById('finalRankText').textContent = rankInfo.rank ? `#${rankInfo.rank}` : 'TOP';
       document.getElementById('finalRankSub').textContent = rankInfo.rank
-        ? `Xếp hạng ${rankInfo.rank} / ${rankInfo.total} lượt tham gia`
-        : `Đã lưu thành tích (${rankInfo.total} lượt)`;
+        ? `Xếp hạng ${rankInfo.rank} / ${rankInfo.total} lượt ghi nhận`
+        : `Đã lưu kết quả Lần ${currentAttemptNumber}`;
       document.getElementById('lbSyncStatus').textContent = rankInfo.online
-        ? `Đã đồng bộ trực tuyến • ${rankInfo.total} lượt tham gia (Điểm cao ➔ Thời gian nhanh)`
+        ? `Đã đồng bộ trực tuyến • ${rankInfo.total} lượt ghi nhận (Điểm cao ➔ Thời gian nhanh)`
         : 'Đang hiển thị dữ liệu lưu trên máy';
 
       renderLeaderboardTable();
@@ -1977,7 +2101,6 @@
 
     function openLeaderboardScreen() {
       SFX.click();
-      stopTimer();
       if (historyList.length === 0) {
         document.getElementById('resStudentBadge').textContent = currentStudent.name
           ? `👤 ${currentStudent.name} • Lớp ${currentStudent.className}`
@@ -2012,9 +2135,9 @@
       const classVal = document.getElementById('studentClassInput').value.trim();
       const tagEl = document.getElementById('attemptStatusTag');
       if (nameVal && classVal) {
-        const played = getStudentPlayCount(nameVal, classVal);
+        const played = getLocalPlayCount(nameVal, classVal);
         if (played >= 1) {
-          tagEl.textContent = `Đã chơi ${played} lần • Lượt tiếp theo sẽ mở Đề mới tương tự`;
+          tagEl.textContent = `Đã ghi nhận ${played} lần vào thi • Lượt kế tiếp là LẦN ${played + 1}`;
         } else {
           tagEl.textContent = 'Tổng điểm tối đa: 400 điểm';
         }
@@ -2059,6 +2182,13 @@
       }
       anim();
     }
+
+    window.addEventListener('beforeunload', (e) => {
+      if (allQuestions.length > 0 && !isCurrentAttemptCompleted) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
 
     window.onload = function () {
       init3DScene();
