@@ -405,12 +405,17 @@
         <div class="rounded-2xl bg-slate-950/75 border border-white/15 p-4 sm:p-5 mb-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <h3 class="text-base sm:text-lg font-black text-amber-300">🏆 BẢNG XẾP HẠNG TRỰC TUYẾN</h3>
-              <div id="lbSyncStatus" class="text-xs text-indigo-300">Xếp hạng: Điểm cao nhất ➔ Thời gian ít nhất</div>
+              <h3 id="lbMainTitle" class="text-base sm:text-lg font-black text-amber-300">🏅 THÀNH TÍCH &amp; THỨ HẠNG CỦA EM</h3>
+              <div id="lbSyncStatus" class="text-xs text-indigo-300">Chế độ bảo mật: Chỉ hiển thị kết quả của cá nhân em</div>
             </div>
-            <button onclick="refreshOnlineLeaderboard()" class="btn-3d px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold">
-              🔄 Làm mới BXH
-            </button>
+            <div class="flex items-center gap-2">
+              <button id="adminToggleBtn" onclick="toggleAdminAuth()" class="btn-3d px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-bold">
+                🔐 Giáo viên (Admin)
+              </button>
+              <button onclick="refreshOnlineLeaderboard()" class="btn-3d px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold">
+                🔄 Làm mới
+              </button>
+            </div>
           </div>
           <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-white/10">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -450,6 +455,28 @@
       </div>
     </section>
 
+
+    <!-- ==================== MODAL: ĐĂNG NHẬP ADMIN GIÁO VIÊN ==================== -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="glass-card border-2 border-amber-400/60 rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-stage">
+        <div class="text-center mb-4">
+          <div class="text-4xl mb-2">🔐</div>
+          <h3 class="text-xl font-black text-amber-300">Đăng Nhập Giáo Viên</h3>
+          <p class="text-xs text-indigo-200 mt-1">Nhập tài khoản Admin để xem toàn bộ Bảng xếp hạng</p>
+        </div>
+        <form onsubmit="submitAdminLogin(event)" class="space-y-3">
+          <input id="adminUserInp" type="text" required placeholder="Tên đăng nhập (admin)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-indigo-400/40 text-white text-sm font-semibold outline-none" />
+          <input id="adminPassInp" type="password" required placeholder="Mật khẩu"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-indigo-400/40 text-white text-sm font-semibold outline-none" />
+          <div id="adminErrText" class="hidden text-xs font-bold text-rose-400">❌ Sai tên đăng nhập hoặc mật khẩu!</div>
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="closeAdminLoginModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">Hủy</button>
+            <button type="submit" class="btn-3d flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">Mở Khóa BXH</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </main>
 
   <script>
@@ -1253,6 +1280,57 @@
     let elapsedSeconds = 0;
     let onlineLeaderboard = [];
     let currentAttemptNumber = 1;
+    let isAdminMode = false;
+    let adminCreds = { user: "", pass: "" };
+
+    function toggleAdminAuth() {
+      SFX.click();
+      if (isAdminMode) {
+        isAdminMode = false;
+        adminCreds = { user: "", pass: "" };
+        updateAdminUI();
+        refreshOnlineLeaderboard();
+      } else {
+        document.getElementById('adminErrText').classList.add('hidden');
+        document.getElementById('adminUserInp').value = '';
+        document.getElementById('adminPassInp').value = '';
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('adminUserInp').focus(), 60);
+      }
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.add('hidden');
+    }
+
+    function submitAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('adminUserInp').value.trim();
+      const p = document.getElementById('adminPassInp').value.trim();
+      if (u === 'admin' && p === '235711') {
+        isAdminMode = true;
+        adminCreds = { user: u, pass: p };
+        closeAdminLoginModal();
+        updateAdminUI();
+        refreshOnlineLeaderboard();
+      } else {
+        document.getElementById('adminErrText').classList.remove('hidden');
+      }
+    }
+
+    function updateAdminUI() {
+      const btn = document.getElementById('adminToggleBtn');
+      const title = document.getElementById('lbMainTitle');
+      if (isAdminMode) {
+        btn.textContent = '🔓 Thoát Admin';
+        btn.className = 'btn-3d px-3 py-1.5 rounded-xl bg-rose-500/25 border border-rose-400 text-rose-200 text-xs font-bold';
+        title.innerHTML = '🏆 TOÀN BỘ BẢNG XẾP HẠNG (CHẾ ĐỘ GIÁO VIÊN)';
+      } else {
+        btn.textContent = '🔐 Giáo viên (Admin)';
+        btn.className = 'btn-3d px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-bold';
+        title.innerHTML = '🏅 THÀNH TÍCH &amp; THỨ HẠNG CỦA EM';
+      }
+    }
     let isSessionRunning = false;
     let hasDispatchedFinalOrExit = false;
 
@@ -2025,17 +2103,25 @@
 
         await new Promise(r => setTimeout(r, 900));
 
-        const res = await fetch(`${SCRIPT_URL}?gameId=${encodeURIComponent(GAME_ID)}`);
+        const qParams = new URLSearchParams({
+          gameId: GAME_ID,
+          name: entry.name,
+          className: entry.className
+        });
+        if (isAdminMode) {
+          qParams.set('adminUser', adminCreds.user);
+          qParams.set('adminPass', adminCreds.pass);
+        }
+        const res = await fetch(`${SCRIPT_URL}?${qParams.toString()}`);
         const data = await res.json();
-        if (Array.isArray(data)) {
-          onlineLeaderboard = sortLeaderboardList(data);
-          const idx = onlineLeaderboard.findIndex(
-            x => x.name === entry.name && x.className === entry.className && Number(x.score) === entry.totalScore && Math.abs(parseTimeToSeconds(x.mode) - entry.timeSec) <= 1
-          );
-          const fallbackIdx = idx !== -1 ? idx : onlineLeaderboard.findIndex(
-            x => x.name === entry.name && x.className === entry.className && Number(x.score) === entry.totalScore
-          );
-          return { online: true, rank: fallbackIdx !== -1 ? fallbackIdx + 1 : null, total: onlineLeaderboard.length };
+        if (data && Array.isArray(data.items)) {
+          onlineLeaderboard = data.items;
+          return { online: true, rank: data.bestRank || null, total: data.total || onlineLeaderboard.length };
+        } else if (Array.isArray(data)) {
+          const sorted = sortLeaderboardList(data);
+          const idx = sorted.findIndex(x => x.name === entry.name && x.className === entry.className && Number(x.score) === entry.totalScore);
+          onlineLeaderboard = isAdminMode ? sorted : sorted.map((it, i) => ({ ...it, rank: i + 1 })).filter(x => x.name === entry.name && x.className === entry.className);
+          return { online: true, rank: idx !== -1 ? idx + 1 : null, total: sorted.length };
         }
       } catch (err) {
         console.error(err);
@@ -2052,11 +2138,32 @@
 
       if (isScriptConfigured()) {
         try {
-          const res = await fetch(`${SCRIPT_URL}?gameId=${encodeURIComponent(GAME_ID)}`);
+          const qParams = new URLSearchParams({
+            gameId: GAME_ID,
+            name: currentStudent.name || '',
+            className: currentStudent.className || ''
+          });
+          if (isAdminMode) {
+            qParams.set('adminUser', adminCreds.user);
+            qParams.set('adminPass', adminCreds.pass);
+          }
+          const res = await fetch(`${SCRIPT_URL}?${qParams.toString()}`);
           const data = await res.json();
-          if (Array.isArray(data)) {
-            onlineLeaderboard = sortLeaderboardList(data);
-            statusEl.textContent = `Đã đồng bộ trực tuyến • ${onlineLeaderboard.length} lượt ghi nhận (Điểm cao ➔ Thời gian nhanh)`;
+          if (data && Array.isArray(data.items)) {
+            onlineLeaderboard = data.items;
+            statusEl.textContent = isAdminMode
+              ? `Chế độ Giáo viên • Hiển thị toàn bộ ${data.total} lượt tham gia`
+              : `Chế độ Học sinh • Chỉ hiển thị thành tích của em (Tổng ${data.total} lượt toàn lớp)`;
+            renderLeaderboardTable();
+            return;
+          } else if (Array.isArray(data)) {
+            const sorted = sortLeaderboardList(data).map((it, i) => ({ ...it, rank: i + 1 }));
+            onlineLeaderboard = isAdminMode
+              ? sorted
+              : sorted.filter(x => x.name === currentStudent.name && x.className === currentStudent.className);
+            statusEl.textContent = isAdminMode
+              ? `Chế độ Giáo viên • Hiển thị toàn bộ ${sorted.length} lượt tham gia`
+              : `Chế độ Học sinh • Chỉ hiển thị thành tích của em (Tổng ${sorted.length} lượt toàn lớp)`;
             renderLeaderboardTable();
             return;
           }
@@ -2065,7 +2172,10 @@
         }
       }
 
-      onlineLeaderboard = getFallbackLeaderboard();
+      const localAll = getFallbackLeaderboard().map((it, i) => ({ ...it, rank: i + 1 }));
+      onlineLeaderboard = isAdminMode
+        ? localAll
+        : localAll.filter(x => x.name === currentStudent.name && x.className === currentStudent.className);
       renderLeaderboardTable();
     }
 
@@ -2079,7 +2189,7 @@
       }
 
       onlineLeaderboard.forEach((item, idx) => {
-        const rank = idx + 1;
+        const rank = item.rank || (idx + 1);
         const isMe = currentStudent && currentStudent.name && item.name === currentStudent.name && item.className === currentStudent.className;
         const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
 

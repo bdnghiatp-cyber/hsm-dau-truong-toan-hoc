@@ -526,8 +526,8 @@
         <div class="flex items-center gap-2.5">
           <span class="text-2xl">🏆</span>
           <div>
-            <h3 class="text-xl sm:text-2xl font-black text-amber-300 leading-tight">Bảng Xếp Hạng Trực Tuyến</h3>
-            <div id="lbSyncStatus" class="text-xs font-semibold text-indigo-300">Ưu tiên Điểm cao nhất ➔ Thời gian nhanh nhất</div>
+            <h3 id="lbMainTitle" class="text-xl sm:text-2xl font-black text-amber-300 leading-tight">Thành Tích &amp; Thứ Hạng Của Em</h3>
+            <div id="lbSyncStatus" class="text-xs font-semibold text-indigo-300">Chế độ bảo mật: Chỉ hiển thị kết quả cá nhân</div>
           </div>
         </div>
         <button onclick="closeLeaderboard()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black text-lg flex items-center justify-center">✕</button>
@@ -541,9 +541,14 @@
           <button onclick="setLeaderboardFilter('factoring')" id="lbTab-factoring" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700">Phân Tích Nhân Tử</button>
           <button onclick="setLeaderboardFilter('challenge')" id="lbTab-challenge" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700">Siêu Thử Thách</button>
         </div>
-        <button onclick="refreshOnlineLeaderboard()" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold">
-          🔄 Làm mới
-        </button>
+        <div class="flex items-center gap-2">
+          <button id="adminToggleBtn" onclick="toggleAdminAuth()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-bold">
+            🔐 Giáo viên (Admin)
+          </button>
+          <button onclick="refreshOnlineLeaderboard()" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold">
+            🔄 Làm mới
+          </button>
+        </div>
       </div>
 
       <div id="leaderboardBody" class="p-5 overflow-y-auto flex-1">
@@ -617,6 +622,28 @@
       <div class="p-4 border-t border-white/10 text-right">
         <button onclick="closeMissedModal()" class="btn-arcade px-6 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-black">Đóng</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ĐĂNG NHẬP ADMIN GIÁO VIÊN ==================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-400/60 rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop">
+      <div class="text-center mb-4">
+        <div class="text-4xl mb-2">🔐</div>
+        <h3 class="text-xl font-black text-amber-300">Đăng Nhập Giáo Viên</h3>
+        <p class="text-xs text-indigo-300 mt-1">Nhập tài khoản Admin để xem toàn bộ Bảng xếp hạng</p>
+      </div>
+      <form onsubmit="submitAdminLogin(event)" class="space-y-3">
+        <input id="adminUserInp" type="text" required placeholder="Tên đăng nhập (admin)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-indigo-500/40 text-white text-sm font-semibold outline-none" />
+        <input id="adminPassInp" type="password" required placeholder="Mật khẩu"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-indigo-500/40 text-white text-sm font-semibold outline-none" />
+        <div id="adminErrText" class="hidden text-xs font-bold text-rose-400">❌ Sai tên đăng nhập hoặc mật khẩu!</div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeAdminLoginModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">Hủy</button>
+          <button type="submit" class="btn-arcade flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">Mở Khóa BXH</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1210,6 +1237,57 @@
     let currentPlayer = null;
     let lbFilter = 'all';
     let onlineLeaderboard = [];
+    let isAdminMode = false;
+    let adminCreds = { user: "", pass: "" };
+
+    function toggleAdminAuth() {
+      SFX.click();
+      if (isAdminMode) {
+        isAdminMode = false;
+        adminCreds = { user: "", pass: "" };
+        updateAdminUI();
+        refreshOnlineLeaderboard();
+      } else {
+        document.getElementById('adminErrText').classList.add('hidden');
+        document.getElementById('adminUserInp').value = '';
+        document.getElementById('adminPassInp').value = '';
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('adminUserInp').focus(), 60);
+      }
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.add('hidden');
+    }
+
+    function submitAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('adminUserInp').value.trim();
+      const p = document.getElementById('adminPassInp').value.trim();
+      if (u === 'admin' && p === '235711') {
+        isAdminMode = true;
+        adminCreds = { user: u, pass: p };
+        closeAdminLoginModal();
+        updateAdminUI();
+        refreshOnlineLeaderboard();
+      } else {
+        document.getElementById('adminErrText').classList.remove('hidden');
+      }
+    }
+
+    function updateAdminUI() {
+      const btn = document.getElementById('adminToggleBtn');
+      const title = document.getElementById('lbMainTitle');
+      if (isAdminMode) {
+        btn.textContent = '🔓 Thoát Admin';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400 text-rose-200 text-xs font-bold';
+        title.innerHTML = 'Toàn Bộ Bảng Xếp Hạng (Giáo Viên)';
+      } else {
+        btn.textContent = '🔐 Giáo viên (Admin)';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-bold';
+        title.innerHTML = 'Thành Tích &amp; Thứ Hạng Của Em';
+      }
+    }
 
     let currentAttemptNumber = 1;
     let isSessionRunning = false;
@@ -1602,25 +1680,34 @@
 
         await new Promise(resolve => setTimeout(resolve, 850));
 
-        const res = await fetch(`${SCRIPT_URL}?gameId=${encodeURIComponent(GAME_ID)}`);
+        const qParams = new URLSearchParams({
+          gameId: GAME_ID,
+          name: entry.name,
+          className: entry.className
+        });
+        if (isAdminMode) {
+          qParams.set('adminUser', adminCreds.user);
+          qParams.set('adminPass', adminCreds.pass);
+        }
+        const res = await fetch(`${SCRIPT_URL}?${qParams.toString()}`);
         const data = await res.json();
-        if (Array.isArray(data)) {
-          onlineLeaderboard = sortLeaderboardList(data);
-          const overallIdx = onlineLeaderboard.findIndex(
-            item => item.name === entry.name && item.className === entry.className && Number(item.score) === entry.score && Math.abs(parseTimeToSeconds(item) - entry.timeSec) <= 1
-          );
-          const fallbackOverallIdx = overallIdx !== -1 ? overallIdx : onlineLeaderboard.findIndex(
-            item => item.name === entry.name && item.className === entry.className && Number(item.score) === entry.score
-          );
-          const modeList = onlineLeaderboard.filter(item => extractBaseMode(item.mode) === entry.mode);
-          const modeIdx = modeList.findIndex(
-            item => item.name === entry.name && item.className === entry.className && Number(item.score) === entry.score
-          );
+        if (data && Array.isArray(data.items)) {
+          onlineLeaderboard = data.items;
           return {
             online: true,
-            overallRank: fallbackOverallIdx !== -1 ? fallbackOverallIdx + 1 : null,
-            modeRank: modeIdx !== -1 ? modeIdx + 1 : null,
-            totalPlayers: onlineLeaderboard.length
+            overallRank: data.bestRank || null,
+            modeRank: null,
+            totalPlayers: data.total || onlineLeaderboard.length
+          };
+        } else if (Array.isArray(data)) {
+          const sorted = sortLeaderboardList(data).map((it, i) => ({ ...it, rank: i + 1 }));
+          const found = sorted.find(item => item.name === entry.name && item.className === entry.className && Number(item.score) === entry.score);
+          onlineLeaderboard = isAdminMode ? sorted : sorted.filter(item => item.name === entry.name && item.className === entry.className);
+          return {
+            online: true,
+            overallRank: found ? found.rank : null,
+            modeRank: null,
+            totalPlayers: sorted.length
           };
         }
       } catch (err) {
@@ -1642,11 +1729,32 @@
 
       if (isScriptConfigured()) {
         try {
-          const res = await fetch(`${SCRIPT_URL}?gameId=${encodeURIComponent(GAME_ID)}`);
+          const qParams = new URLSearchParams({
+            gameId: GAME_ID,
+            name: currentPlayer ? currentPlayer.name : '',
+            className: currentPlayer ? currentPlayer.className : ''
+          });
+          if (isAdminMode) {
+            qParams.set('adminUser', adminCreds.user);
+            qParams.set('adminPass', adminCreds.pass);
+          }
+          const res = await fetch(`${SCRIPT_URL}?${qParams.toString()}`);
           const data = await res.json();
-          if (Array.isArray(data)) {
-            onlineLeaderboard = sortLeaderboardList(data);
-            statusEl.textContent = `Đã đồng bộ trực tuyến • ${onlineLeaderboard.length} lượt ghi nhận (Điểm cao ➔ Thời gian nhanh)`;
+          if (data && Array.isArray(data.items)) {
+            onlineLeaderboard = data.items;
+            statusEl.textContent = isAdminMode
+              ? `Chế độ Giáo viên • Hiển thị toàn bộ ${data.total} lượt tham gia`
+              : `Chế độ Học sinh • Chỉ hiển thị thành tích của em (Tổng ${data.total} lượt toàn lớp)`;
+            renderLeaderboard();
+            return;
+          } else if (Array.isArray(data)) {
+            const sorted = sortLeaderboardList(data).map((it, i) => ({ ...it, rank: i + 1 }));
+            onlineLeaderboard = isAdminMode
+              ? sorted
+              : (currentPlayer ? sorted.filter(item => item.name === currentPlayer.name && item.className === currentPlayer.className) : []);
+            statusEl.textContent = isAdminMode
+              ? `Chế độ Giáo viên • Hiển thị toàn bộ ${sorted.length} lượt tham gia`
+              : `Chế độ Học sinh • Chỉ hiển thị thành tích của em (Tổng ${sorted.length} lượt toàn lớp)`;
             renderLeaderboard();
             return;
           }
@@ -1657,7 +1765,10 @@
         statusEl.textContent = 'Chế độ ngoại tuyến';
       }
 
-      onlineLeaderboard = getLocalLeaderboard();
+      const localAll = getLocalLeaderboard().map((it, i) => ({ ...it, rank: i + 1 }));
+      onlineLeaderboard = isAdminMode
+        ? localAll
+        : (currentPlayer ? localAll.filter(item => item.name === currentPlayer.name && item.className === currentPlayer.className) : []);
       renderLeaderboard();
     }
 
@@ -1720,7 +1831,7 @@
 
       let rowsHtml = '';
       list.forEach((item, idx) => {
-        const rank = idx + 1;
+        const rank = item.rank || (idx + 1);
         let medal = `<span class="font-black text-slate-400">#${rank}</span>`;
         if (rank === 1) medal = '<span class="text-xl">🥇</span>';
         else if (rank === 2) medal = '<span class="text-xl">🥈</span>';
