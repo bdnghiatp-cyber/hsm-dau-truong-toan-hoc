@@ -250,7 +250,7 @@
 
       <!-- Attempt Status Pill -->
       <div id="startAttemptBanner" class="mb-5 px-4 py-2 rounded-2xl bg-indigo-950/90 border border-cyan-400/40 text-cyan-200 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-center gap-2">
-        <span>🛡️ Mỗi học sinh được thi tối đa <strong>2 lượt</strong> với <strong>2 bộ đề khác nhau</strong> (tự động ghi nhận kết quả nếu thoát giữa chừng).</span>
+        <span>🛡️ Mỗi học sinh được thi tối đa <strong>2 lượt cho MỖI chế độ</strong> với <strong>2 bộ đề khác nhau</strong> (tự động ghi nhận kết quả nếu thoát giữa chừng).</span>
       </div>
 
       <!-- 3 Game Mode Cards -->
@@ -493,7 +493,7 @@
           🎓
         </div>
         <h3 class="text-2xl font-black text-white">Đăng Nhập Học Sinh</h3>
-        <p class="text-sm text-indigo-300 mt-1">Mỗi học sinh được thi tối đa 2 lượt với 2 bộ đề khác nhau</p>
+        <p class="text-sm text-indigo-300 mt-1">Mỗi học sinh được thi 2 lượt cho mỗi trò (tổng 6 lượt cho cả 3 trò)</p>
       </div>
       <form id="loginForm" onsubmit="submitLogin(event)" class="space-y-4">
         <div>
@@ -1221,23 +1221,23 @@
       return SCRIPT_URL && SCRIPT_URL.startsWith('https://script.google.com/');
     }
 
-    function normalizeStudentKey(name, className) {
-      return `${String(name || '').trim().toLowerCase()}_${String(className || '').trim().toUpperCase()}`;
+    function normalizeStudentKey(name, className, mode = 'all') {
+      return `${String(name || '').trim().toLowerCase()}_${String(className || '').trim().toUpperCase()}_${String(mode || 'all').trim().toLowerCase()}`;
     }
 
-    function getLocalPlayCount(name, className) {
+    function getLocalPlayCount(name, className, mode) {
       try {
         const map = JSON.parse(localStorage.getItem(PLAY_COUNT_KEY) || '{}');
-        return Number(map[normalizeStudentKey(name, className)] || 0);
+        return Number(map[normalizeStudentKey(name, className, mode)] || 0);
       } catch (e) {
         return 0;
       }
     }
 
-    function setLocalPlayCount(name, className, count) {
+    function setLocalPlayCount(name, className, mode, count) {
       try {
         const map = JSON.parse(localStorage.getItem(PLAY_COUNT_KEY) || '{}');
-        map[normalizeStudentKey(name, className)] = count;
+        map[normalizeStudentKey(name, className, mode)] = count;
         localStorage.setItem(PLAY_COUNT_KEY, JSON.stringify(map));
       } catch (e) {}
     }
@@ -1398,8 +1398,8 @@
       }
     }
 
-    async function resolveNextAttemptNumber(name, className) {
-      let localCount = getLocalPlayCount(name, className);
+    async function resolveNextAttemptNumber(name, className, mode) {
+      let localCount = getLocalPlayCount(name, className, mode);
       let serverCount = 0;
 
       if (isScriptConfigured()) {
@@ -1412,7 +1412,8 @@
             const normClass = className.trim().toUpperCase();
             serverCount = data.filter(item =>
               String(item.name || '').trim().toLowerCase() === normName &&
-              String(item.className || '').trim().toUpperCase() === normClass
+              String(item.className || '').trim().toUpperCase() === normClass &&
+              extractBaseMode(item.mode) === mode
             ).length;
           }
         } catch (e) {}
@@ -1420,7 +1421,7 @@
 
       const previousAttempts = Math.max(localCount, serverCount);
       const nextAttempt = previousAttempts + 1;
-      setLocalPlayCount(name, className, nextAttempt);
+      setLocalPlayCount(name, className, mode, nextAttempt);
       return nextAttempt;
     }
 
@@ -1443,17 +1444,48 @@
       const startBanner = document.getElementById('startAttemptBanner');
 
       if (currentPlayer) {
-        const played = getLocalPlayCount(currentPlayer.name, currentPlayer.className);
+        const pId = getLocalPlayCount(currentPlayer.name, currentPlayer.className, 'identities');
+        const pFac = getLocalPlayCount(currentPlayer.name, currentPlayer.className, 'factoring');
+        const pCha = getLocalPlayCount(currentPlayer.name, currentPlayer.className, 'challenge');
+
         info.textContent = `${currentPlayer.name} (${currentPlayer.className})`;
         badge.classList.remove('hidden');
 
-        if (played >= MAX_ATTEMPTS_PER_STUDENT) {
-          startBanner.innerHTML = `<span class="text-rose-300">⚠️ Em <strong>${escapeHtml(currentPlayer.name)}</strong> đã hoàn thành đủ <strong>${MAX_ATTEMPTS_PER_STUDENT}/${MAX_ATTEMPTS_PER_STUDENT} lượt thi</strong>. Bấm Bảng Xếp Hạng để xem kết quả!</span>`;
-        } else if (played >= 1) {
-          startBanner.innerHTML = `<span class="text-amber-200">🎯 Em <strong>${escapeHtml(currentPlayer.name)}</strong> đã thi <strong>${played}/${MAX_ATTEMPTS_PER_STUDENT} lượt</strong> • Lượt tiếp theo là <strong>LẦN ${played + 1}</strong> (Bộ đề mới #2).</span>`;
-        } else {
-          startBanner.innerHTML = `<span>🛡️ Xin chào <strong>${escapeHtml(currentPlayer.name)}</strong>! Em có <strong>${MAX_ATTEMPTS_PER_STUDENT} lượt thi</strong> với 2 bộ đề khác nhau.</span>`;
-        }
+        startBanner.innerHTML = `
+          <span>🛡️ <strong>${escapeHtml(currentPlayer.name)}</strong>:</span>
+          <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200">7 HĐT: ${Math.min(pId, MAX_ATTEMPTS_PER_STUDENT)}/${MAX_ATTEMPTS_PER_STUDENT} lượt</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200">Nhân tử: ${Math.min(pFac, MAX_ATTEMPTS_PER_STUDENT)}/${MAX_ATTEMPTS_PER_STUDENT} lượt</span>
+          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200">Siêu thử thách: ${Math.min(pCha, MAX_ATTEMPTS_PER_STUDENT)}/${MAX_ATTEMPTS_PER_STUDENT} lượt</span>
+        `;
+
+        // Cập nhật trạng thái từng nút chế độ trên màn hình chính
+        const modeStatuses = [
+          { mode: 'identities', played: pId, activeLabel: 'CHƠI NGAY →', colorClass: 'bg-cyan-500 text-slate-950' },
+          { mode: 'factoring',  played: pFac, activeLabel: 'CHƠI NGAY →', colorClass: 'bg-emerald-500 text-slate-950' },
+          { mode: 'challenge',  played: pCha, activeLabel: 'CHIẾN NGAY →', colorClass: 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950' }
+        ];
+
+        modeStatuses.forEach(m => {
+          const btn = document.getElementById(`btnMode-${m.mode}`);
+          if (!btn) return;
+          const actionSpan = btn.querySelector('span:last-child');
+          if (m.played >= MAX_ATTEMPTS_PER_STUDENT) {
+            if (actionSpan) {
+              actionSpan.textContent = 'ĐÃ HẾT 2 LƯỢT';
+              actionSpan.className = 'px-3.5 py-1.5 rounded-xl bg-slate-700 text-slate-300 font-black text-xs sm:text-sm';
+            }
+          } else if (m.played === 1) {
+            if (actionSpan) {
+              actionSpan.textContent = 'THI LẦN 2 (ĐỀ MỚI) →';
+              actionSpan.className = `px-3.5 py-1.5 rounded-xl ${m.colorClass} font-black text-xs sm:text-sm shadow-md`;
+            }
+          } else {
+            if (actionSpan) {
+              actionSpan.textContent = m.activeLabel;
+              actionSpan.className = `px-3.5 py-1.5 rounded-xl ${m.colorClass} font-black text-xs sm:text-sm shadow-md`;
+            }
+          }
+        });
       } else {
         badge.classList.add('hidden');
       }
@@ -1821,12 +1853,12 @@
       }
       SFX.click();
 
-      // Xác định số lần thi của học sinh (kiểm tra cả Google Sheets + localStorage)
-      currentAttemptNumber = await resolveNextAttemptNumber(currentPlayer.name, currentPlayer.className);
+      // Xác định số lần thi riêng cho từng chế độ chơi (kiểm tra cả Google Sheets + localStorage)
+      currentAttemptNumber = await resolveNextAttemptNumber(currentPlayer.name, currentPlayer.className, mode);
       updatePlayerUI();
 
       if (currentAttemptNumber > MAX_ATTEMPTS_PER_STUDENT) {
-        alert(`Em ${currentPlayer.name} (${currentPlayer.className}) đã hoàn thành đủ ${MAX_ATTEMPTS_PER_STUDENT} lượt thi cho bài này! Hệ thống sẽ mở Bảng xếp hạng.`);
+        alert(`Em ${currentPlayer.name} (${currentPlayer.className}) đã hoàn thành đủ ${MAX_ATTEMPTS_PER_STUDENT} lượt thi ở chế độ "${MODE_CONFIG[mode].name}"! Em hãy chọn chế độ khác hoặc xem Bảng xếp hạng nhé.`);
         openLeaderboard();
         return;
       }
