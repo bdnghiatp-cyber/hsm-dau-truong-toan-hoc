@@ -160,7 +160,7 @@
   <header class="w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 z-20">
     <div class="flex items-center gap-2 sm:gap-3">
       <!-- Nút quay về Trang chủ (chọn bài khác) -->
-      <a href="../index.html" class="btn-arcade flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border-2 border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm shadow-md" title="Quay về trang chọn bài học">
+      <a href="../index.html" onclick="handleSafeExitBeforeNavigate()" class="btn-arcade flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border-2 border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm shadow-md" title="Quay về trang chọn bài học">
         <span>🏠</span>
         <span class="hidden sm:inline">Trang chủ</span>
       </a>
@@ -177,7 +177,7 @@
           <div class="text-sm sm:text-base font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-amber-300 leading-tight">
             ĐẠI CHIẾN ĐA THỨC
           </div>
-          <div class="text-[11px] sm:text-xs font-semibold text-indigo-300">Toán 8 • Ôn Tập Siêu Tốc</div>
+          <div class="text-[11px] sm:text-xs font-semibold text-indigo-300">Toán 8 • Tối đa 2 lượt thi</div>
         </div>
       </button>
     </div>
@@ -186,7 +186,7 @@
       <!-- Player Badge -->
       <button id="playerBadgeBtn" onclick="openLoginModal()" class="hidden btn-arcade flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border-2 border-emerald-400/40 text-emerald-200 font-bold text-xs sm:text-sm shadow-md" title="Đổi thông tin học sinh">
         <span>👤</span>
-        <span id="headerPlayerInfo" class="truncate max-w-[140px] sm:max-w-[200px]">Học sinh</span>
+        <span id="headerPlayerInfo" class="truncate max-w-[160px] sm:max-w-[230px]">Học sinh</span>
         <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Đổi</span>
       </button>
 
@@ -218,7 +218,7 @@
     <section id="startScreen" class="animate-pop flex flex-col items-center text-center">
       <div class="relative mb-5 sm:mb-7">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 font-bold text-xs sm:text-sm mb-3 tracking-wide">
-          ⚡ GAMESHOW TOÁN HỌC LỚP 8 ⚡
+          ⚡ GAMESHOW TOÁN HỌC LỚP 8 • MỖI HS TỐI ĐA 2 LƯỢT THI ⚡
         </div>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
           <div class="animate-float w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 p-1 shadow-2xl shadow-orange-500/30">
@@ -248,9 +248,14 @@
         </div>
       </div>
 
+      <!-- Attempt Status Pill -->
+      <div id="startAttemptBanner" class="mb-5 px-4 py-2 rounded-2xl bg-indigo-950/90 border border-cyan-400/40 text-cyan-200 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-center gap-2">
+        <span>🛡️ Mỗi học sinh được thi tối đa <strong>2 lượt</strong> với <strong>2 bộ đề khác nhau</strong> (tự động ghi nhận kết quả nếu thoát giữa chừng).</span>
+      </div>
+
       <!-- 3 Game Mode Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 w-full max-w-5xl mb-6">
-        <button onclick="startGame('identities')" class="btn-arcade text-left group relative overflow-hidden rounded-3xl bg-gradient-to-b from-indigo-900/90 to-slate-900/95 border-2 border-cyan-400/50 hover:border-cyan-300 p-5 sm:p-6 shadow-xl shadow-cyan-950/50 flex flex-col justify-between">
+        <button id="btnMode-identities" onclick="startGame('identities')" class="btn-arcade text-left group relative overflow-hidden rounded-3xl bg-gradient-to-b from-indigo-900/90 to-slate-900/95 border-2 border-cyan-400/50 hover:border-cyan-300 p-5 sm:p-6 shadow-xl shadow-cyan-950/50 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-2xl">✨</span>
@@ -273,7 +278,7 @@
           </div>
         </button>
 
-        <button onclick="startGame('factoring')" class="btn-arcade text-left group relative overflow-hidden rounded-3xl bg-gradient-to-b from-indigo-900/90 to-slate-900/95 border-2 border-emerald-400/50 hover:border-emerald-300 p-5 sm:p-6 shadow-xl shadow-emerald-950/50 flex flex-col justify-between">
+        <button id="btnMode-factoring" onclick="startGame('factoring')" class="btn-arcade text-left group relative overflow-hidden rounded-3xl bg-gradient-to-b from-indigo-900/90 to-slate-900/95 border-2 border-emerald-400/50 hover:border-emerald-300 p-5 sm:p-6 shadow-xl shadow-emerald-950/50 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-2xl">🧩</span>
@@ -296,7 +301,7 @@
           </div>
         </button>
 
-        <button onclick="startGame('challenge')" class="btn-arcade text-left group relative overflow-hidden rounded-3xl bg-gradient-to-b from-purple-900/80 to-slate-900/95 border-2 border-amber-400/60 hover:border-amber-300 p-5 sm:p-6 shadow-xl shadow-amber-950/40 flex flex-col justify-between">
+        <button id="btnMode-challenge" onclick="startGame('challenge')" class="btn-arcade text-left group relative overflow-hidden rounded-3xl bg-gradient-to-b from-purple-900/80 to-slate-900/95 border-2 border-amber-400/60 hover:border-amber-300 p-5 sm:p-6 shadow-xl shadow-amber-950/40 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl">🔥</span>
@@ -321,7 +326,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold text-indigo-200">
-        <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">🎯 10 câu ngẫu nhiên / lượt</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">🎯 10 câu / lượt • Lượt 1 &amp; Lượt 2 bộ đề khác nhau</span>
         <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">🔥 Chuỗi Combo lên tới x3 điểm</span>
         <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">⌨️ Hỗ trợ phím tắt 1–4 hoặc A–D</span>
       </div>
@@ -329,6 +334,17 @@
 
     <!-- ==================== 2. GAMEPLAY SCREEN ==================== -->
     <section id="gameScreen" class="hidden flex-col gap-4 w-full max-w-5xl mx-auto">
+      <!-- Live Anti-Cheat Banner -->
+      <div class="rounded-2xl bg-amber-500/15 border border-amber-400/45 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shadow-md">
+        <div class="flex items-center gap-2 font-bold text-amber-200">
+          <span>🛡️</span>
+          <span id="liveAttemptText">Bạn đang thi LẦN THỨ 1 / 2 • Bộ đề #1</span>
+        </div>
+        <div class="text-[11px] font-bold text-emerald-300">
+          ● Tự động lưu điểm &amp; thời gian thực tế nếu thoát giữa chừng
+        </div>
+      </div>
+
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 items-center bg-slate-900/80 border-2 border-indigo-500/30 rounded-2xl p-3 sm:p-4 shadow-lg">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center font-black text-cyan-300 text-sm sm:text-base">
@@ -431,30 +447,34 @@
           👤 Đang cập nhật thứ hạng...
         </div>
 
-        <div class="grid grid-cols-3 gap-3 sm:gap-5 mb-7">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-7">
           <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4">
             <div class="text-xs sm:text-sm font-bold text-indigo-300 mb-1">Tổng điểm</div>
-            <div id="endScore" class="text-2xl sm:text-4xl font-black text-amber-300 tabular-nums">0</div>
+            <div id="endScore" class="text-2xl sm:text-3xl font-black text-amber-300 tabular-nums">0</div>
           </div>
           <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4">
             <div class="text-xs sm:text-sm font-bold text-indigo-300 mb-1">Chính xác</div>
-            <div id="endAccuracy" class="text-2xl sm:text-4xl font-black text-emerald-400 tabular-nums">0%</div>
+            <div id="endAccuracy" class="text-2xl sm:text-3xl font-black text-emerald-400 tabular-nums">0%</div>
+          </div>
+          <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4">
+            <div class="text-xs sm:text-sm font-bold text-indigo-300 mb-1">Thời gian</div>
+            <div id="endDuration" class="text-2xl sm:text-3xl font-black text-cyan-300 tabular-nums">00:00</div>
           </div>
           <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4">
             <div class="text-xs sm:text-sm font-bold text-indigo-300 mb-1">Combo tối đa</div>
-            <div id="endMaxStreak" class="text-2xl sm:text-4xl font-black text-rose-400 tabular-nums">0</div>
+            <div id="endMaxStreak" class="text-2xl sm:text-3xl font-black text-rose-400 tabular-nums">0</div>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-          <button onclick="replayCurrentMode()" class="btn-arcade px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black text-base sm:text-lg shadow-lg">
-            🔄 Chơi lại
+          <button id="btnReplayNextAttempt" onclick="replayCurrentMode()" class="btn-arcade px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black text-base sm:text-lg shadow-lg">
+            🔄 Thi tiếp Lần 2 (Đề mới)
           </button>
           <button onclick="openLeaderboard()" class="btn-arcade px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-base sm:text-lg shadow-lg">
             🏆 Bảng Xếp Hạng
           </button>
           <button onclick="returnToStart()" class="btn-arcade px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-400/50 text-white font-black text-base sm:text-lg shadow-lg">
-            🎮 Đổi chế độ
+            🎮 Về màn hình chọn
           </button>
           <button id="reviewMissedBtn" onclick="openMissedModal()" class="btn-arcade px-6 py-3.5 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border-2 border-rose-400/50 text-rose-200 font-black text-base sm:text-lg shadow-lg">
             📝 Xem lại câu sai (<span id="missedCountText">0</span>)
@@ -473,7 +493,7 @@
           🎓
         </div>
         <h3 class="text-2xl font-black text-white">Đăng Nhập Học Sinh</h3>
-        <p class="text-sm text-indigo-300 mt-1">Nhập họ tên và lớp để ghi danh lên Bảng xếp hạng</p>
+        <p class="text-sm text-indigo-300 mt-1">Mỗi học sinh được thi tối đa 2 lượt với 2 bộ đề khác nhau</p>
       </div>
       <form id="loginForm" onsubmit="submitLogin(event)" class="space-y-4">
         <div>
@@ -492,7 +512,7 @@
             Hủy
           </button>
           <button type="submit" class="btn-arcade flex-1 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-base shadow-lg">
-            Vào Chơi Ngay →
+            Xác Nhận →
           </button>
         </div>
       </form>
@@ -501,13 +521,13 @@
 
   <!-- ==================== MODAL: BẢNG XẾP HẠNG ==================== -->
   <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border-2 border-amber-400/50 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl animate-pop">
+    <div class="bg-slate-900 border-2 border-amber-400/50 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl animate-pop">
       <div class="flex items-center justify-between p-5 border-b border-white/10">
         <div class="flex items-center gap-2.5">
           <span class="text-2xl">🏆</span>
           <div>
             <h3 class="text-xl sm:text-2xl font-black text-amber-300 leading-tight">Bảng Xếp Hạng Trực Tuyến</h3>
-            <div id="lbSyncStatus" class="text-xs font-semibold text-indigo-300">Top 100 thành tích cao nhất</div>
+            <div id="lbSyncStatus" class="text-xs font-semibold text-indigo-300">Ưu tiên Điểm cao nhất ➔ Thời gian nhanh nhất</div>
           </div>
         </div>
         <button onclick="closeLeaderboard()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black text-lg flex items-center justify-center">✕</button>
@@ -531,7 +551,7 @@
       </div>
 
       <div class="p-4 border-t border-white/10 flex items-center justify-between gap-3">
-        <span class="text-xs text-slate-400 font-medium">💡 Bảng xếp hạng cập nhật tự động sau mỗi lượt chơi</span>
+        <span class="text-xs text-slate-400 font-medium">💡 Ghi nhận mọi lượt thi (kể cả khi thoát giữa chừng)</span>
         <button onclick="closeLeaderboard()" class="btn-arcade px-6 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black">Đóng</button>
       </div>
     </div>
@@ -602,9 +622,10 @@
 
   <script>
     /* =========================================================================
-       1. QUESTION BANK
+       1. NGÂN HÀNG CÂU HỎI 2 BỘ ĐỀ KHÁC NHAU NHƯNG TƯƠNG TỰ (LẦN 1 vs LẦN 2)
        ========================================================================= */
-    const QUESTIONS_IDENTITIES = [
+    // --- BỘ ĐỀ LƯỢT 1: 7 HẰNG ĐẲNG THỨC (12 CÂU) ---
+    const QUESTIONS_IDENTITIES_SET_1 = [
       {
         category: "7 Hằng Đẳng Thức",
         prompt: "Khai triển biểu thức sau:",
@@ -638,7 +659,7 @@
         expr: "(x − 1)<sup>3</sup>",
         options: ["x<sup>3</sup> − 3x<sup>2</sup> + 3x − 1", "x<sup>3</sup> − 3x<sup>2</sup> − 3x − 1", "x<sup>3</sup> − x<sup>2</sup> + x − 1", "x<sup>3</sup> − 1"],
         correct: 0,
-        hint: "Dùng HĐT 5: (A − B)<sup>3</sup> = A<sup>3</sup> − 3A<sup>2</sup>B + 3AB<sup>2</sup> − B<sup>3</sup> (dấu đan xen + − + −).",
+        hint: "Dùng HĐT 5: (A − B)<sup>3</sup> = A<sup>3</sup> − 3A<sup>2</sup>B + 3AB<sup>2</sup> − B<sup>3</sup>.",
         explanation: "(x − 1)<sup>3</sup> = x<sup>3</sup> − 3x<sup>2</sup>·1 + 3x·1<sup>2</sup> − 1<sup>3</sup> = x<sup>3</sup> − 3x<sup>2</sup> + 3x − 1"
       },
       {
@@ -656,7 +677,7 @@
         expr: "(2x − 3y)(2x + 3y)",
         options: ["4x<sup>2</sup> − 9y<sup>2</sup>", "2x<sup>2</sup> − 3y<sup>2</sup>", "4x<sup>2</sup> + 9y<sup>2</sup>", "4x<sup>2</sup> − 6xy + 9y<sup>2</sup>"],
         correct: 0,
-        hint: "Dùng HĐT 3 với A = 2x và B = 3y. Chú ý bình phương cả hệ số!",
+        hint: "Dùng HĐT 3 với A = 2x và B = 3y.",
         explanation: "(2x − 3y)(2x + 3y) = (2x)<sup>2</sup> − (3y)<sup>2</sup> = 4x<sup>2</sup> − 9y<sup>2</sup>"
       },
       {
@@ -683,17 +704,8 @@
         expr: "x<sup>2</sup> + 6x + ... = (x + 3)<sup>2</sup>",
         options: ["9", "3", "6", "12"],
         correct: 0,
-        hint: "Hạng tử còn thiếu chính là B<sup>2</sup> với B = 3.",
+        hint: "Hạng tử còn thiếu là B<sup>2</sup> với B = 3.",
         explanation: "(x + 3)<sup>2</sup> = x<sup>2</sup> + 6x + 3<sup>2</sup> = x<sup>2</sup> + 6x + 9"
-      },
-      {
-        category: "7 Hằng Đẳng Thức",
-        prompt: "Tìm đơn thức thích hợp điền vào chỗ trống (...):",
-        expr: "4x<sup>2</sup> − ... + 9 = (2x − 3)<sup>2</sup>",
-        options: ["12x", "6x", "24x", "12x<sup>2</sup>"],
-        correct: 0,
-        hint: "Hạng tử ở giữa là 2AB với A = 2x và B = 3.",
-        explanation: "(2x − 3)<sup>2</sup> = (2x)<sup>2</sup> − 2 · 2x · 3 + 3<sup>2</sup> = 4x<sup>2</sup> − 12x + 9"
       },
       {
         category: "7 Hằng Đẳng Thức",
@@ -703,15 +715,6 @@
         correct: 0,
         hint: "Viết 101<sup>2</sup> = (100 + 1)<sup>2</sup> rồi áp dụng HĐT 1.",
         explanation: "101<sup>2</sup> = (100 + 1)<sup>2</sup> = 10 000 + 200 + 1 = 10 201"
-      },
-      {
-        category: "7 Hằng Đẳng Thức",
-        prompt: "Tính nhanh bằng hằng đẳng thức:",
-        expr: "99<sup>2</sup>",
-        options: ["9 801", "9 901", "9 899", "9 601"],
-        correct: 0,
-        hint: "Viết 99<sup>2</sup> = (100 − 1)<sup>2</sup> rồi áp dụng HĐT 2.",
-        explanation: "99<sup>2</sup> = (100 − 1)<sup>2</sup> = 10 000 − 200 + 1 = 9 801"
       },
       {
         category: "7 Hằng Đẳng Thức",
@@ -730,53 +733,130 @@
         correct: 0,
         hint: "Nhận xét 10x = 2 · x · 5 và 25 = 5<sup>2</sup>.",
         explanation: "x<sup>2</sup> − 10x + 25 = x<sup>2</sup> − 2 · x · 5 + 5<sup>2</sup> = (x − 5)<sup>2</sup>"
+      }
+    ];
+
+    // --- BỘ ĐỀ LƯỢT 2: 7 HẰNG ĐẲNG THỨC (12 CÂU TƯƠNG TỰ, SỐ LIỆU KHÁC) ---
+    const QUESTIONS_IDENTITIES_SET_2 = [
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Khai triển biểu thức sau:",
+        expr: "(x + 4)<sup>2</sup>",
+        options: ["x<sup>2</sup> + 8x + 16", "x<sup>2</sup> + 4x + 16", "x<sup>2</sup> + 8x + 8", "x<sup>2</sup> + 16"],
+        correct: 0,
+        hint: "Dùng HĐT 1 với A = x, B = 4.",
+        explanation: "(x + 4)<sup>2</sup> = x<sup>2</sup> + 2 · x · 4 + 4<sup>2</sup> = x<sup>2</sup> + 8x + 16"
       },
       {
         category: "7 Hằng Đẳng Thức",
         prompt: "Khai triển biểu thức sau:",
-        expr: "(3x + 2y)<sup>2</sup>",
-        options: ["9x<sup>2</sup> + 12xy + 4y<sup>2</sup>", "9x<sup>2</sup> + 6xy + 4y<sup>2</sup>", "3x<sup>2</sup> + 12xy + 2y<sup>2</sup>", "9x<sup>2</sup> + 4y<sup>2</sup>"],
+        expr: "(3x − 2)<sup>2</sup>",
+        options: ["9x<sup>2</sup> − 12x + 4", "3x<sup>2</sup> − 12x + 4", "9x<sup>2</sup> − 6x + 4", "9x<sup>2</sup> − 4"],
         correct: 0,
-        hint: "Dùng HĐT 1 với A = 3x, B = 2y. Chú ý 2AB = 2 · 3x · 2y.",
-        explanation: "(3x + 2y)<sup>2</sup> = (3x)<sup>2</sup> + 2 · 3x · 2y + (2y)<sup>2</sup> = 9x<sup>2</sup> + 12xy + 4y<sup>2</sup>"
+        hint: "Dùng HĐT 2 với A = 3x, B = 2.",
+        explanation: "(3x − 2)<sup>2</sup> = (3x)<sup>2</sup> − 2 · 3x · 2 + 2<sup>2</sup> = 9x<sup>2</sup> − 12x + 4"
       },
       {
         category: "7 Hằng Đẳng Thức",
-        prompt: "Rút gọn biểu thức sau:",
-        expr: "(x + 1)<sup>2</sup> − (x − 1)<sup>2</sup>",
-        options: ["4x", "2x", "2x<sup>2</sup> + 2", "0"],
+        prompt: "Khai triển biểu thức sau:",
+        expr: "(x + 3)<sup>3</sup>",
+        options: ["x<sup>3</sup> + 9x<sup>2</sup> + 27x + 27", "x<sup>3</sup> + 9x<sup>2</sup> + 9x + 27", "x<sup>3</sup> + 3x<sup>2</sup> + 9x + 27", "x<sup>3</sup> + 27"],
         correct: 0,
-        hint: "Khai triển từng bình phương rồi trừ, hoặc dùng HĐT A<sup>2</sup> − B<sup>2</sup>.",
-        explanation: "(x + 1)<sup>2</sup> − (x − 1)<sup>2</sup> = (x<sup>2</sup> + 2x + 1) − (x<sup>2</sup> − 2x + 1) = 4x"
+        hint: "Dùng HĐT 4 với A = x, B = 3.",
+        explanation: "(x + 3)<sup>3</sup> = x<sup>3</sup> + 3x<sup>2</sup>·3 + 3x·3<sup>2</sup> + 3<sup>3</sup> = x<sup>3</sup> + 9x<sup>2</sup> + 27x + 27"
       },
       {
         category: "7 Hằng Đẳng Thức",
-        prompt: "Viết biểu thức sau dưới dạng lập phương của một hiệu:",
-        expr: "x<sup>3</sup> − 6x<sup>2</sup> + 12x − 8",
-        options: ["(x − 2)<sup>3</sup>", "(x + 2)<sup>3</sup>", "(x − 4)<sup>3</sup>", "(x − 8)<sup>3</sup>"],
+        prompt: "Khai triển biểu thức sau:",
+        expr: "(x − 2)<sup>3</sup>",
+        options: ["x<sup>3</sup> − 6x<sup>2</sup> + 12x − 8", "x<sup>3</sup> − 6x<sup>2</sup> − 12x − 8", "x<sup>3</sup> − 2x<sup>2</sup> + 4x − 8", "x<sup>3</sup> − 8"],
         correct: 0,
-        hint: "Chú ý 8 = 2<sup>3</sup> và các dấu đan xen + − + −.",
-        explanation: "x<sup>3</sup> − 6x<sup>2</sup> + 12x − 8 = x<sup>3</sup> − 3x<sup>2</sup>·2 + 3x·2<sup>2</sup> − 2<sup>3</sup> = (x − 2)<sup>3</sup>"
+        hint: "Dùng HĐT 5 với A = x, B = 2.",
+        explanation: "(x − 2)<sup>3</sup> = x<sup>3</sup> − 3x<sup>2</sup>·2 + 3x·2<sup>2</sup> − 2<sup>3</sup> = x<sup>3</sup> − 6x<sup>2</sup> + 12x − 8"
       },
       {
         category: "7 Hằng Đẳng Thức",
-        prompt: "Viết biểu thức sau dưới dạng tích (Tổng hai lập phương):",
-        expr: "8x<sup>3</sup> + 1",
-        options: ["(2x + 1)(4x<sup>2</sup> − 2x + 1)", "(2x + 1)(4x<sup>2</sup> + 2x + 1)", "(2x − 1)(4x<sup>2</sup> + 2x + 1)", "(2x + 1)(2x<sup>2</sup> − 2x + 1)"],
+        prompt: "Thu gọn tích sau bằng hằng đẳng thức:",
+        expr: "(x − 7)(x + 7)",
+        options: ["x<sup>2</sup> − 49", "x<sup>2</sup> + 49", "x<sup>2</sup> − 14x + 49", "x<sup>2</sup> − 14"],
         correct: 0,
-        hint: "Viết 8x<sup>3</sup> + 1 = (2x)<sup>3</sup> + 1<sup>3</sup> rồi dùng HĐT 6.",
-        explanation: "8x<sup>3</sup> + 1 = (2x)<sup>3</sup> + 1<sup>3</sup> = (2x + 1)(4x<sup>2</sup> − 2x + 1)"
+        hint: "Dùng HĐT 3: (A − B)(A + B) = A<sup>2</sup> − B<sup>2</sup>.",
+        explanation: "(x − 7)(x + 7) = x<sup>2</sup> − 7<sup>2</sup> = x<sup>2</sup> − 49"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Thu gọn tích sau bằng hằng đẳng thức:",
+        expr: "(3x − 4y)(3x + 4y)",
+        options: ["9x<sup>2</sup> − 16y<sup>2</sup>", "3x<sup>2</sup> − 4y<sup>2</sup>", "9x<sup>2</sup> + 16y<sup>2</sup>", "9x<sup>2</sup> − 12xy + 16y<sup>2</sup>"],
+        correct: 0,
+        hint: "Dùng HĐT 3 với A = 3x và B = 4y.",
+        explanation: "(3x − 4y)(3x + 4y) = (3x)<sup>2</sup> − (4y)<sup>2</sup> = 9x<sup>2</sup> − 16y<sup>2</sup>"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Thu gọn biểu thức sau:",
+        expr: "(x + 3)(x<sup>2</sup> − 3x + 9)",
+        options: ["x<sup>3</sup> + 27", "x<sup>3</sup> − 27", "(x + 3)<sup>3</sup>", "x<sup>3</sup> + 9"],
+        correct: 0,
+        hint: "Nhận dạng HĐT 6: (A + B)(A<sup>2</sup> − AB + B<sup>2</sup>) = A<sup>3</sup> + B<sup>3</sup>.",
+        explanation: "(x + 3)(x<sup>2</sup> − 3x + 9) = x<sup>3</sup> + 3<sup>3</sup> = x<sup>3</sup> + 27"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Thu gọn biểu thức sau:",
+        expr: "(x − 4)(x<sup>2</sup> + 4x + 16)",
+        options: ["x<sup>3</sup> − 64", "x<sup>3</sup> + 64", "(x − 4)<sup>3</sup>", "x<sup>3</sup> − 16"],
+        correct: 0,
+        hint: "Nhận dạng HĐT 7: (A − B)(A<sup>2</sup> + AB + B<sup>2</sup>) = A<sup>3</sup> − B<sup>3</sup>.",
+        explanation: "(x − 4)(x<sup>2</sup> + 4x + 16) = x<sup>3</sup> − 4<sup>3</sup> = x<sup>3</sup> − 64"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Tìm số thích hợp điền vào chỗ trống (...):",
+        expr: "x<sup>2</sup> + 14x + ... = (x + 7)<sup>2</sup>",
+        options: ["49", "7", "14", "28"],
+        correct: 0,
+        hint: "Hạng tử còn thiếu là B<sup>2</sup> với B = 7.",
+        explanation: "(x + 7)<sup>2</sup> = x<sup>2</sup> + 14x + 7<sup>2</sup> = x<sup>2</sup> + 14x + 49"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Tính nhanh bằng hằng đẳng thức:",
+        expr: "102<sup>2</sup>",
+        options: ["10 404", "10 204", "10 004", "10 402"],
+        correct: 0,
+        hint: "Viết 102<sup>2</sup> = (100 + 2)<sup>2</sup> rồi áp dụng HĐT 1.",
+        explanation: "102<sup>2</sup> = (100 + 2)<sup>2</sup> = 10 000 + 400 + 4 = 10 404"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Tính nhanh giá trị biểu thức:",
+        expr: "63<sup>2</sup> − 37<sup>2</sup>",
+        options: ["2 600", "1 300", "260", "26"],
+        correct: 0,
+        hint: "Dùng HĐT 3: A<sup>2</sup> − B<sup>2</sup> = (A − B)(A + B).",
+        explanation: "63<sup>2</sup> − 37<sup>2</sup> = (63 − 37)(63 + 37) = 26 · 100 = 2 600"
+      },
+      {
+        category: "7 Hằng Đẳng Thức",
+        prompt: "Viết biểu thức sau dưới dạng bình phương của một hiệu:",
+        expr: "x<sup>2</sup> − 12x + 36",
+        options: ["(x − 6)<sup>2</sup>", "(x + 6)<sup>2</sup>", "(x − 36)<sup>2</sup>", "(x − 12)<sup>2</sup>"],
+        correct: 0,
+        hint: "Nhận xét 12x = 2 · x · 6 và 36 = 6<sup>2</sup>.",
+        explanation: "x<sup>2</sup> − 12x + 36 = x<sup>2</sup> − 2 · x · 6 + 6<sup>2</sup> = (x − 6)<sup>2</sup>"
       }
     ];
 
-    const QUESTIONS_FACTORING = [
+    // --- BỘ ĐỀ LƯỢT 1: PHÂN TÍCH ĐA THỨC THÀNH NHÂN TỬ (12 CÂU) ---
+    const QUESTIONS_FACTORING_SET_1 = [
       {
         category: "Phân Tích Nhân Tử",
         prompt: "Phân tích đa thức sau thành nhân tử:",
         expr: "3x<sup>2</sup> − 6x",
         options: ["3x(x − 2)", "3x(x − 6)", "3(x<sup>2</sup> − 2x)", "x(3x − 6)"],
         correct: 0,
-        hint: "Dùng phương pháp đặt nhân tử chung lớn nhất là 3x.",
+        hint: "Đặt nhân tử chung lớn nhất là 3x.",
         explanation: "3x<sup>2</sup> − 6x = 3x · x − 3x · 2 = 3x(x − 2)"
       },
       {
@@ -795,7 +875,7 @@
         options: ["2(x − y)(x − 2)", "2(x − y)(x + 2)", "(x − y)(2x + 4)", "2(y − x)(x − 2)"],
         correct: 0,
         hint: "Đổi dấu: 4(y − x) = −4(x − y), sau đó đặt nhân tử chung.",
-        explanation: "2x(x − y) + 4(y − x) = 2x(x − y) − 4(x − y) = (x − y)(2x − 4) = 2(x − y)(x − 2)"
+        explanation: "2x(x − y) + 4(y − x) = 2x(x − y) − 4(x − y) = 2(x − y)(x − 2)"
       },
       {
         category: "Phân Tích Nhân Tử",
@@ -812,7 +892,7 @@
         expr: "4x<sup>2</sup> − 9y<sup>2</sup>",
         options: ["(2x − 3y)(2x + 3y)", "(4x − 9y)(4x + 9y)", "(2x − 3y)<sup>2</sup>", "(2x − 9y)(2x + 9y)"],
         correct: 0,
-        hint: "Viết dưới dạng (2x)<sup>2</sup> − (3y)<sup>2</sup> rồi dùng HĐT 3.",
+        hint: "Viết dưới dạng (2x)<sup>2</sup> − (3y)<sup>2</sup>.",
         explanation: "4x<sup>2</sup> − 9y<sup>2</sup> = (2x)<sup>2</sup> − (3y)<sup>2</sup> = (2x − 3y)(2x + 3y)"
       },
       {
@@ -839,8 +919,8 @@
         expr: "(x + 1)<sup>2</sup> − 4",
         options: ["(x − 1)(x + 3)", "(x − 3)(x + 5)", "(x + 1)(x − 3)", "(x − 1)(x + 5)"],
         correct: 0,
-        hint: "Viết 4 = 2<sup>2</sup> rồi dùng HĐT A<sup>2</sup> − B<sup>2</sup> với A = x + 1, B = 2.",
-        explanation: "(x + 1)<sup>2</sup> − 4 = (x + 1)<sup>2</sup> − 2<sup>2</sup> = (x + 1 − 2)(x + 1 + 2) = (x − 1)(x + 3)"
+        hint: "Viết 4 = 2<sup>2</sup> rồi dùng HĐT A<sup>2</sup> − B<sup>2</sup>.",
+        explanation: "(x + 1)<sup>2</sup> − 4 = (x + 1 − 2)(x + 1 + 2) = (x − 1)(x + 3)"
       },
       {
         category: "Phân Tích Nhân Tử",
@@ -848,26 +928,8 @@
         expr: "x<sup>2</sup> + xy + 2x + 2y",
         options: ["(x + y)(x + 2)", "(x + y)(x − 2)", "(x − y)(x + 2)", "(x + 2y)(x + 1)"],
         correct: 0,
-        hint: "Nhóm 2 hạng tử đầu và 2 hạng tử cuối: (x<sup>2</sup> + xy) + (2x + 2y).",
+        hint: "Nhóm (x<sup>2</sup> + xy) + (2x + 2y).",
         explanation: "x<sup>2</sup> + xy + 2x + 2y = x(x + y) + 2(x + y) = (x + y)(x + 2)"
-      },
-      {
-        category: "Phân Tích Nhân Tử",
-        prompt: "Phân tích đa thức sau thành nhân tử:",
-        expr: "x<sup>2</sup> − y<sup>2</sup> + 5x − 5y",
-        options: ["(x − y)(x + y + 5)", "(x + y)(x − y + 5)", "(x − y)(x + y − 5)", "(x − y)(x − y + 5)"],
-        correct: 0,
-        hint: "Nhóm (x<sup>2</sup> − y<sup>2</sup>) + (5x − 5y) để xuất hiện nhân tử chung (x − y).",
-        explanation: "x<sup>2</sup> − y<sup>2</sup> + 5x − 5y = (x − y)(x + y) + 5(x − y) = (x − y)(x + y + 5)"
-      },
-      {
-        category: "Phân Tích Nhân Tử",
-        prompt: "Phân tích đa thức sau thành nhân tử:",
-        expr: "ax − ay + bx − by",
-        options: ["(x − y)(a + b)", "(x + y)(a − b)", "(x − y)(a − b)", "(x + y)(a + b)"],
-        correct: 0,
-        hint: "Nhóm (ax − ay) + (bx − by) rồi đặt nhân tử chung.",
-        explanation: "ax − ay + bx − by = a(x − y) + b(x − y) = (x − y)(a + b)"
       },
       {
         category: "Phân Tích Nhân Tử",
@@ -875,44 +937,8 @@
         expr: "2x<sup>2</sup> − 8",
         options: ["2(x − 2)(x + 2)", "2(x − 4)(x + 4)", "(2x − 4)(x + 2)", "2(x − 2)<sup>2</sup>"],
         correct: 0,
-        hint: "Đặt nhân tử chung 2 trước, sau đó dùng HĐT hiệu hai bình phương.",
+        hint: "Đặt nhân tử chung 2 trước, sau đó dùng HĐT 3.",
         explanation: "2x<sup>2</sup> − 8 = 2(x<sup>2</sup> − 4) = 2(x − 2)(x + 2)"
-      },
-      {
-        category: "Phân Tích Nhân Tử",
-        prompt: "Phân tích đa thức sau thành nhân tử:",
-        expr: "3x<sup>2</sup> − 6x + 3",
-        options: ["3(x − 1)<sup>2</sup>", "3(x + 1)<sup>2</sup>", "3(x − 1)(x + 1)", "(3x − 1)<sup>2</sup>"],
-        correct: 0,
-        hint: "Đặt nhân tử chung 3, bên trong là HĐT bình phương của một hiệu.",
-        explanation: "3x<sup>2</sup> − 6x + 3 = 3(x<sup>2</sup> − 2x + 1) = 3(x − 1)<sup>2</sup>"
-      },
-      {
-        category: "Phân Tích Nhân Tử",
-        prompt: "Phân tích đa thức sau thành nhân tử:",
-        expr: "x<sup>3</sup> − x",
-        options: ["x(x − 1)(x + 1)", "x(x − 1)<sup>2</sup>", "x<sup>2</sup>(x − 1)", "(x − 1)(x<sup>2</sup> + 1)"],
-        correct: 0,
-        hint: "Đặt x làm nhân tử chung, rồi phân tích tiếp x<sup>2</sup> − 1.",
-        explanation: "x<sup>3</sup> − x = x(x<sup>2</sup> − 1) = x(x − 1)(x + 1)"
-      },
-      {
-        category: "Phân Tích Nhân Tử",
-        prompt: "Phân tích đa thức sau thành nhân tử:",
-        expr: "x<sup>2</sup> − 2xy + y<sup>2</sup> − 9",
-        options: ["(x − y − 3)(x − y + 3)", "(x + y − 3)(x + y + 3)", "(x − y − 9)(x − y + 9)", "(x − y − 3)<sup>2</sup>"],
-        correct: 0,
-        hint: "Nhóm 3 hạng tử đầu thành (x − y)<sup>2</sup>, sau đó trừ 3<sup>2</sup>.",
-        explanation: "x<sup>2</sup> − 2xy + y<sup>2</sup> − 9 = (x − y)<sup>2</sup> − 3<sup>2</sup> = (x − y − 3)(x − y + 3)"
-      },
-      {
-        category: "Phân Tích Nhân Tử",
-        prompt: "Phân tích đa thức sau thành nhân tử:",
-        expr: "2x<sup>2</sup> + 4x + 2 − 2y<sup>2</sup>",
-        options: ["2(x + 1 − y)(x + 1 + y)", "2(x − 1 − y)(x − 1 + y)", "2(x + 2 − y)(x + 2 + y)", "(2x + 2 − y)(x + 1 + y)"],
-        correct: 0,
-        hint: "Đặt 2 ra ngoài, nhóm (x<sup>2</sup> + 2x + 1) − y<sup>2</sup>.",
-        explanation: "2x<sup>2</sup> + 4x + 2 − 2y<sup>2</sup> = 2[(x + 1)<sup>2</sup> − y<sup>2</sup>] = 2(x + 1 − y)(x + 1 + y)"
       },
       {
         category: "Phân Tích Nhân Tử",
@@ -921,7 +947,7 @@
         options: ["(x − 2)(x − 3)", "(x + 2)(x + 3)", "(x − 1)(x − 6)", "(x − 2)(x + 3)"],
         correct: 0,
         hint: "Tách −5x = −2x − 3x rồi nhóm hạng tử.",
-        explanation: "x<sup>2</sup> − 5x + 6 = x<sup>2</sup> − 2x − 3x + 6 = x(x − 2) − 3(x − 2) = (x − 2)(x − 3)"
+        explanation: "x<sup>2</sup> − 5x + 6 = x(x − 2) − 3(x − 2) = (x − 2)(x − 3)"
       },
       {
         category: "Phân Tích Nhân Tử",
@@ -931,6 +957,118 @@
         correct: 0,
         hint: "Viết 8x<sup>3</sup> + 27 = (2x)<sup>3</sup> + 3<sup>3</sup> rồi dùng HĐT 6.",
         explanation: "8x<sup>3</sup> + 27 = (2x)<sup>3</sup> + 3<sup>3</sup> = (2x + 3)(4x<sup>2</sup> − 6x + 9)"
+      }
+    ];
+
+    // --- BỘ ĐỀ LƯỢT 2: PHÂN TÍCH ĐA THỨC THÀNH NHÂN TỬ (12 CÂU TƯƠNG TỰ, SỐ LIỆU KHÁC) ---
+    const QUESTIONS_FACTORING_SET_2 = [
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "4x<sup>2</sup> − 12x",
+        options: ["4x(x − 3)", "4x(x − 12)", "4(x<sup>2</sup> − 3x)", "x(4x − 12)"],
+        correct: 0,
+        hint: "Đặt nhân tử chung lớn nhất là 4x.",
+        explanation: "4x<sup>2</sup> − 12x = 4x · x − 4x · 3 = 4x(x − 3)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "7x(x − 2) − 4(x − 2)",
+        options: ["(x − 2)(7x − 4)", "(x − 2)(7x + 4)", "(x + 2)(7x − 4)", "3x(x − 2)"],
+        correct: 0,
+        hint: "Đặt nhân tử chung là (x − 2).",
+        explanation: "7x(x − 2) − 4(x − 2) = (x − 2)(7x − 4)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "3x(x − y) + 6(y − x)",
+        options: ["3(x − y)(x − 2)", "3(x − y)(x + 2)", "(x − y)(3x + 6)", "3(y − x)(x − 2)"],
+        correct: 0,
+        hint: "Đổi dấu: 6(y − x) = −6(x − y), sau đó đặt nhân tử chung.",
+        explanation: "3x(x − y) + 6(y − x) = 3x(x − y) − 6(x − y) = 3(x − y)(x − 2)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>2</sup> − 36",
+        options: ["(x − 6)(x + 6)", "(x − 6)<sup>2</sup>", "(x − 18)(x + 18)", "(x − 36)(x + 1)"],
+        correct: 0,
+        hint: "Dùng HĐT hiệu hai bình phương: x<sup>2</sup> − 6<sup>2</sup>.",
+        explanation: "x<sup>2</sup> − 36 = x<sup>2</sup> − 6<sup>2</sup> = (x − 6)(x + 6)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "9x<sup>2</sup> − 25y<sup>2</sup>",
+        options: ["(3x − 5y)(3x + 5y)", "(9x − 25y)(9x + 25y)", "(3x − 5y)<sup>2</sup>", "(3x − 25y)(3x + 25y)"],
+        correct: 0,
+        hint: "Viết dưới dạng (3x)<sup>2</sup> − (5y)<sup>2</sup>.",
+        explanation: "9x<sup>2</sup> − 25y<sup>2</sup> = (3x)<sup>2</sup> − (5y)<sup>2</sup> = (3x − 5y)(3x + 5y)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>2</sup> + 10x + 25",
+        options: ["(x + 5)<sup>2</sup>", "(x − 5)<sup>2</sup>", "(x + 10)<sup>2</sup>", "(x + 5)(x − 5)"],
+        correct: 0,
+        hint: "Dùng HĐT bình phương của một tổng với A = x, B = 5.",
+        explanation: "x<sup>2</sup> + 10x + 25 = x<sup>2</sup> + 2 · x · 5 + 5<sup>2</sup> = (x + 5)<sup>2</sup>"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>3</sup> − 64",
+        options: ["(x − 4)(x<sup>2</sup> + 4x + 16)", "(x − 4)(x<sup>2</sup> − 4x + 16)", "(x + 4)(x<sup>2</sup> − 4x + 16)", "(x − 4)<sup>3</sup>"],
+        correct: 0,
+        hint: "Viết x<sup>3</sup> − 64 = x<sup>3</sup> − 4<sup>3</sup> rồi dùng HĐT 7.",
+        explanation: "x<sup>3</sup> − 64 = x<sup>3</sup> − 4<sup>3</sup> = (x − 4)(x<sup>2</sup> + 4x + 16)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "(x + 2)<sup>2</sup> − 9",
+        options: ["(x − 1)(x + 5)", "(x − 7)(x + 11)", "(x + 2)(x − 7)", "(x − 1)(x + 11)"],
+        correct: 0,
+        hint: "Viết 9 = 3<sup>2</sup> rồi dùng HĐT A<sup>2</sup> − B<sup>2</sup>.",
+        explanation: "(x + 2)<sup>2</sup> − 9 = (x + 2 − 3)(x + 2 + 3) = (x − 1)(x + 5)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>2</sup> + xy + 3x + 3y",
+        options: ["(x + y)(x + 3)", "(x + y)(x − 3)", "(x − y)(x + 3)", "(x + 3y)(x + 1)"],
+        correct: 0,
+        hint: "Nhóm (x<sup>2</sup> + xy) + (3x + 3y).",
+        explanation: "x<sup>2</sup> + xy + 3x + 3y = x(x + y) + 3(x + y) = (x + y)(x + 3)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "3x<sup>2</sup> − 27",
+        options: ["3(x − 3)(x + 3)", "3(x − 9)(x + 9)", "(3x − 9)(x + 3)", "3(x − 3)<sup>2</sup>"],
+        correct: 0,
+        hint: "Đặt nhân tử chung 3 trước, sau đó dùng HĐT 3.",
+        explanation: "3x<sup>2</sup> − 27 = 3(x<sup>2</sup> − 9) = 3(x − 3)(x + 3)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "x<sup>2</sup> − 7x + 12",
+        options: ["(x − 3)(x − 4)", "(x + 3)(x + 4)", "(x − 2)(x − 6)", "(x − 3)(x + 4)"],
+        correct: 0,
+        hint: "Tách −7x = −3x − 4x rồi nhóm hạng tử.",
+        explanation: "x<sup>2</sup> − 7x + 12 = x(x − 3) − 4(x − 3) = (x − 3)(x − 4)"
+      },
+      {
+        category: "Phân Tích Nhân Tử",
+        prompt: "Phân tích đa thức sau thành nhân tử:",
+        expr: "27x<sup>3</sup> + 8",
+        options: ["(3x + 2)(9x<sup>2</sup> − 6x + 4)", "(3x + 2)(9x<sup>2</sup> + 6x + 4)", "(3x − 2)(9x<sup>2</sup> + 6x + 4)", "(3x + 2)(3x<sup>2</sup> − 6x + 4)"],
+        correct: 0,
+        hint: "Viết 27x<sup>3</sup> + 8 = (3x)<sup>3</sup> + 2<sup>3</sup> rồi dùng HĐT 6.",
+        explanation: "27x<sup>3</sup> + 8 = (3x)<sup>3</sup> + 2<sup>3</sup> = (3x + 2)(9x<sup>2</sup> − 6x + 4)"
       }
     ];
 
@@ -1058,19 +1196,232 @@
     }
 
     /* =========================================================================
-       4. PLAYER LOGIN & ONLINE LEADERBOARD (GOOGLE APPS SCRIPT + GAME_ID)
+       4. PLAYER LOGIN, 2-ATTEMPT LIMIT, SUDDEN-EXIT TRACKING & RANKING
        ========================================================================= */
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIAPf-_SYUZpyZ-TKGW-CnE8li-Fhs6-XRrddqjgWkYox7xuz-Wq3dVFIzlY1HYS60DQ/exec";
-    const GAME_ID = "k8-hdt-pt";
+    const GAME_ID = "k8-hdt-pt-v2";
+    const MAX_ATTEMPTS_PER_STUDENT = 2;
 
     const PLAYER_KEY = 'dcdt_current_player';
     const LEADERBOARD_KEY = `dcdt_leaderboard_${GAME_ID}`;
+    const PLAY_COUNT_KEY = `dcdt_playcount_${GAME_ID}`;
+    const LIVE_BACKUP_KEY = `dcdt_live_backup_${GAME_ID}`;
+
     let currentPlayer = null;
     let lbFilter = 'all';
     let onlineLeaderboard = [];
 
+    let currentAttemptNumber = 1;
+    let isSessionRunning = false;
+    let hasDispatchedFinalOrExit = false;
+    let elapsedSessionSeconds = 0;
+    let sessionClockInterval = null;
+
     function isScriptConfigured() {
       return SCRIPT_URL && SCRIPT_URL.startsWith('https://script.google.com/');
+    }
+
+    function normalizeStudentKey(name, className) {
+      return `${String(name || '').trim().toLowerCase()}_${String(className || '').trim().toUpperCase()}`;
+    }
+
+    function getLocalPlayCount(name, className) {
+      try {
+        const map = JSON.parse(localStorage.getItem(PLAY_COUNT_KEY) || '{}');
+        return Number(map[normalizeStudentKey(name, className)] || 0);
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function setLocalPlayCount(name, className, count) {
+      try {
+        const map = JSON.parse(localStorage.getItem(PLAY_COUNT_KEY) || '{}');
+        map[normalizeStudentKey(name, className)] = count;
+        localStorage.setItem(PLAY_COUNT_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function formatDuration(sec) {
+      const sNum = Number(sec) || 0;
+      if (sNum >= 999999) return '—';
+      const m = Math.floor(sNum / 60);
+      const s = sNum % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Trích xuất mã chế độ gốc ('identities' | 'factoring' | 'challenge') từ chuỗi mode lưu trên Sheet
+    function extractBaseMode(rawMode) {
+      const str = String(rawMode || '').toLowerCase();
+      if (str.includes('identities') || str.includes('7 hđt')) return 'identities';
+      if (str.includes('factoring') || str.includes('nhân tử')) return 'factoring';
+      if (str.includes('challenge') || str.includes('siêu thử thách')) return 'challenge';
+      return 'other';
+    }
+
+    // Trích xuất thời gian làm bài thực tế (giây) từ chuỗi mode hoặc trường timeSec
+    function parseTimeToSeconds(item) {
+      if (item && typeof item.timeSec === 'number' && !isNaN(item.timeSec)) return item.timeSec;
+      const str = String((item && item.mode) || '').trim().replace(/^'/, '');
+      const match = str.match(/(\d{1,2}):(\d{2})/);
+      if (match) {
+        return Number(match[1]) * 60 + Number(match[2]);
+      }
+      return 999999;
+    }
+
+    // Sắp xếp chuẩn xác: 1. Điểm cao nhất -> 2. Thời gian hoàn thành ít nhất -> 3. Chính xác cao hơn
+    function sortLeaderboardList(list) {
+      return [...list].sort((a, b) => {
+        const scoreDiff = Number(b.score || 0) - Number(a.score || 0);
+        if (scoreDiff !== 0) return scoreDiff;
+
+        const timeA = parseTimeToSeconds(a);
+        const timeB = parseTimeToSeconds(b);
+        if (timeA !== timeB) return timeA - timeB;
+
+        return Number(b.accuracy || 0) - Number(a.accuracy || 0);
+      });
+    }
+
+    // Đẩy bù dữ liệu nếu lần trước học sinh tắt trình duyệt đột ngột khi mất mạng
+    function flushUnfinishedBackupIfAny() {
+      try {
+        const raw = localStorage.getItem(LIVE_BACKUP_KEY);
+        if (!raw) return;
+        const backup = JSON.parse(raw);
+        if (backup && !backup.flushed && backup.name && backup.className) {
+          backup.flushed = true;
+          localStorage.setItem(LIVE_BACKUP_KEY, JSON.stringify(backup));
+
+          const timeStr = formatDuration(backup.elapsedSeconds || 0);
+          const modeLabel = `${backup.mode}|${timeStr}|Lần ${backup.attemptNum}|Thoát sớm ${backup.answeredCount}/10`;
+          const payload = {
+            name: backup.name,
+            className: backup.className,
+            mode: `'${modeLabel}`,
+            score: Number(backup.score || 0),
+            accuracy: Number(backup.accuracy || 0),
+            maxStreak: Number(backup.maxStreak || 0),
+            gameId: GAME_ID
+          };
+
+          saveLocalFallback({
+            ...payload,
+            mode: modeLabel,
+            timeSec: Number(backup.elapsedSeconds || 0),
+            timestamp: Date.now()
+          });
+
+          if (isScriptConfigured()) {
+            fetch(SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              keepalive: true,
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            }).catch(() => {});
+          }
+        }
+      } catch (e) {}
+    }
+
+    function updateLiveBackupSnapshot() {
+      if (!isSessionRunning || hasDispatchedFinalOrExit || !currentPlayer) return;
+      const answeredCount = state.currentIndex + (state.answered ? 1 : 0);
+      const accuracy = Math.round((state.correctCount / 10) * 100);
+      try {
+        localStorage.setItem(LIVE_BACKUP_KEY, JSON.stringify({
+          name: currentPlayer.name,
+          className: currentPlayer.className,
+          mode: state.mode,
+          attemptNum: currentAttemptNumber,
+          score: state.score,
+          accuracy,
+          maxStreak: state.maxStreak,
+          answeredCount,
+          elapsedSeconds: elapsedSessionSeconds,
+          flushed: false
+        }));
+      } catch (e) {}
+    }
+
+    // Ghi nhận ngay điểm số & thời gian hiện tại nếu học sinh thoát đột ngột giữa chừng
+    function sendSuddenExitRecord() {
+      if (!isSessionRunning || hasDispatchedFinalOrExit || !currentPlayer) return;
+      hasDispatchedFinalOrExit = true;
+      isSessionRunning = false;
+      clearInterval(state.timerInterval);
+      clearInterval(sessionClockInterval);
+
+      const answeredCount = state.currentIndex + (state.answered ? 1 : 0);
+      const accuracy = Math.round((state.correctCount / 10) * 100);
+      const timeStr = formatDuration(elapsedSessionSeconds);
+      const modeLabel = `${state.mode}|${timeStr}|Lần ${currentAttemptNumber}|Thoát sớm ${answeredCount}/10`;
+
+      try {
+        const raw = localStorage.getItem(LIVE_BACKUP_KEY);
+        if (raw) {
+          const b = JSON.parse(raw);
+          b.flushed = true;
+          localStorage.setItem(LIVE_BACKUP_KEY, JSON.stringify(b));
+        }
+      } catch (e) {}
+
+      const payload = {
+        name: currentPlayer.name,
+        className: currentPlayer.className,
+        mode: `'${modeLabel}`,
+        score: state.score,
+        accuracy: accuracy,
+        maxStreak: state.maxStreak,
+        gameId: GAME_ID
+      };
+
+      saveLocalFallback({
+        ...payload,
+        mode: modeLabel,
+        timeSec: elapsedSessionSeconds,
+        timestamp: Date.now()
+      });
+
+      if (isScriptConfigured()) {
+        try {
+          fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        } catch (e) {}
+      }
+    }
+
+    async function resolveNextAttemptNumber(name, className) {
+      let localCount = getLocalPlayCount(name, className);
+      let serverCount = 0;
+
+      if (isScriptConfigured()) {
+        try {
+          const res = await fetch(`${SCRIPT_URL}?gameId=${encodeURIComponent(GAME_ID)}`);
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            onlineLeaderboard = sortLeaderboardList(data);
+            const normName = name.trim().toLowerCase();
+            const normClass = className.trim().toUpperCase();
+            serverCount = data.filter(item =>
+              String(item.name || '').trim().toLowerCase() === normName &&
+              String(item.className || '').trim().toUpperCase() === normClass
+            ).length;
+          }
+        } catch (e) {}
+      }
+
+      const previousAttempts = Math.max(localCount, serverCount);
+      const nextAttempt = previousAttempts + 1;
+      setLocalPlayCount(name, className, nextAttempt);
+      return nextAttempt;
     }
 
     function loadPlayer() {
@@ -1089,15 +1440,29 @@
     function updatePlayerUI() {
       const badge = document.getElementById('playerBadgeBtn');
       const info = document.getElementById('headerPlayerInfo');
+      const startBanner = document.getElementById('startAttemptBanner');
+
       if (currentPlayer) {
+        const played = getLocalPlayCount(currentPlayer.name, currentPlayer.className);
         info.textContent = `${currentPlayer.name} (${currentPlayer.className})`;
         badge.classList.remove('hidden');
+
+        if (played >= MAX_ATTEMPTS_PER_STUDENT) {
+          startBanner.innerHTML = `<span class="text-rose-300">⚠️ Em <strong>${escapeHtml(currentPlayer.name)}</strong> đã hoàn thành đủ <strong>${MAX_ATTEMPTS_PER_STUDENT}/${MAX_ATTEMPTS_PER_STUDENT} lượt thi</strong>. Bấm Bảng Xếp Hạng để xem kết quả!</span>`;
+        } else if (played >= 1) {
+          startBanner.innerHTML = `<span class="text-amber-200">🎯 Em <strong>${escapeHtml(currentPlayer.name)}</strong> đã thi <strong>${played}/${MAX_ATTEMPTS_PER_STUDENT} lượt</strong> • Lượt tiếp theo là <strong>LẦN ${played + 1}</strong> (Bộ đề mới #2).</span>`;
+        } else {
+          startBanner.innerHTML = `<span>🛡️ Xin chào <strong>${escapeHtml(currentPlayer.name)}</strong>! Em có <strong>${MAX_ATTEMPTS_PER_STUDENT} lượt thi</strong> với 2 bộ đề khác nhau.</span>`;
+        }
       } else {
         badge.classList.add('hidden');
       }
     }
 
     function openLoginModal(allowCancel = true) {
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+      }
       SFX.click();
       const modal = document.getElementById('loginModal');
       const cancelBtn = document.getElementById('cancelLoginBtn');
@@ -1140,7 +1505,7 @@
     function getLocalLeaderboard() {
       try {
         const raw = localStorage.getItem(LEADERBOARD_KEY);
-        return raw ? JSON.parse(raw) : [];
+        return raw ? sortLeaderboardList(JSON.parse(raw)) : [];
       } catch (e) {
         return [];
       }
@@ -1150,31 +1515,47 @@
       try {
         const list = getLocalLeaderboard();
         list.push(entry);
-        list.sort((a, b) => b.score - a.score || b.accuracy - a.accuracy || b.timestamp - a.timestamp);
-        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(list.slice(0, 100)));
-        return list;
+        const sorted = sortLeaderboardList(list);
+        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(sorted.slice(0, 150)));
+        return sorted;
       } catch (e) {
         return [];
       }
     }
 
     async function syncAndGetRank(entry) {
-      const payload = { ...entry, gameId: GAME_ID };
-      const localList = saveLocalFallback(payload);
+      const timeStr = formatDuration(entry.timeSec);
+      const modeLabel = `${entry.mode}|${timeStr}|Lần ${entry.attemptNum}`;
+      const payload = {
+        name: entry.name,
+        className: entry.className,
+        mode: `'${modeLabel}`,
+        score: entry.score,
+        accuracy: entry.accuracy,
+        maxStreak: entry.maxStreak,
+        gameId: GAME_ID
+      };
+
+      const localList = saveLocalFallback({
+        ...payload,
+        mode: modeLabel,
+        timeSec: entry.timeSec,
+        timestamp: Date.now()
+      });
 
       if (!isScriptConfigured()) {
         onlineLeaderboard = localList;
         const overallIdx = onlineLeaderboard.findIndex(
-          item => item.name === entry.name && item.className === entry.className && item.score === entry.score
+          item => item.name === entry.name && item.className === entry.className && Number(item.score) === entry.score && parseTimeToSeconds(item) === entry.timeSec
         );
-        const modeList = onlineLeaderboard.filter(item => item.mode === entry.mode);
+        const modeList = onlineLeaderboard.filter(item => extractBaseMode(item.mode) === entry.mode);
         const modeIdx = modeList.findIndex(
-          item => item.name === entry.name && item.className === entry.className && item.score === entry.score
+          item => item.name === entry.name && item.className === entry.className && Number(item.score) === entry.score
         );
         return {
           online: false,
-          overallRank: overallIdx !== -1 ? overallIdx + 1 : null,
-          modeRank: modeIdx !== -1 ? modeIdx + 1 : null,
+          overallRank: overallIdx !== -1 ? overallIdx + 1 : 1,
+          modeRank: modeIdx !== -1 ? modeIdx + 1 : 1,
           totalPlayers: onlineLeaderboard.length
         };
       }
@@ -1187,22 +1568,25 @@
           body: JSON.stringify(payload)
         });
 
-        await new Promise(resolve => setTimeout(resolve, 700));
+        await new Promise(resolve => setTimeout(resolve, 850));
 
         const res = await fetch(`${SCRIPT_URL}?gameId=${encodeURIComponent(GAME_ID)}`);
         const data = await res.json();
         if (Array.isArray(data)) {
-          onlineLeaderboard = data;
+          onlineLeaderboard = sortLeaderboardList(data);
           const overallIdx = onlineLeaderboard.findIndex(
+            item => item.name === entry.name && item.className === entry.className && Number(item.score) === entry.score && Math.abs(parseTimeToSeconds(item) - entry.timeSec) <= 1
+          );
+          const fallbackOverallIdx = overallIdx !== -1 ? overallIdx : onlineLeaderboard.findIndex(
             item => item.name === entry.name && item.className === entry.className && Number(item.score) === entry.score
           );
-          const modeList = onlineLeaderboard.filter(item => item.mode === entry.mode);
+          const modeList = onlineLeaderboard.filter(item => extractBaseMode(item.mode) === entry.mode);
           const modeIdx = modeList.findIndex(
             item => item.name === entry.name && item.className === entry.className && Number(item.score) === entry.score
           );
           return {
             online: true,
-            overallRank: overallIdx !== -1 ? overallIdx + 1 : null,
+            overallRank: fallbackOverallIdx !== -1 ? fallbackOverallIdx + 1 : null,
             modeRank: modeIdx !== -1 ? modeIdx + 1 : null,
             totalPlayers: onlineLeaderboard.length
           };
@@ -1229,8 +1613,8 @@
           const res = await fetch(`${SCRIPT_URL}?gameId=${encodeURIComponent(GAME_ID)}`);
           const data = await res.json();
           if (Array.isArray(data)) {
-            onlineLeaderboard = data;
-            statusEl.textContent = `Đã đồng bộ trực tuyến • ${onlineLeaderboard.length} lượt chơi`;
+            onlineLeaderboard = sortLeaderboardList(data);
+            statusEl.textContent = `Đã đồng bộ trực tuyến • ${onlineLeaderboard.length} lượt ghi nhận (Điểm cao ➔ Thời gian nhanh)`;
             renderLeaderboard();
             return;
           }
@@ -1238,7 +1622,7 @@
           statusEl.textContent = 'Không thể kết nối máy chủ, đang hiển thị dữ liệu trên máy';
         }
       } else {
-        statusEl.textContent = 'Chế độ ngoại tuyến (chưa gắn link Google Sheets)';
+        statusEl.textContent = 'Chế độ ngoại tuyến';
       }
 
       onlineLeaderboard = getLocalLeaderboard();
@@ -1246,6 +1630,9 @@
     }
 
     function openLeaderboard() {
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+      }
       SFX.click();
       document.getElementById('leaderboardModal').classList.remove('hidden');
       refreshOnlineLeaderboard();
@@ -1278,7 +1665,7 @@
       const container = document.getElementById('leaderboardBody');
       let list = [...onlineLeaderboard];
       if (lbFilter !== 'all') {
-        list = list.filter(item => item.mode === lbFilter);
+        list = list.filter(item => extractBaseMode(item.mode) === lbFilter);
       }
 
       if (list.length === 0) {
@@ -1295,7 +1682,8 @@
       const modeLabels = {
         identities: '7 HĐT',
         factoring: 'Nhân tử',
-        challenge: 'Siêu thử thách'
+        challenge: 'Siêu thử thách',
+        other: 'Tổng hợp'
       };
 
       let rowsHtml = '';
@@ -1306,6 +1694,16 @@
         else if (rank === 2) medal = '<span class="text-xl">🥈</span>';
         else if (rank === 3) medal = '<span class="text-xl">🥉</span>';
 
+        const baseMode = extractBaseMode(item.mode);
+        const rawMode = String(item.mode || '').replace(/^'/, '');
+        const parts = rawMode.split('|');
+        const parsedSec = parseTimeToSeconds(item);
+        const timeStr = formatDuration(parsedSec);
+        const statusParts = parts.slice(2).join(' • ');
+        const statusBadge = statusParts
+          ? `<span class="ml-1 text-[11px] ${statusParts.includes('Thoát sớm') ? 'text-rose-300' : 'text-amber-300'} font-bold">(${escapeHtml(statusParts)})</span>`
+          : '';
+
         const isMe = currentPlayer && item.name === currentPlayer.name && item.className === currentPlayer.className;
         const rowBg = isMe ? 'bg-cyan-500/20 border-cyan-400/50' : 'bg-slate-950/60 border-white/10';
 
@@ -1314,10 +1712,10 @@
             <td class="py-3 px-3 text-center">${medal}</td>
             <td class="py-3 px-3 font-bold text-white">${escapeHtml(item.name)}</td>
             <td class="py-3 px-3 font-bold text-cyan-300 text-center">${escapeHtml(item.className)}</td>
-            <td class="py-3 px-3 text-xs font-semibold text-indigo-200 text-center">${modeLabels[item.mode] || item.mode}</td>
+            <td class="py-3 px-3 text-xs font-semibold text-indigo-200 text-center">${modeLabels[baseMode]}</td>
             <td class="py-3 px-3 font-black text-amber-300 text-right tabular-nums">${Number(item.score).toLocaleString('vi-VN')}</td>
             <td class="py-3 px-3 font-bold text-emerald-400 text-center tabular-nums">${item.accuracy}%</td>
-            <td class="py-3 px-3 font-bold text-rose-300 text-center tabular-nums">🔥${item.maxStreak}</td>
+            <td class="py-3 px-3 font-semibold text-slate-200 text-center tabular-nums">⏱️ ${escapeHtml(timeStr)}${statusBadge}</td>
           </tr>
         `;
       });
@@ -1333,7 +1731,7 @@
                 <th class="py-3 px-3 text-center">Chế độ</th>
                 <th class="py-3 px-3 text-right">Điểm</th>
                 <th class="py-3 px-3 text-center">Đúng</th>
-                <th class="py-3 px-3 text-center">Combo</th>
+                <th class="py-3 px-3 text-center">Thời gian / Lượt</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -1343,7 +1741,7 @@
     }
 
     /* =========================================================================
-       5. GAME STATE & CORE LOGIC
+       5. GAME STATE & CORE LOGIC (2 BỘ ĐỀ KHÁC NHAU CHO LƯỢT 1 VÀ LƯỢT 2)
        ========================================================================= */
     const MODE_CONFIG = {
       identities: { name: "7 Hằng Đẳng Thức", time: 25, bonusMult: 1.0 },
@@ -1413,23 +1811,42 @@
       document.getElementById('endScreen').classList.toggle('flex', name === 'end');
     }
 
-    function startGame(mode) {
+    async function startGame(mode) {
       if (!currentPlayer) {
         openLoginModal(false);
         return;
       }
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+      }
       SFX.click();
+
+      // Xác định số lần thi của học sinh (kiểm tra cả Google Sheets + localStorage)
+      currentAttemptNumber = await resolveNextAttemptNumber(currentPlayer.name, currentPlayer.className);
+      updatePlayerUI();
+
+      if (currentAttemptNumber > MAX_ATTEMPTS_PER_STUDENT) {
+        alert(`Em ${currentPlayer.name} (${currentPlayer.className}) đã hoàn thành đủ ${MAX_ATTEMPTS_PER_STUDENT} lượt thi cho bài này! Hệ thống sẽ mở Bảng xếp hạng.`);
+        openLeaderboard();
+        return;
+      }
+
       state.mode = mode;
       const cfg = MODE_CONFIG[mode];
 
+      // Lượt 1 -> dùng Bộ đề 1; Lượt 2 -> dùng Bộ đề 2 tương tự nhưng câu hỏi mới hoàn toàn
+      const useSecondSet = (currentAttemptNumber === 2);
+      const bankId = useSecondSet ? QUESTIONS_IDENTITIES_SET_2 : QUESTIONS_IDENTITIES_SET_1;
+      const bankFac = useSecondSet ? QUESTIONS_FACTORING_SET_2 : QUESTIONS_FACTORING_SET_1;
+
       let pool = [];
       if (mode === 'identities') {
-        pool = shuffleArray(QUESTIONS_IDENTITIES).slice(0, 10);
+        pool = shuffleArray(bankId).slice(0, 10);
       } else if (mode === 'factoring') {
-        pool = shuffleArray(QUESTIONS_FACTORING).slice(0, 10);
+        pool = shuffleArray(bankFac).slice(0, 10);
       } else {
-        const p1 = shuffleArray(QUESTIONS_IDENTITIES).slice(0, 5);
-        const p2 = shuffleArray(QUESTIONS_FACTORING).slice(0, 5);
+        const p1 = shuffleArray(bankId).slice(0, 5);
+        const p2 = shuffleArray(bankFac).slice(0, 5);
         pool = shuffleArray([...p1, ...p2]);
       }
 
@@ -1443,7 +1860,21 @@
       state.powerups = { '5050': true, hint: true, freeze: true };
       state.missedQuestions = [];
 
+      // Bắt đầu đồng hồ tổng lượt thi & bật cơ chế lưu dự phòng khi thoát đột ngột
+      clearInterval(sessionClockInterval);
+      elapsedSessionSeconds = 0;
+      isSessionRunning = true;
+      hasDispatchedFinalOrExit = false;
+      updateLiveBackupSnapshot();
+      sessionClockInterval = setInterval(() => {
+        elapsedSessionSeconds++;
+        updateLiveBackupSnapshot();
+      }, 1000);
+
       document.getElementById('hudModeName').textContent = cfg.name;
+      document.getElementById('liveAttemptText').innerHTML =
+        `Bạn đang thi <strong>LẦN THỨ ${currentAttemptNumber} / ${MAX_ATTEMPTS_PER_STUDENT}</strong> (${useSecondSet ? 'Bộ đề #2' : 'Bộ đề #1'})`;
+
       updatePowerupButtons();
       updateHUD();
       showScreen('game');
@@ -1455,15 +1886,25 @@
     }
 
     function returnToStart() {
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+      }
       clearInterval(state.timerInterval);
+      clearInterval(sessionClockInterval);
       SFX.click();
       refreshStartScores();
+      updatePlayerUI();
       showScreen('start');
     }
 
     function confirmReturnHome() {
-      if (state.screen === 'game') clearInterval(state.timerInterval);
       returnToStart();
+    }
+
+    function handleSafeExitBeforeNavigate() {
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+      }
     }
 
     /* =========================================================================
@@ -1652,6 +2093,7 @@
 
       updatePowerupButtons();
       updateHUD();
+      updateLiveBackupSnapshot();
     }
 
     function handleTimeout() {
@@ -1685,6 +2127,7 @@
       showFeedback(false, '⏰ HẾT GIỜ RỒI!', q.explanation);
       updatePowerupButtons();
       updateHUD();
+      updateLiveBackupSnapshot();
     }
 
     function triggerShake() {
@@ -1712,7 +2155,7 @@
       titleEl.textContent = title;
       expEl.innerHTML = explanation;
       nextBtn.innerHTML = state.currentIndex === state.questions.length - 1
-        ? '<span>Xem kết quả</span><span>🏆</span>'
+        ? `<span>Nộp bài Lần ${currentAttemptNumber}</span><span>🏆</span>`
         : '<span>Câu tiếp theo</span><span>→</span>';
     }
 
@@ -1749,6 +2192,13 @@
        ========================================================================= */
     async function finishGame() {
       clearInterval(state.timerInterval);
+      clearInterval(sessionClockInterval);
+      isSessionRunning = false;
+      hasDispatchedFinalOrExit = true;
+      try {
+        localStorage.removeItem(LIVE_BACKUP_KEY);
+      } catch (e) {}
+
       const accuracy = Math.round((state.correctCount / state.questions.length) * 100);
       const isNewRecord = saveBestScore(state.mode, state.score);
 
@@ -1765,6 +2215,7 @@
       document.getElementById('rankTitle').textContent = rank.title;
       document.getElementById('endScore').textContent = state.score.toLocaleString('vi-VN');
       document.getElementById('endAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('endDuration').textContent = formatDuration(elapsedSessionSeconds);
       document.getElementById('endMaxStreak').textContent = state.maxStreak;
       document.getElementById('newRecordBadge').classList.toggle('hidden', !isNewRecord || state.score === 0);
 
@@ -1772,9 +2223,19 @@
       document.getElementById('missedCountText').textContent = missedCount;
       document.getElementById('reviewMissedBtn').classList.toggle('hidden', missedCount === 0);
 
+      const replayBtn = document.getElementById('btnReplayNextAttempt');
+      if (replayBtn) {
+        if (currentAttemptNumber < MAX_ATTEMPTS_PER_STUDENT) {
+          replayBtn.classList.remove('hidden');
+          replayBtn.textContent = `🔄 Thi tiếp Lần ${currentAttemptNumber + 1} (Đề mới)`;
+        } else {
+          replayBtn.classList.add('hidden');
+        }
+      }
+
       const summaryEl = document.getElementById('endPlayerSummary');
       summaryEl.innerHTML = currentPlayer
-        ? `<span>⏳ Đang gửi kết quả của <strong>${escapeHtml(currentPlayer.name)}</strong> (${escapeHtml(currentPlayer.className)}) lên Bảng xếp hạng...</span>`
+        ? `<span>⏳ Đang lưu kết quả Lần ${currentAttemptNumber}/${MAX_ATTEMPTS_PER_STUDENT} của <strong>${escapeHtml(currentPlayer.name)}</strong> (${escapeHtml(currentPlayer.className)})...</span>`
         : '';
 
       showScreen('end');
@@ -1786,10 +2247,11 @@
           name: currentPlayer.name,
           className: currentPlayer.className,
           mode: state.mode,
+          attemptNum: currentAttemptNumber,
           score: state.score,
           accuracy: accuracy,
           maxStreak: state.maxStreak,
-          timestamp: Date.now()
+          timeSec: elapsedSessionSeconds
         });
 
         let rankBadges = '';
@@ -1801,14 +2263,14 @@
         }
 
         summaryEl.innerHTML = `
-          <span>👤 <strong>${escapeHtml(currentPlayer.name)}</strong> • Lớp <strong>${escapeHtml(currentPlayer.className)}</strong></span>
+          <span>👤 <strong>${escapeHtml(currentPlayer.name)}</strong> • Lớp <strong>${escapeHtml(currentPlayer.className)}</strong> • Lần ${currentAttemptNumber}/${MAX_ATTEMPTS_PER_STUDENT}</span>
           ${rankBadges}
         `;
       }
     }
 
     /* =========================================================================
-       10. MODALS & KEYBOARD SHORTCUTS
+       10. MODALS, KEYBOARD SHORTCUTS & SUDDEN EXIT LISTENERS
        ========================================================================= */
     function openHandbook() {
       SFX.click();
@@ -1881,7 +2343,23 @@
       }
     });
 
+    // Ghi nhận điểm số & thời gian hiện tại nếu học sinh thoát đột ngột (đóng tab, F5, tắt trình duyệt)
+    window.addEventListener('pagehide', () => {
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+      }
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (isSessionRunning && !hasDispatchedFinalOrExit) {
+        sendSuddenExitRecord();
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
     window.onload = function () {
+      flushUnfinishedBackupIfAny();
       refreshStartScores();
       loadPlayer();
       if (!currentPlayer) {
