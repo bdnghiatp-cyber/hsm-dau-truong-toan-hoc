@@ -793,55 +793,133 @@
     #question-box { padding: 16px; max-height: 68vh; overflow-y: auto; }
   }
 
-/* ===== PREMIUM FANTASY UI SKIN ===== */
-:root{
- --primary:#5b4be8;--primary-hover:#4435c8;--forest:#19b978;--desert:#e6a23c;
- --castle:#9a68e8;--bg-panel:rgba(250,252,255,.96);--text-main:#17243b;--text-muted:#64748b;
-}
-body,html{background:#10172b}
-#canvas-container canvas{display:block;filter:saturate(1.12) contrast(1.035)}
-.screen{background:linear-gradient(135deg,rgba(11,20,43,.64),rgba(35,25,72,.48));backdrop-filter:blur(11px)}
-.card{
- background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,245,255,.96));
- border:1px solid rgba(255,255,255,.9);border-radius:28px;
- box-shadow:0 28px 80px rgba(4,12,34,.38),inset 0 1px 0 #fff;
-}
-.game-title{font-size:clamp(1.8rem,3.4vw,2.65rem);letter-spacing:-1.2px;
- background:linear-gradient(110deg,#243b86 4%,#6752df 48%,#0d9b79 95%);
- -webkit-background-clip:text;background-clip:text}
-.hero-badge{background:linear-gradient(90deg,#e4eaff,#e1f8ef);color:#4652b5;border:1px solid #d5defe}
-.story-box{background:linear-gradient(110deg,#f0f5ff,#f1fbf6);border-left:5px solid #6752df;border-radius:8px 16px 16px 8px}
-.btn{border-radius:14px;letter-spacing:.1px}
-.btn-primary{background:linear-gradient(115deg,#5146d8,#267fdf 58%,#0caa8a);box-shadow:0 9px 22px rgba(65,83,208,.28)}
-.btn-primary:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 13px 28px rgba(65,83,208,.35)}
-.input-group input{background:#fbfdff;border-color:#d9e2f2;border-radius:13px}
-.input-group input:focus{box-shadow:0 0 0 4px rgba(91,75,232,.11)}
-.stage-card{overflow:hidden;border:1px solid #dfe7f5;border-radius:22px;
- background:linear-gradient(155deg,#fff 0%,#f5f8ff 100%);
- box-shadow:0 9px 24px rgba(30,55,100,.07)}
-.stage-card.unlocked{border:1.5px solid #a9b4ff;box-shadow:0 12px 28px rgba(86,83,211,.13)}
-.stage-card.unlocked:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(86,83,211,.2)}
-.stage-icon{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;
- border-radius:20px;background:linear-gradient(145deg,#eaf0ff,#e4f8ef);font-size:2.5rem;
- box-shadow:inset 0 1px 0 #fff,0 6px 15px rgba(38,65,120,.08)}
-#question-box{background:linear-gradient(145deg,#fff 0%,#f5f8ff 100%);
- border-top:5px solid #6254df;border-radius:25px 25px 0 0;
- box-shadow:0 -15px 48px rgba(8,17,44,.25)}
-.q-tag{background:linear-gradient(90deg,#e7eaff,#e4f3ff);color:#4544ad}
-.option-btn{border:1.5px solid #d9e2f0;background:linear-gradient(110deg,#fff,#f7f9ff);border-radius:15px}
-.option-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 16px rgba(66,82,160,.1)}
-.hud-pill,.mini-badge{background:rgba(13,23,48,.82);border:1px solid rgba(199,220,255,.25);
- box-shadow:0 8px 24px rgba(0,0,0,.18);backdrop-filter:blur(12px)}
-#travel-banner{background:linear-gradient(90deg,rgba(27,47,87,.9),rgba(76,57,139,.9));
- box-shadow:0 8px 28px rgba(8,18,43,.22);border:1px solid rgba(255,255,255,.28)}
-#boss-hud{background:linear-gradient(110deg,rgba(38,28,83,.95),rgba(83,38,119,.94));border-color:#c18aff}
-#desert-runes{background:linear-gradient(100deg,rgba(117,65,22,.94),rgba(173,104,31,.92));box-shadow:0 8px 24px rgba(65,35,10,.2)}
-@media(max-width:768px){
- .game-title{font-size:1.65rem;letter-spacing:-.5px}
- .stage-icon{width:56px;height:56px}
- .hud-top{padding:8px;gap:6px}
- .hud-pill{padding:7px 10px;font-size:.78rem}
-}
+  /* Champion Stage 4 Card & HUD */
+  .champion-banner {
+    margin-top: 16px;
+    border-radius: 20px;
+    padding: 18px 22px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 12px 30px rgba(245, 158, 11, 0.22);
+    transition: all 0.25s ease;
+  }
+  .champion-banner.locked {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-color: #cbd5e1;
+    box-shadow: none;
+    opacity: 0.85;
+  }
+  .champion-banner.unlocked:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(245, 158, 11, 0.34);
+  }
+  #summit-hud {
+    position: fixed;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(110deg, rgba(120, 53, 15, 0.94), rgba(180, 83, 9, 0.94));
+    border: 2px solid #fde047;
+    padding: 8px 20px;
+    border-radius: 16px;
+    color: #fef9c3;
+    z-index: 12;
+    width: min(460px, 92vw);
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(245, 158, 11, 0.45);
+  }
+  .summit-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 5px;
+    border: 1px solid rgba(254, 240, 138, 0.4);
+  }
+  .summit-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #fde047, #f59e0b, #ef4444);
+    transition: width 0.5s ease;
+  }
+  .order-pool, .order-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .order-chip {
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    transition: transform 0.15s;
+  }
+  .order-chip:hover { transform: translateY(-2px); }
+  .order-slots .order-chip {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    border: 1.5px solid #fde047;
+  }
+
+  /* ===== PREMIUM FANTASY UI SKIN ===== */
+  :root{
+   --primary:#5b4be8;--primary-hover:#4435c8;--forest:#19b978;--desert:#e6a23c;
+   --castle:#9a68e8;--bg-panel:rgba(250,252,255,.96);--text-main:#17243b;--text-muted:#64748b;
+  }
+  body,html{background:#10172b}
+  #canvas-container canvas{display:block;filter:saturate(1.12) contrast(1.035)}
+  .screen{background:linear-gradient(135deg,rgba(11,20,43,.64),rgba(35,25,72,.48));backdrop-filter:blur(11px)}
+  .card{
+   background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,245,255,.96));
+   border:1px solid rgba(255,255,255,.9);border-radius:28px;
+   box-shadow:0 28px 80px rgba(4,12,34,.38),inset 0 1px 0 #fff;
+  }
+  .game-title{font-size:clamp(1.8rem,3.4vw,2.65rem);letter-spacing:-1.2px;
+   background:linear-gradient(110deg,#243b86 4%,#6752df 48%,#0d9b79 95%);
+   -webkit-background-clip:text;background-clip:text}
+  .hero-badge{background:linear-gradient(90deg,#e4eaff,#e1f8ef);color:#4652b5;border:1px solid #d5defe}
+  .story-box{background:linear-gradient(110deg,#f0f5ff,#f1fbf6);border-left:5px solid #6752df;border-radius:8px 16px 16px 8px}
+  .btn{border-radius:14px;letter-spacing:.1px}
+  .btn-primary{background:linear-gradient(115deg,#5146d8,#267fdf 58%,#0caa8a);box-shadow:0 9px 22px rgba(65,83,208,.28)}
+  .btn-primary:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 13px 28px rgba(65,83,208,.35)}
+  .input-group input{background:#fbfdff;border-color:#d9e2f2;border-radius:13px}
+  .input-group input:focus{box-shadow:0 0 0 4px rgba(91,75,232,.11)}
+  .stage-card{overflow:hidden;border:1px solid #dfe7f5;border-radius:22px;
+   background:linear-gradient(155deg,#fff 0%,#f5f8ff 100%);
+   box-shadow:0 9px 24px rgba(30,55,100,.07)}
+  .stage-card.unlocked{border:1.5px solid #a9b4ff;box-shadow:0 12px 28px rgba(86,83,211,.13)}
+  .stage-card.unlocked:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(86,83,211,.2)}
+  .stage-icon{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;
+   border-radius:20px;background:linear-gradient(145deg,#eaf0ff,#e4f8ef);font-size:2.5rem;
+   box-shadow:inset 0 1px 0 #fff,0 6px 15px rgba(38,65,120,.08)}
+  #question-box{background:linear-gradient(145deg,#fff 0%,#f5f8ff 100%);
+   border-top:5px solid #6254df;border-radius:25px 25px 0 0;
+   box-shadow:0 -15px 48px rgba(8,17,44,.25)}
+  .q-tag{background:linear-gradient(90deg,#e7eaff,#e4f3ff);color:#4544ad}
+  .option-btn{border:1.5px solid #d9e2f0;background:linear-gradient(110deg,#fff,#f7f9ff);border-radius:15px}
+  .option-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 16px rgba(66,82,160,.1)}
+  .hud-pill,.mini-badge{background:rgba(13,23,48,.82);border:1px solid rgba(199,220,255,.25);
+   box-shadow:0 8px 24px rgba(0,0,0,.18);backdrop-filter:blur(12px)}
+  #travel-banner{background:linear-gradient(90deg,rgba(27,47,87,.9),rgba(76,57,139,.9));
+   box-shadow:0 8px 28px rgba(8,18,43,.22);border:1px solid rgba(255,255,255,.28)}
+  #boss-hud{background:linear-gradient(110deg,rgba(38,28,83,.95),rgba(83,38,119,.94));border-color:#c18aff}
+  #desert-runes{background:linear-gradient(100deg,rgba(117,65,22,.94),rgba(173,104,31,.92));box-shadow:0 8px 24px rgba(65,35,10,.2)}
 
 </style>
 </head>
@@ -867,7 +945,8 @@ body,html{background:#10172b}
         <span>⏱️ <span id="hud-timer" style="font-family:monospace; color:#38bdf8;">00:00</span></span>
         <span>•</span>
         <span>⭐ <span id="hud-score">0</span>/<span id="hud-max-score">100</span></span>
-        <button class="btn" style="padding:6px 12px; font-size:0.8rem; background:#334155; color:white; margin-left:6px;" onclick="exitToMap()">Bản đồ</button>
+        <button id="hud-sound-btn" class="btn" style="padding:6px 10px; font-size:0.82rem; background:#1e293b; color:#fde047; border:1px solid rgba(253,224,71,0.4);" onclick="toggleSound()" title="Bật/Tắt âm thanh">🔊</button>
+        <button class="btn" style="padding:6px 12px; font-size:0.8rem; background:#334155; color:white;" onclick="exitToMap()">Bản đồ</button>
       </div>
     </div>
 
@@ -888,6 +967,17 @@ body,html{background:#10172b}
       </div>
       <div class="hp-bar-bg">
         <div class="hp-bar-fill" id="boss-hp-fill"></div>
+      </div>
+    </div>
+
+    <!-- Special HUD for Stage 4 (Đỉnh Núi Vinh Quang) -->
+    <div id="summit-hud" class="hidden">
+      <div style="display:flex; justify-content:space-between; font-size:0.88rem; font-weight:800;">
+        <span>🏔️ LEO LÊN ĐỈNH NÚI VINH QUANG (VÒNG QUÁN QUÂN)</span>
+        <span id="summit-alt-text">0 / 1000 m</span>
+      </div>
+      <div class="summit-bar-bg">
+        <div class="summit-bar-fill" id="summit-bar-fill"></div>
       </div>
     </div>
 
@@ -937,7 +1027,7 @@ body,html{background:#10172b}
       </div>
 
       <div class="attempt-hint-box" id="login-attempt-preview">
-        🛡️ <strong>Quy định thi đấu:</strong> Mỗi học sinh có tối đa <strong>2 lượt chơi</strong> cho mỗi màn (tự động đổi bộ câu hỏi mới ở lượt 2). Tổng điểm tối đa cả 3 màn là <strong>350 điểm</strong>.
+        🛡️ <strong>Quy định thi đấu:</strong> Mỗi học sinh có tối đa <strong>2 lượt chơi</strong> cho mỗi màn (tự động đổi bộ câu hỏi mới ở lượt 2). Tổng điểm tối đa cả 3 màn là <strong>550 điểm</strong>.
       </div>
 
       <button class="btn btn-primary" id="btn-start-journey" onclick="startJourney()">🚀 VÀO BẢN ĐỒ HÀNH TRÌNH</button>
@@ -950,6 +1040,7 @@ body,html{background:#10172b}
       <div class="top-nav-links">
         <a href="../index.html" onclick="handleSafeExitBeforeNavigate()" class="nav-chip">🏠 Về Trang Chủ</a>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="map-sound-btn" class="nav-chip" onclick="toggleSound()">🔊 Âm thanh</button>
           <button type="button" class="nav-chip" style="background:#fef3c7; border-color:#fcd34d; color:#92400e;" onclick="openLeaderboardModal()">🏆 Bảng Xếp Hạng</button>
           <button type="button" class="nav-chip" onclick="switchPlayer()">👤 Đổi học sinh</button>
         </div>
@@ -964,7 +1055,7 @@ body,html{background:#10172b}
           </div>
         </div>
         <div class="total-score-badge">
-          🏆 Tổng điểm: <span id="map-total-score">0</span> / 350 <span id="map-rank-pill" style="font-size:0.85rem; color:#059669;"></span>
+          🏆 Tổng điểm: <span id="map-total-score">0</span> / 550 <span id="map-rank-pill" style="font-size:0.85rem; color:#059669;"></span>
         </div>
       </div>
 
@@ -972,8 +1063,11 @@ body,html{background:#10172b}
         <!-- Rendered dynamically -->
       </div>
 
+      <!-- Vòng 4: Đỉnh Núi Vinh Quang (Mở khóa khi tham gia đủ 3 trò chơi) -->
+      <div id="champion-stage-container" style="margin-bottom:16px;"></div>
+
       <div style="text-align:center; font-size:0.86rem; color:#475569; background:#f1f5f9; padding:11px; border-radius:12px;">
-        💡 <strong>Cách tính điểm &amp; xếp hạng:</strong> Tổng điểm chính thức là tổng điểm cao nhất của 3 màn ($S = S_1 + S_2 + S_3$). Các bạn bằng điểm nhau sẽ xếp hạng theo <strong>tổng thời gian hoàn thành ít nhất</strong>.
+        💡 <strong>Cách tính điểm &amp; xếp hạng:</strong> Tham gia đủ 3 màn đầu sẽ mở khóa <strong>Vòng 4: Đỉnh Núi Vinh Quang</strong> (200 điểm). Tổng điểm chính thức là tổng điểm cao nhất cả 4 vòng (tối đa <strong>550 điểm</strong>), bằng điểm sẽ xếp hạng theo <strong>tổng thời gian ít nhất</strong>.
       </div>
     </div>
   </div>
@@ -1139,41 +1233,131 @@ function buildUniqueRankedLeaderboard(rawList) {
 }
 
 // ==========================================
-// 1. AUDIO SYNTHESIZER (Web Audio API)
+// 1. AUDIO SYNTHESIZER & LIVELY BGM (Web Audio API)
 // ==========================================
 const AudioFX = {
   ctx: null,
+  enabled: true,
+  bgmTimer: null,
+  bgmStep: 0,
+  isBgmPlaying: false,
+  bgmMode: 'normal',
+
   init() {
     if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
   },
-  playTone(freq, type, duration, delay = 0) {
+
+  playTone(freq, type, duration, delay = 0, vol = 0.14, slideTo = null) {
+    if (!this.enabled) return;
     try {
       this.init();
+      const now = this.ctx.currentTime + delay;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = type;
-      osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
-      gain.gain.setValueAtTime(0.15, this.ctx.currentTime + delay);
-      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
       osc.connect(gain);
       gain.connect(this.ctx.destination);
-      osc.start(this.ctx.currentTime + delay);
-      osc.stop(this.ctx.currentTime + delay + duration);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
     } catch (e) {}
   },
+
+  click() {
+    this.playTone(620, 'sine', 0.07, 0, 0.09);
+  },
+
+  footstep() {
+    this.playTone(160, 'triangle', 0.05, 0, 0.04, 95);
+  },
+
+  climbStep() {
+    this.playTone(330, 'triangle', 0.1, 0, 0.1, 440);
+    this.playTone(523.25, 'sine', 0.14, 0.06, 0.11);
+  },
+
   correct() {
-    this.playTone(523.25, 'sine', 0.15, 0);
-    this.playTone(659.25, 'sine', 0.15, 0.1);
-    this.playTone(783.99, 'sine', 0.3, 0.2);
+    this.playTone(523.25, 'triangle', 0.14, 0, 0.15);
+    this.playTone(659.25, 'triangle', 0.14, 0.08, 0.15);
+    this.playTone(783.99, 'triangle', 0.18, 0.16, 0.16);
+    this.playTone(1046.5, 'sine', 0.3, 0.24, 0.17);
   },
+
   wrong() {
-    this.playTone(220, 'sawtooth', 0.2, 0);
-    this.playTone(180, 'sawtooth', 0.3, 0.15);
+    this.playTone(220, 'sawtooth', 0.18, 0, 0.11, 180);
+    this.playTone(175, 'sawtooth', 0.28, 0.14, 0.11, 135);
   },
+
   victory() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.playTone(f, 'triangle', 0.35, i * 0.12));
+    [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) =>
+      this.playTone(f, 'triangle', 0.28, i * 0.11, 0.16)
+    );
+  },
+
+  championFanfare() {
+    const notes = [523.25, 523.25, 659.25, 783.99, 659.25, 1046.5];
+    const times = [0, 0.12, 0.24, 0.38, 0.56, 0.72];
+    notes.forEach((f, i) => this.playTone(f, 'triangle', 0.32, times[i], 0.18));
+  },
+
+  startBgm(mode = 'normal') {
+    this.bgmMode = mode;
+    if (!this.enabled) return;
+    this.stopBgm();
+    this.init();
+    this.isBgmPlaying = true;
+    this.bgmStep = 0;
+
+    // Nhạc nền sôi động, tiết tấu nhanh hơn cho Vòng 4: Đỉnh Núi Vinh Quang
+    const normalNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 1046.5, 880.00, 783.99, 659.25, 587.33];
+    const summitNotes = [523.25, 783.99, 659.25, 1046.5, 783.99, 1046.5, 880.00, 1046.5, 587.33, 880.00, 783.99, 1174.66, 987.77, 1046.5, 1174.66, 1318.51];
+    const bassNotes   = [130.81, 196.00, 130.81, 196.00, 146.83, 220.00, 146.83, 220.00, 130.81, 196.00, 164.81, 196.00, 174.61, 196.00, 246.94, 196.00];
+
+    const intervalMs = mode === 'summit' ? 230 : 300;
+    this.bgmTimer = setInterval(() => {
+      if (!this.enabled || !this.isBgmPlaying) return;
+      const idx = this.bgmStep % 16;
+      const melody = mode === 'summit' ? summitNotes[idx] : normalNotes[idx];
+      const bass = bassNotes[idx];
+      this.playTone(melody, mode === 'summit' ? 'triangle' : 'sine', 0.2, 0, mode === 'summit' ? 0.045 : 0.032);
+      if (idx % 2 === 0) {
+        this.playTone(bass, 'triangle', 0.22, 0, 0.04);
+      }
+      this.bgmStep++;
+    }, intervalMs);
+  },
+
+  stopBgm() {
+    this.isBgmPlaying = false;
+    if (this.bgmTimer) {
+      clearInterval(this.bgmTimer);
+      this.bgmTimer = null;
+    }
   }
 };
+
+function toggleSound() {
+  AudioFX.enabled = !AudioFX.enabled;
+  const hudBtn = document.getElementById('hud-sound-btn');
+  const mapBtn = document.getElementById('map-sound-btn');
+  if (AudioFX.enabled) {
+    if (hudBtn) hudBtn.textContent = '🔊';
+    if (mapBtn) mapBtn.textContent = '🔊 Âm thanh';
+    AudioFX.click();
+    if (gameState.activeRun && !gameState.activeRun.finalized) {
+      AudioFX.startBgm(gameState.activeRun.stageId === 4 ? 'summit' : 'normal');
+    }
+  } else {
+    if (hudBtn) hudBtn.textContent = '🔇';
+    if (mapBtn) mapBtn.textContent = '🔇 Tắt tiếng';
+    AudioFX.stopBgm();
+  }
+}
 
 // ==========================================
 // 2. QUESTION BANK (GRADE 6 - INTEGERS CHAPTER III)
@@ -1392,6 +1576,87 @@ const QUESTION_BANK = {
         explanation: '(x − 3)(x + 5) = 0 suy ra x = 3 hoặc x = −5. Vì x < 0 nên x = −5.'
       }
     ]
+  },
+
+  4: { // MÀN 4: ĐỈNH NÚI VINH QUANG (Vận dụng cao tìm Quán Quân - 5 câu x 40đ = 200đ)
+    attempt1: [
+      {
+        type: 'MCQ', points: 40, level: 'Vận dụng cao • Bậc thang 1',
+        content: 'Tính giá trị của tổng: S = 1 − 2 + 3 − 4 + 5 − 6 + ... + 99 − 100.',
+        options: ['50', '−50', '−100', '0'],
+        answer: 1,
+        explanation: 'Nhóm thành 50 cặp: (1 − 2) + (3 − 4) + ... + (99 − 100) = (−1) · 50 = −50.'
+      },
+      {
+        type: 'ORDER', points: 40, level: 'Vận dụng cao • Bậc thang 2',
+        content: 'Bấm chọn lần lượt các thẻ biểu thức để sắp xếp kết quả theo thứ tự TĂNG DẦN (từ bé đến lớn):',
+        items: ['(−2)³', '−(−5)', '(−3)²', '−12 + 9'],
+        correctOrder: ['(−2)³', '−12 + 9', '−(−5)', '(−3)²'],
+        explanation: 'Ta có (−2)³ = −8; −12 + 9 = −3; −(−5) = 5; (−3)² = 9. Vì −8 < −3 < 5 < 9 nên thứ tự tăng dần là: (−2)³; −12 + 9; −(−5); (−3)².'
+      },
+      {
+        type: 'TRUE_FALSE', points: 40, level: 'Vận dụng cao • Bậc thang 3',
+        content: 'Cho số nguyên x thỏa mãn (x − 3) · (x + 4) < 0. Xét tính Đúng / Sai của các nhận định sau:',
+        statements: [
+          { text: 'a) Hai thừa số (x − 3) và (x + 4) phải trái dấu nhau.', ans: true },
+          { text: 'b) Giá trị của x thỏa mãn điều kiện −4 < x < 3.', ans: true },
+          { text: 'c) Có tất cả 7 số nguyên x thỏa mãn bất đẳng thức trên.', ans: false },
+          { text: 'd) Tổng tất cả các số nguyên x thỏa mãn bằng −3.', ans: true }
+        ],
+        explanation: 'Vì x − 3 < x + 4 nên x − 3 < 0 và x + 4 > 0 ⇒ −4 < x < 3. Các số nguyên x là {−3; −2; −1; 0; 1; 2} gồm 6 số (ý c sai), tổng bằng −3.'
+      },
+      {
+        type: 'SHORT', points: 40, level: 'Vận dụng cao • Bậc thang 4',
+        content: 'Tìm số nguyên x thỏa mãn: (2x + 1)² − 15 = 10 và x < 0. Nhập giá trị của x:',
+        answer: -3,
+        explanation: '(2x + 1)² = 25 ⇒ 2x + 1 = 5 hoặc 2x + 1 = −5. Giải ra x = 2 hoặc x = −3. Vì x < 0 nên x = −3.'
+      },
+      {
+        type: 'SHORT', points: 40, level: 'Vận dụng cao • Đỉnh Vinh Quang',
+        content: 'Tìm số nguyên n lớn nhất sao cho (n + 5) chia hết cho (n + 1). Nhập giá trị của n:',
+        answer: 3,
+        explanation: 'Ta có n + 5 = (n + 1) + 4. Để (n + 5) ⋮ (n + 1) thì 4 ⋮ (n + 1). Ước lớn nhất của 4 là 4 ⇒ n + 1 = 4 ⇒ n = 3.'
+      }
+    ],
+    attempt2: [
+      {
+        type: 'MCQ', points: 40, level: 'Vận dụng cao • Bậc thang 1',
+        content: 'Tính giá trị của tổng: T = 2 − 4 + 6 − 8 + ... + 98 − 100.',
+        options: ['50', '−50', '−25', '25'],
+        answer: 1,
+        explanation: 'Từ 2 đến 100 có 50 số chẵn, chia thành 25 cặp: (2 − 4) + (6 − 8) + ... + (98 − 100) = (−2) · 25 = −50.'
+      },
+      {
+        type: 'ORDER', points: 40, level: 'Vận dụng cao • Bậc thang 2',
+        content: 'Bấm chọn lần lượt các thẻ biểu thức để sắp xếp kết quả theo thứ tự TĂNG DẦN (từ bé đến lớn):',
+        items: ['(−4)²', '−3²', '0 − (−6)', '(−1)⁵'],
+        correctOrder: ['−3²', '(−1)⁵', '0 − (−6)', '(−4)²'],
+        explanation: 'Ta có −3² = −9; (−1)⁵ = −1; 0 − (−6) = 6; (−4)² = 16. Thứ tự tăng dần: −3²; (−1)⁵; 0 − (−6); (−4)².'
+      },
+      {
+        type: 'TRUE_FALSE', points: 40, level: 'Vận dụng cao • Bậc thang 3',
+        content: 'Cho biểu thức A = 12 − (x − 2)² với x ∈ ℤ. Xét tính Đúng / Sai của các khẳng định sau:',
+        statements: [
+          { text: 'a) Với mọi số nguyên x, ta luôn có (x − 2)² ≥ 0.', ans: true },
+          { text: 'b) Giá trị lớn nhất của biểu thức A bằng 12.', ans: true },
+          { text: 'c) Biểu thức A đạt giá trị lớn nhất khi x = −2.', ans: false },
+          { text: 'd) Khi x = 5 thì giá trị của biểu thức A bằng 3.', ans: true }
+        ],
+        explanation: 'Vì (x − 2)² ≥ 0 nên A = 12 − (x − 2)² ≤ 12. Dấu "=" xảy ra khi x − 2 = 0 ⇔ x = 2 (ý c sai). Khi x = 5, A = 12 − 9 = 3.'
+      },
+      {
+        type: 'SHORT', points: 40, level: 'Vận dụng cao • Bậc thang 4',
+        content: 'Tìm số nguyên x thỏa mãn: (3x − 2)² + 7 = 32 và x < 0. Nhập giá trị của x:',
+        answer: -1,
+        explanation: '(3x − 2)² = 25 ⇒ 3x − 2 = 5 hoặc 3x − 2 = −5. Giải ra x = 7/3 (loại) hoặc x = −1 (thỏa mãn).'
+      },
+      {
+        type: 'SHORT', points: 40, level: 'Vận dụng cao • Đỉnh Vinh Quang',
+        content: 'Tìm số nguyên n lớn nhất sao cho (2n + 7) chia hết cho (n + 1). Nhập giá trị của n:',
+        answer: 4,
+        explanation: 'Ta có 2n + 7 = 2(n + 1) + 5. Để (2n + 7) ⋮ (n + 1) thì 5 ⋮ (n + 1). Ước lớn nhất của 5 là 5 ⇒ n + 1 = 5 ⇒ n = 4.'
+      }
+    ]
   }
 };
 
@@ -1434,6 +1699,18 @@ const STAGE_CONFIG = [
     desc: 'Đối đầu Người Bảo Vệ Tri Thức qua tính hợp lí và toán thực tế.',
     maxScore: 150,
     totalQ: 5
+  },
+  {
+    id: 4,
+    name: 'Vòng 4: Đỉnh Núi Vinh Quang',
+    gemName: 'Vương Miện Quán Quân',
+    icon: '🏔️',
+    gemIcon: '👑',
+    level: 'Vòng Quán Quân • Vận dụng cao',
+    levelClass: 'level-2',
+    desc: 'Chinh phục 5 bậc thang lên Đỉnh Núi Vinh Quang (40 điểm/câu) để tìm ra Nhà Quán Quân!',
+    maxScore: 200,
+    totalQ: 5
   }
 ];
 
@@ -1443,9 +1720,10 @@ let gameState = {
   stages: {
     1: { attemptsUsed: 0, bestScore: 0, bestTimeSec: 0, unlocked: true, gemCollected: false },
     2: { attemptsUsed: 0, bestScore: 0, bestTimeSec: 0, unlocked: false, gemCollected: false },
-    3: { attemptsUsed: 0, bestScore: 0, bestTimeSec: 0, unlocked: false, gemCollected: false }
+    3: { attemptsUsed: 0, bestScore: 0, bestTimeSec: 0, unlocked: false, gemCollected: false },
+    4: { attemptsUsed: 0, bestScore: 0, bestTimeSec: 0, unlocked: false, gemCollected: false }
   },
-  activeRun: null // { stageId, attemptNum, questions, qIndex, score, elapsedSec }
+  activeRun: null
 };
 
 let runTimerInterval = null;
@@ -1508,8 +1786,14 @@ function createDefaultStages() {
   return {
     1: { attemptsUsed: 0, bestScore: 0, bestTimeSec: 0, unlocked: true, gemCollected: false },
     2: { attemptsUsed: 0, bestScore: 0, bestTimeSec: 0, unlocked: false, gemCollected: false },
-    3: { attemptsUsed: 0, bestScore: 0, bestTimeSec: 0, unlocked: false, gemCollected: false }
+    3: { attemptsUsed: 0, bestScore: 0, bestTimeSec: 0, unlocked: false, gemCollected: false },
+    4: { attemptsUsed: 0, bestScore: 0, bestTimeSec: 0, unlocked: false, gemCollected: false }
   };
+}
+
+function isChampionUnlocked() {
+  const s = gameState.stages;
+  return (s[1].attemptsUsed || 0) >= 1 && (s[2].attemptsUsed || 0) >= 1 && (s[3].attemptsUsed || 0) >= 1;
 }
 
 function loadStudentProgress(name, className) {
@@ -1520,8 +1804,10 @@ function loadStudentProgress(name, className) {
       gameState.stages = {
         1: { ...createDefaultStages()[1], ...saved.stages[1] },
         2: { ...createDefaultStages()[2], ...saved.stages[2] },
-        3: { ...createDefaultStages()[3], ...saved.stages[3] }
+        3: { ...createDefaultStages()[3], ...saved.stages[3] },
+        4: { ...createDefaultStages()[4], ...saved.stages[4] }
       };
+      if (isChampionUnlocked()) gameState.stages[4].unlocked = true;
       return;
     }
   } catch (e) {}
@@ -1545,13 +1831,15 @@ function saveStudentProgress() {
 function getCombinedTotalScore() {
   return (gameState.stages[1].bestScore || 0) +
          (gameState.stages[2].bestScore || 0) +
-         (gameState.stages[3].bestScore || 0);
+         (gameState.stages[3].bestScore || 0) +
+         (gameState.stages[4] ? (gameState.stages[4].bestScore || 0) : 0);
 }
 
 function getCombinedTotalTimeSec() {
   return (gameState.stages[1].bestTimeSec || 0) +
          (gameState.stages[2].bestTimeSec || 0) +
-         (gameState.stages[3].bestTimeSec || 0);
+         (gameState.stages[3].bestTimeSec || 0) +
+         (gameState.stages[4] ? (gameState.stages[4].bestTimeSec || 0) : 0);
 }
 
 function updateLiveBackupSnapshot() {
@@ -1566,10 +1854,10 @@ function updateLiveBackupSnapshot() {
     tempStages[run.stageId].bestTimeSec = run.elapsedSec;
   }
 
-  const totalScore = (tempStages[1].bestScore || 0) + (tempStages[2].bestScore || 0) + (tempStages[3].bestScore || 0);
-  const totalTimeSec = (tempStages[1].bestTimeSec || 0) + (tempStages[2].bestTimeSec || 0) + (tempStages[3].bestTimeSec || 0);
-  const accuracy = Math.round((totalScore / 350) * 100);
-  const detailStr = `M1:${tempStages[1].bestScore} | M2:${tempStages[2].bestScore} | M3:${tempStages[3].bestScore}`;
+  const totalScore = (tempStages[1].bestScore || 0) + (tempStages[2].bestScore || 0) + (tempStages[3].bestScore || 0) + ((tempStages[4] && tempStages[4].bestScore) || 0);
+  const totalTimeSec = (tempStages[1].bestTimeSec || 0) + (tempStages[2].bestTimeSec || 0) + (tempStages[3].bestTimeSec || 0) + ((tempStages[4] && tempStages[4].bestTimeSec) || 0);
+  const accuracy = Math.round((totalScore / 550) * 100);
+  const detailStr = `M1:${tempStages[1].bestScore} | M2:${tempStages[2].bestScore} | M3:${tempStages[3].bestScore} | VQ:${(tempStages[4] && tempStages[4].bestScore) || 0}`;
 
   try {
     localStorage.setItem(LIVE_BACKUP_KEY, JSON.stringify({
@@ -1639,9 +1927,9 @@ function sendSuddenExitRecord() {
 
   const totalScore = getCombinedTotalScore();
   const totalTimeSec = getCombinedTotalTimeSec();
-  const accuracy = Math.round((totalScore / 350) * 100);
+  const accuracy = Math.round((totalScore / 550) * 100);
   const timeStr = formatDuration(totalTimeSec);
-  const detailStr = `M1:${gameState.stages[1].bestScore} | M2:${gameState.stages[2].bestScore} | M3:${gameState.stages[3].bestScore}`;
+  const detailStr = `M1:${gameState.stages[1].bestScore} | M2:${gameState.stages[2].bestScore} | M3:${gameState.stages[3].bestScore} | VQ:${gameState.stages[4].bestScore || 0}`;
   const modeText = `${timeStr} | ${detailStr} (Thoát M${run.stageId}-L${run.attemptNum})`;
 
   try {
@@ -1700,10 +1988,10 @@ function saveFallbackLeaderboard(record) {
 async function syncOverallResultToServer(statusNote = "") {
   const totalScore = getCombinedTotalScore();
   const totalTimeSec = getCombinedTotalTimeSec();
-  const accuracy = Math.round((totalScore / 350) * 100);
+  const accuracy = Math.round((totalScore / 550) * 100);
   const gemsCount = Object.values(gameState.stages).filter(s => s.gemCollected).length;
   const timeStr = formatDuration(totalTimeSec);
-  const detailStr = `M1:${gameState.stages[1].bestScore} | M2:${gameState.stages[2].bestScore} | M3:${gameState.stages[3].bestScore}`;
+  const detailStr = `M1:${gameState.stages[1].bestScore} | M2:${gameState.stages[2].bestScore} | M3:${gameState.stages[3].bestScore} | VQ:${gameState.stages[4].bestScore || 0}`;
   const modeText = statusNote ? `${timeStr} | ${detailStr} (${statusNote})` : `${timeStr} | ${detailStr}`;
 
   const payload = {
@@ -1763,322 +2051,418 @@ async function syncOverallResultToServer(statusNote = "") {
 }
 
 // ==========================================
- // 4. THREE.JS 3D ENGINE — VISUAL UPGRADE
-// Fantasy adventure world, polished stylized low-poly art direction.
+// 4. THREE.JS 3D ENGINE
+// ==========================================
 let scene, camera, renderer, heroGroup, worldGroup, obstacleGroup, gemMesh;
 let clock = new THREE.Clock();
 let isRunning = false;
 let targetProgress = 0;
 let shakeIntensity = 0;
 let tfSelections = [null, null, null, null];
-let heroLimbs = [];
-let floatingDecor = [];
 
-function mat(color, roughness=0.78, metalness=0) {
-  return new THREE.MeshStandardMaterial({ color, roughness, metalness });
-}
-function addMesh(parent, geometry, material, x, y, z, cast=true) {
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.position.set(x,y,z);
-  mesh.castShadow = cast;
-  mesh.receiveShadow = true;
-  parent.add(mesh);
-  return mesh;
-}
-function addTree(parent,x,z,scale=1,autumn=false) {
-  const g = new THREE.Group();
-  addMesh(g,new THREE.CylinderGeometry(.18*scale,.3*scale,1.5*scale,9),mat(0x70452b),0,.75*scale,0);
-  const colors=autumn?[0xf59e0b,0xef7d36,0xd9a441]:[0x16845a,0x25a56d,0x77bd59];
-  [[0,2.0,1.05],[0,2.85,.82],[0,3.5,.58]].forEach((v,i)=>{
-    const crown=addMesh(g,new THREE.IcosahedronGeometry(v[2]*scale,1),mat(colors[i]),v[0],v[1]*scale,0);
-    crown.scale.y=1.08;
-  });
-  g.position.set(x,0,z); parent.add(g);
-  return g;
-}
-function addRock(parent,x,z,s=1,color=0x8294a5) {
-  const r=addMesh(parent,new THREE.DodecahedronGeometry(s,0),mat(color),x,s*.42,z);
-  r.scale.set(1.25,.72,.9); return r;
-}
-function addCloud(parent,x,y,z,s=1) {
-  const c=new THREE.Group();
-  [[0,0,0,1],[.85,.12,0,.72],[-.75,.04,.08,.68],[.15,.38,0,.68]].forEach(a=>{
-    addMesh(c,new THREE.SphereGeometry(.72*a[3]*s,12,10),mat(0xffffff),a[0]*s,a[1]*s,a[2]*s,false);
-  });
-  c.position.set(x,y,z); parent.add(c); floatingDecor.push(c);
-}
-function addTorch(parent,x,z,color=0xffa94d) {
-  const t=new THREE.Group();
-  addMesh(t,new THREE.CylinderGeometry(.08,.12,.95,8),mat(0x70452b),0,.48,0);
-  const flame=addMesh(t,new THREE.SphereGeometry(.2,10,8),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.4}),0,1.08,0,false);
-  flame.scale.set(.72,1.45,.72);
-  t.position.set(x,0,z); parent.add(t); floatingDecor.push(flame);
-}
 function init3D() {
-  const container=document.getElementById('canvas-container');
-  scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x9bdcf5);
-  scene.fog=new THREE.Fog(0x9bdcf5,42,115);
-  camera=new THREE.PerspectiveCamera(48,window.innerWidth/window.innerHeight,.1,220);
-  camera.position.set(0,6.2,11.5);
-  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
-  renderer.setSize(window.innerWidth,window.innerHeight);
-  renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  if ('outputEncoding' in renderer) renderer.outputEncoding=THREE.sRGBEncoding;
-  if ('toneMapping' in renderer) {
-    renderer.toneMapping=THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.12;
-  }
-  container.innerHTML='';
+  const container = document.getElementById('canvas-container');
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x87ceeb);
+  scene.fog = new THREE.FogExp2(0x87ceeb, 0.018);
+
+  camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 200);
+  camera.position.set(0, 6, 11);
+
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
   container.appendChild(renderer.domElement);
 
-  const hemi=new THREE.HemisphereLight(0xeaf8ff,0x64735b,1.18);
-  scene.add(hemi);
-  const sun=new THREE.DirectionalLight(0xfff1d2,1.55);
-  sun.position.set(-12,24,15); sun.castShadow=true;
-  sun.shadow.mapSize.set(2048,2048);
-  sun.shadow.camera.left=-24; sun.shadow.camera.right=24;
-  sun.shadow.camera.top=24; sun.shadow.camera.bottom=-24;
-  sun.shadow.bias=-.00025; scene.add(sun);
-  const fill=new THREE.DirectionalLight(0x9bc9ff,.42);
-  fill.position.set(12,10,-18); scene.add(fill);
+  const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 0.85);
+  hemiLight.position.set(0, 30, 0);
+  scene.add(hemiLight);
 
-  worldGroup=new THREE.Group(); obstacleGroup=new THREE.Group();
-  scene.add(worldGroup,obstacleGroup);
-  buildHero(); buildStageEnvironment(1);
-  window.addEventListener('resize',()=>{
-    camera.aspect=window.innerWidth/window.innerHeight;
-    camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth,window.innerHeight);
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+  dirLight.position.set(12, 24, 14);
+  dirLight.castShadow = true;
+  scene.add(dirLight);
+
+  worldGroup = new THREE.Group();
+  obstacleGroup = new THREE.Group();
+  scene.add(worldGroup);
+  scene.add(obstacleGroup);
+
+  buildHero();
+  buildStageEnvironment(1);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
   });
+
   animate3D();
 }
+
 function buildHero() {
-  heroGroup=new THREE.Group(); heroLimbs=[];
-  const skin=mat(0xffc58f), blue=mat(0x2478dc), dark=mat(0x26364c), gold=mat(0xffc247), red=mat(0xe85c48);
-  // boots and legs
-  [-.22,.22].forEach((x,i)=>{
-    const leg=new THREE.Group();
-    addMesh(leg,new THREE.CylinderGeometry(.105,.13,.48,12),mat(0x31527a),0,.31,0);
-    addMesh(leg,new THREE.SphereGeometry(.17,12,10),dark,0,.1,.12);
-    leg.position.set(x,.03,0); heroGroup.add(leg); heroLimbs.push(leg);
-  });
-  // body, tunic and belt
-  addMesh(heroGroup,new THREE.SphereGeometry(.43,18,16),blue,0,.91,0).scale.set(.92,1.12,.72);
-  addMesh(heroGroup,new THREE.CylinderGeometry(.36,.48,.55,16),blue,0,.78,0);
-  addMesh(heroGroup,new THREE.TorusGeometry(.38,.055,8,24),gold,0,.62,0).rotation.x=Math.PI/2;
-  // scarf
-  const scarf=addMesh(heroGroup,new THREE.BoxGeometry(.68,.13,.16),red,0,1.28,-.02);
-  scarf.rotation.z=-.08;
-  // head
-  addMesh(heroGroup,new THREE.SphereGeometry(.39,24,20),skin,0,1.62,0);
-  // hair cap and explorer hat
-  addMesh(heroGroup,new THREE.SphereGeometry(.4,18,10,0,Math.PI*2,0,Math.PI*.48),dark,0,1.79,-.02);
-  addMesh(heroGroup,new THREE.CylinderGeometry(.52,.52,.075,24),mat(0x9a5b2d),0,2.02,0);
-  addMesh(heroGroup,new THREE.CylinderGeometry(.29,.38,.34,20),mat(0xc98238),0,2.19,0);
-  addMesh(heroGroup,new THREE.TorusGeometry(.3,.035,8,24),gold,0,2.03,0);
-  // expressive eyes, brows and smile
-  [-.135,.135].forEach(x=>{
-    addMesh(heroGroup,new THREE.SphereGeometry(.052,12,10),mat(0x18283a),x,1.66,.337);
-    addMesh(heroGroup,new THREE.SphereGeometry(.018,8,8),mat(0xffffff),x-.014,1.68,.378,false);
-  });
-  const smile=addMesh(heroGroup,new THREE.TorusGeometry(.09,.018,6,16,Math.PI),mat(0x9c4f45),0,1.49,.36,false);
-  smile.rotation.z=Math.PI;
-  // backpack
-  addMesh(heroGroup,new THREE.BoxGeometry(.48,.62,.25),red,0,.95,.42);
-  addMesh(heroGroup,new THREE.BoxGeometry(.32,.13,.28),gold,0,1.1,.57);
-  // arms with animated swing
-  [-1,1].forEach(side=>{
-    const arm=new THREE.Group();
-    addMesh(arm,new THREE.CylinderGeometry(.105,.105,.42,12),blue,0,-.22,0);
-    addMesh(arm,new THREE.SphereGeometry(.12,12,10),skin,0,-.48,.015);
-    arm.position.set(side*.43,1.14,0); arm.rotation.z=side*.16;
-    heroGroup.add(arm); heroLimbs.push(arm);
-  });
-  // glowing compass badge
-  addMesh(heroGroup,new THREE.CircleGeometry(.12,20),gold,0,.97,-.39).rotation.y=Math.PI;
+  heroGroup = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.45, 0.55, 1.1, 16),
+    new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.4 })
+  );
+  body.position.y = 0.85;
+  body.castShadow = true;
+  heroGroup.add(body);
+
+  const head = new THREE.Mesh(
+    new THREE.SphereGeometry(0.45, 20, 20),
+    new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 })
+  );
+  head.position.y = 1.75;
+  head.castShadow = true;
+  heroGroup.add(head);
+
+  const hatBrim = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.75, 0.75, 0.08, 20),
+    new THREE.MeshStandardMaterial({ color: 0xd97706 })
+  );
+  hatBrim.position.y = 2.08;
+  heroGroup.add(hatBrim);
+
+  const hatTop = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.35, 0.48, 0.4, 20),
+    new THREE.MeshStandardMaterial({ color: 0xb45309 })
+  );
+  hatTop.position.y = 2.28;
+  heroGroup.add(hatTop);
+
+  const pack = new THREE.Mesh(
+    new THREE.BoxGeometry(0.65, 0.75, 0.35),
+    new THREE.MeshStandardMaterial({ color: 0xef4444 })
+  );
+  pack.position.set(0, 0.95, 0.45);
+  heroGroup.add(pack);
+
   scene.add(heroGroup);
 }
+
 function buildStageEnvironment(stageId) {
-  while(worldGroup.children.length) worldGroup.remove(worldGroup.children[0]);
-  while(obstacleGroup.children.length) obstacleGroup.remove(obstacleGroup.children[0]);
-  floatingDecor=[]; gemMesh=null;
-  const pathLength=75;
-  let sky,groundColor,pathColor;
-  if(stageId===1){sky=0xa7e3fa;groundColor=0x56b879;pathColor=0xd7bd83;}
-  else if(stageId===2){sky=0xffd49b;groundColor=0xdca64e;pathColor=0xc88b45;}
-  else {sky=0x25264f;groundColor=0x30345e;pathColor=0x66508d;}
-  scene.background.setHex(sky); scene.fog=new THREE.Fog(sky,36,112);
+  while(worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
+  while(obstacleGroup.children.length > 0) obstacleGroup.remove(obstacleGroup.children[0]);
 
-  const ground=addMesh(worldGroup,new THREE.PlaneGeometry(150,150),mat(groundColor),0,-.12,-30,false);
-  ground.rotation.x=-Math.PI/2;
-  // winding-looking wide path with decorative shoulders
-  const road=addMesh(worldGroup,new THREE.BoxGeometry(4.4,.16,pathLength+18),mat(pathColor),0,.02,-pathLength/2);
-  road.receiveShadow=true;
-  [-2.35,2.35].forEach(x=>{
-    const trim=addMesh(worldGroup,new THREE.BoxGeometry(.18,.22,pathLength+18),mat(stageId===3?0x9c78d5:stageId===2?0xf6d17b:0x8fd19a),x,.08,-pathLength/2);
-  });
-  // distant rolling hills / dunes / mountain silhouettes
-  for(let i=0;i<15;i++){
-    const side=i%2?1:-1, z=4-i*5.7, x=side*(13+(i%3)*4);
-    if(stageId===1){
-      const hill=addMesh(worldGroup,new THREE.IcosahedronGeometry(5+(i%3)*1.8,1),mat(i%2?0x72c98a:0x4d9f78),x,-1.2,z,false);
-      hill.scale.set(1.6,.65,1.1);
-      addTree(worldGroup,x+side*2,z+1,.9+(i%3)*.18);
-    } else if(stageId===2){
-      const dune=addMesh(worldGroup,new THREE.SphereGeometry(5+(i%3),16,10),mat(i%2?0xf0bd68:0xe4a34d),x,-2,z,false);
-      dune.scale.set(1.7,.45,1.15);
-      if(i%3===0) addRock(worldGroup,x-side*2,z-1,.8,0x9b7045);
-    } else {
-      const spire=addMesh(worldGroup,new THREE.ConeGeometry(3+(i%3),10+(i%4)*2,5),mat(i%2?0x484575:0x37365f),x,4,z,false);
-      spire.rotation.z=side*.12;
-      addTorch(worldGroup,x,z,0xa77cff);
-    }
-  }
-  // ambient clouds and drifting magical motes
-  for(let i=0;i<9;i++) addCloud(worldGroup,(i%2?1:-1)*(8+(i%3)*4),9+(i%3)*1.2,-8-i*9,.8+(i%2)*.35);
+  const pathLength = 75;
 
-  if(stageId===1){
-    // enchanted forest: layered trees, flowers, mushrooms and luminous fireflies
-    for(let i=0;i<48;i++){
-      const side=i%2?1:-1, z=7-Math.floor(i/2)*3.25, x=side*(5.4+(i%4)*1.35);
-      addTree(worldGroup,x,z,.78+(i%4)*.16,i%9===0);
-      if(i%3===0){
-        const mushroom= new THREE.Group();
-        addMesh(mushroom,new THREE.CylinderGeometry(.1,.13,.32,10),mat(0xffe7c4),0,.16,0);
-        addMesh(mushroom,new THREE.SphereGeometry(.24,12,8),mat(i%2?0xe95b57:0xf5bd48),0,.36,0);
-        mushroom.position.set(x+side*.7,0,z-.5); worldGroup.add(mushroom);
-      }
-      if(i%2===0){
-        const flower=addMesh(worldGroup,new THREE.SphereGeometry(.12,8,8),mat(i%4?0xffe36e:0xf8a5d0),x-side*.8,.16,z-.7,false);
-      }
+  if (stageId === 1) {
+    scene.background = new THREE.Color(0xbae6fd);
+    scene.fog = new THREE.FogExp2(0xbae6fd, 0.016);
+
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(120, 140),
+      new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.8 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.z = -30;
+    ground.receiveShadow = true;
+    worldGroup.add(ground);
+
+    const road = new THREE.Mesh(
+      new THREE.BoxGeometry(3.6, 0.1, pathLength + 15),
+      new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.9 })
+    );
+    road.position.set(0, 0.05, -pathLength / 2);
+    road.receiveShadow = true;
+    worldGroup.add(road);
+
+    for (let i = 0; i < 36; i++) {
+      const z = 5 - i * 2.4;
+      const side = i % 2 === 0 ? -1 : 1;
+      const x = side * (3.8 + Math.random() * 8);
+      const tree = new THREE.Group();
+      const trunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.25, 0.35, 1.8, 8),
+        new THREE.MeshStandardMaterial({ color: 0x78350f })
+      );
+      trunk.position.y = 0.9;
+      const leaves = new THREE.Mesh(
+        new THREE.ConeGeometry(1.4, 3.2, 8),
+        new THREE.MeshStandardMaterial({ color: i % 3 === 0 ? 0x16a34a : 0x15803d })
+      );
+      leaves.position.y = 2.8;
+      tree.add(trunk, leaves);
+      tree.position.set(x, 0, z);
+      worldGroup.add(tree);
     }
-    // glowing archway and guardian crystals
-    for(let q=0;q<5;q++){
-      const z=-10-q*11;
-      const guardian=new THREE.Group();
-      const orb=addMesh(guardian,new THREE.IcosahedronGeometry(.68,1),new THREE.MeshStandardMaterial({color:0x43d6a0,emissive:0x087f5b,emissiveIntensity:.75}),0,1.35,0);
-      const ring=addMesh(guardian,new THREE.TorusGeometry(1.05,.07,10,32),mat(0xffdf72),0,1.35,0,false);
-      ring.rotation.x=.8;
-      addMesh(guardian,new THREE.TorusGeometry(1.25,.035,8,32),mat(0x8ce9ca),0,1.35,0,false).rotation.y=1;
-      guardian.position.set(0,0,z); guardian.userData={index:q,cleared:false};
+
+    for (let q = 0; q < 5; q++) {
+      const zPos = -10 - q * 11;
+      const guardian = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(0.85),
+        new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x064e3b })
+      );
+      body.position.y = 1.1;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.2, 0.08, 8, 24),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15 })
+      );
+      ring.position.y = 1.1;
+      guardian.add(body, ring);
+      guardian.position.set(0, 0, zPos);
+      guardian.userData = { index: q, cleared: false };
       obstacleGroup.add(guardian);
     }
-    // ancient tree at horizon
-    addTree(worldGroup,-1,-77,2.2);
-    addTree(worldGroup,3,-78,1.8);
-    gemMesh=addMesh(worldGroup,new THREE.OctahedronGeometry(1.05),new THREE.MeshStandardMaterial({color:0x42f5b0,emissive:0x0bbf83,emissiveIntensity:1.1,metalness:.2}),0,2.2,-66);
-  } else if(stageId===2){
-    // golden desert, monumental pyramids with stepped bands and oasis palms
-    for(let i=0;i<10;i++){
-      const side=i%2?1:-1, x=side*(13+(i%3)*3), z=-7-i*8;
-      const size=4+(i%3)*1.5;
-      const pyr=addMesh(worldGroup,new THREE.ConeGeometry(size, size*1.35,4),mat(i%2?0xc8893d:0xe0ad5b),x,size*.66,z,false);
-      pyr.rotation.y=Math.PI/4;
-      const band=addMesh(worldGroup,new THREE.TorusGeometry(size*.63,.07,6,4),mat(0xf6d58d),x,size*.48,z,false);
-      band.rotation.x=Math.PI/2; band.rotation.y=Math.PI/4;
+
+    gemMesh = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.1),
+      new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x15803d, shininess: 100 })
+    );
+    gemMesh.position.set(0, 2.2, -66);
+    worldGroup.add(gemMesh);
+
+  } else if (stageId === 2) {
+    scene.background = new THREE.Color(0xfed7aa);
+    scene.fog = new THREE.FogExp2(0xfed7aa, 0.016);
+
+    const sand = new THREE.Mesh(
+      new THREE.PlaneGeometry(140, 140),
+      new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.9 })
+    );
+    sand.rotation.x = -Math.PI / 2;
+    sand.position.z = -30;
+    worldGroup.add(sand);
+
+    const bridge = new THREE.Mesh(
+      new THREE.BoxGeometry(4, 0.25, pathLength + 15),
+      new THREE.MeshStandardMaterial({ color: 0xd97706 })
+    );
+    bridge.position.set(0, 0.12, -pathLength / 2);
+    worldGroup.add(bridge);
+
+    for (let i = 0; i < 8; i++) {
+      const pyr = new THREE.Mesh(
+        new THREE.ConeGeometry(5 + (i % 3) * 2, 7 + (i % 2) * 3, 4),
+        new THREE.MeshStandardMaterial({ color: 0xb45309 })
+      );
+      pyr.position.set((i % 2 === 0 ? -14 : 14), 3.5, -10 - i * 10);
+      worldGroup.add(pyr);
     }
-    for(let i=0;i<12;i++){
-      const side=i%2?1:-1,x=side*(6.2+(i%3)*.7),z=3-Math.floor(i/2)*12;
-      const palm=new THREE.Group();
-      addMesh(palm,new THREE.CylinderGeometry(.13,.22,2.6,8),mat(0x9b6336),0,1.3,0);
-      for(let j=0;j<6;j++){
-        const leaf=addMesh(palm,new THREE.ConeGeometry(.22,2.3,5),mat(0x478653),Math.cos(j*Math.PI/3)*.65,2.7,Math.sin(j*Math.PI/3)*.65,false);
-        leaf.rotation.z=-Math.cos(j*Math.PI/3)*.9; leaf.rotation.x=Math.sin(j*Math.PI/3)*.6;
-      }
-      palm.position.set(x,0,z); worldGroup.add(palm);
+
+    for (let q = 0; q < 4; q++) {
+      const zPos = -12 - q * 13;
+      const gate = new THREE.Group();
+      const pillarL = new THREE.Mesh(new THREE.BoxGeometry(0.7, 3.5, 0.7), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+      pillarL.position.set(-1.8, 1.75, 0);
+      const pillarR = pillarL.clone();
+      pillarR.position.x = 1.8;
+      const door = new THREE.Mesh(new THREE.BoxGeometry(2.9, 3, 0.3), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
+      door.position.set(0, 1.5, 0);
+      gate.add(pillarL, pillarR, door);
+      gate.position.set(0, 0, zPos);
+      gate.userData = { index: q, cleared: false, door };
+      obstacleGroup.add(gate);
     }
-    for(let q=0;q<4;q++){
-      const z=-12-q*13, gate=new THREE.Group();
-      const stone=mat(0xb87936), trim=mat(0xf3c66d);
-      [-1.8,1.8].forEach(x=>{
-        addMesh(gate,new THREE.BoxGeometry(.7,3.7,.8),stone,x,1.85,0);
-        addMesh(gate,new THREE.BoxGeometry(.88,.18,.98),trim,x,3.62,0);
-      });
-      addMesh(gate,new THREE.BoxGeometry(4.4,.55,.8),stone,0,3.7,0);
-      const door=addMesh(gate,new THREE.BoxGeometry(2.8,3,.32),new THREE.MeshStandardMaterial({color:0xf2bd54,emissive:0x5d3510}),0,1.5,-.05);
-      addMesh(gate,new THREE.TorusGeometry(.55,.08,8,24),mat(0xffe7a0),0,2.15,.16,false);
-      gate.position.set(0,0,z); gate.userData={index:q,cleared:false,door}; obstacleGroup.add(gate);
+
+    gemMesh = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.1),
+      new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xb45309 })
+    );
+    gemMesh.position.set(0, 2.2, -65);
+    worldGroup.add(gemMesh);
+
+  } else if (stageId === 3) {
+    scene.background = new THREE.Color(0x1e1b4b);
+    scene.fog = new THREE.FogExp2(0x1e1b4b, 0.018);
+
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(140, 140),
+      new THREE.MeshStandardMaterial({ color: 0x312e81, roughness: 0.7 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.z = -30;
+    worldGroup.add(floor);
+
+    const carpet = new THREE.Mesh(
+      new THREE.BoxGeometry(3.8, 0.15, pathLength + 15),
+      new THREE.MeshStandardMaterial({ color: 0x7e22ce })
+    );
+    carpet.position.set(0, 0.08, -pathLength / 2);
+    worldGroup.add(carpet);
+
+    for (let i = 0; i < 16; i++) {
+      const crystal = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.9),
+        new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x6b21a8 })
+      );
+      crystal.position.set(i % 2 === 0 ? -4.5 : 4.5, 1.2, -5 - i * 4.5);
+      worldGroup.add(crystal);
     }
-    // sandstone temple destination
-    for(let i=0;i<5;i++) addMesh(worldGroup,new THREE.BoxGeometry(1.2,4+i*.5,1.2),mat(0xb57b42),-5+i*2.5,2,-78,false);
-    gemMesh=addMesh(worldGroup,new THREE.OctahedronGeometry(1.08),new THREE.MeshStandardMaterial({color:0xffdf4d,emissive:0xd97706,emissiveIntensity:1}),0,2.2,-66);
+
+    for (let q = 0; q < 5; q++) {
+      const zPos = -10 - q * 11;
+      const barrier = new THREE.Group();
+      const shield = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(0.9, 0.25, 64, 8),
+        new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x581c87 })
+      );
+      shield.position.y = 1.5;
+      barrier.add(shield);
+      barrier.position.set(0, 0, zPos);
+      barrier.userData = { index: q, cleared: false };
+      obstacleGroup.add(barrier);
+    }
+
+    gemMesh = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.2),
+      new THREE.MeshStandardMaterial({ color: 0xe879f9, emissive: 0x86198f })
+    );
+    gemMesh.position.set(0, 2.3, -66);
+    worldGroup.add(gemMesh);
   } else {
-    // mystical fortress, crystal caverns, floating runes and gothic towers
-    for(let i=0;i<26;i++){
-      const side=i%2?1:-1,x=side*(5+(i%3)*1.4),z=4-Math.floor(i/2)*6.2;
-      const crystal=addMesh(worldGroup,new THREE.OctahedronGeometry(.55+(i%3)*.18),new THREE.MeshStandardMaterial({color:i%2?0xb68cff:0x55d9ed,emissive:i%2?0x6633bb:0x126c9a,emissiveIntensity:.65}),x,1.15,z);
-      crystal.scale.y=1.8;
-    }
-    for(let side of [-1,1]){
-      for(let i=0;i<6;i++){
-        const x=side*8.5,z=-8-i*12;
-        const tower=addMesh(worldGroup,new THREE.CylinderGeometry(1.15,1.4,6,8),mat(0x49456f),x,3,z,false);
-        addMesh(worldGroup,new THREE.ConeGeometry(1.5,2.5,8),mat(0x8c5acb),x,7.2,z,false);
-        addTorch(worldGroup,x,z,0xb58cff);
+    // ==================== VÒNG 4: ĐỈNH NÚI VINH QUANG (LEO NÚI HOÀNG KIM) ====================
+    scene.background = new THREE.Color(0x1e1b4b);
+    scene.fog = new THREE.FogExp2(0x311042, 0.014);
+
+    // Vầng hào quang mặt trời hoàng kim trên đỉnh núi
+    const sunHalo = new THREE.Mesh(
+      new THREE.SphereGeometry(9, 24, 18),
+      new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 1.1 })
+    );
+    sunHalo.position.set(0, 26, -88);
+    worldGroup.add(sunHalo);
+
+    // Ngọn núi khổng lồ với 26 bậc thang vàng dẫn lên đỉnh cao (y tăng dần theo -z)
+    for (let step = 0; step < 26; step++) {
+      const zStep = 2 - step * 2.7;
+      const yStep = step * 0.62;
+      const width = 6.2 - step * 0.08;
+
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(width + 10, yStep + 4, 3.2),
+        new THREE.MeshStandardMaterial({ color: step % 2 ? 0x4338ca : 0x312e81, roughness: 0.8 })
+      );
+      body.position.set(0, (yStep - 3.6) / 2, zStep);
+      worldGroup.add(body);
+
+      const stair = new THREE.Mesh(
+        new THREE.BoxGeometry(width, 0.35, 2.7),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.35 })
+      );
+      stair.position.set(0, yStep, zStep);
+      stair.receiveShadow = true;
+      worldGroup.add(stair);
+
+      if (step % 3 === 0) {
+        [-width / 2 - 0.5, width / 2 + 0.5].forEach(tx => {
+          const pole = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.1, 0.14, 1.1, 8),
+            new THREE.MeshStandardMaterial({ color: 0x78350f })
+          );
+          pole.position.set(tx, yStep + 0.55, zStep);
+          const flame = new THREE.Mesh(
+            new THREE.SphereGeometry(0.24, 10, 8),
+            new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 1.3 })
+          );
+          flame.position.set(tx, yStep + 1.25, zStep);
+          worldGroup.add(pole, flame);
+        });
       }
     }
-    for(let q=0;q<5;q++){
-      const z=-10-q*11, barrier=new THREE.Group();
-      const shield=addMesh(barrier,new THREE.TorusKnotGeometry(.82,.2,80,12),new THREE.MeshStandardMaterial({color:0xc18aff,emissive:0x6826ad,emissiveIntensity:.9,metalness:.25}),0,1.55,0);
-      const halo=addMesh(barrier,new THREE.TorusGeometry(1.35,.045,8,40),mat(0x65dff3),0,1.55,0,false);
-      halo.rotation.x=Math.PI/2;
-      barrier.position.set(0,0,z); barrier.userData={index:q,cleared:false}; obstacleGroup.add(barrier);
+
+    // 5 Cổng Khải Hoàn Môn trên 5 chặng leo núi
+    for (let q = 0; q < 5; q++) {
+      const zPos = -10 - q * 11;
+      const yBase = Math.max(0, (-zPos + 2) * 0.23);
+      const arch = new THREE.Group();
+      [-2.1, 2.1].forEach(px => {
+        const p = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.32, 0.4, 4.2, 12),
+          new THREE.MeshStandardMaterial({ color: 0xfef3c7 })
+        );
+        p.position.set(px, 2.1, 0);
+        arch.add(p);
+      });
+      const crownRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.1, 0.22, 10, 32, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.8 })
+      );
+      crownRing.position.set(0, 4.1, 0);
+      arch.add(crownRing);
+      arch.position.set(0, yBase, zPos);
+      arch.userData = { index: q, cleared: false };
+      obstacleGroup.add(arch);
     }
-    // dramatic castle facade
-    addMesh(worldGroup,new THREE.BoxGeometry(12,8,2),mat(0x3b365e),0,4,-81,false);
-    [-5,5].forEach(x=>{
-      addMesh(worldGroup,new THREE.CylinderGeometry(1.2,1.5,11,8),mat(0x514875),x,5.5,-81,false);
-      addMesh(worldGroup,new THREE.ConeGeometry(1.7,3,8),mat(0x9c68d5),x,12.5,-81,false);
-    });
-    gemMesh=addMesh(worldGroup,new THREE.OctahedronGeometry(1.18),new THREE.MeshStandardMaterial({color:0xe6a4ff,emissive:0xa21caf,emissiveIntensity:1.25}),0,2.3,-66);
+
+    // Đỉnh Núi Vinh Quang & Vương Miện Quán Quân tỏa sáng ở z = -66, y = 16
+    const peakPlatform = new THREE.Mesh(
+      new THREE.CylinderGeometry(4.5, 6.0, 1.2, 16),
+      new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xb45309, emissiveIntensity: 0.4 })
+    );
+    peakPlatform.position.set(0, 15.5, -66);
+    worldGroup.add(peakPlatform);
+
+    gemMesh = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.45),
+      new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 1.4, metalness: 0.4 })
+    );
+    gemMesh.position.set(0, 18.2, -66);
+    worldGroup.add(gemMesh);
   }
-  // small star particles sprinkled alongside the route
-  const starGeo=new THREE.BufferGeometry(), positions=[];
-  for(let i=0;i<160;i++) positions.push((Math.random()-.5)*25,Math.random()*7+.4,-Math.random()*82);
-  starGeo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-  const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:stageId===3?0xc7a5ff:stageId===2?0xffedb2:0xeaffd2,size:.09,transparent:true,opacity:.8}));
-  worldGroup.add(stars);
-  heroGroup.position.set(0,0,0);
+
+  heroGroup.position.set(0, 0, 0);
 }
+
 function animate3D() {
   requestAnimationFrame(animate3D);
-  const dt=Math.min(clock.getDelta(),.05), elapsed=clock.getElapsedTime();
-  if(gemMesh){
-    gemMesh.rotation.y+=dt*1.5; gemMesh.rotation.x=Math.sin(elapsed)*.12;
-    gemMesh.position.y=(gameState.activeRun&&gameState.activeRun.stageId===3?2.3:2.2)+Math.sin(elapsed*2.4)*.22;
+  const dt = clock.getDelta();
+  const elapsed = clock.getElapsedTime();
+
+  const isSummitStage = gameState.activeRun && gameState.activeRun.stageId === 4;
+  if (gemMesh) {
+    gemMesh.rotation.y += dt * 1.8;
+    const baseGemY = isSummitStage ? 18.2 : 2.2;
+    gemMesh.position.y = baseGemY + Math.sin(elapsed * 3) * 0.25;
   }
-  obstacleGroup.children.forEach(obs=>{
-    if(!obs.userData.cleared){
-      obs.children.forEach((child,i)=>{ child.rotation.y+=dt*(i===0?1.05:-.35); });
-      obs.position.y=.08+Math.sin(elapsed*2+obs.userData.index)*.08;
+
+  obstacleGroup.children.forEach(obs => {
+    if (!obs.userData.cleared && !isSummitStage) {
+      obs.children[0].rotation.y += dt * 1.5;
     }
   });
-  floatingDecor.forEach((obj,i)=>{
-    if(obj.position && obj.position.y>5) obj.position.x+=Math.sin(elapsed*.35+i)*dt*.12;
-    if(obj.material && obj.material.emissive) obj.material.emissiveIntensity=.7+Math.sin(elapsed*3+i)*.3;
-  });
-  if(heroGroup){
-    const currentZ=heroGroup.position.z, diff=targetProgress-currentZ;
-    if(Math.abs(diff)>.08){
-      isRunning=true; heroGroup.position.z+=Math.sign(diff)*Math.min(Math.abs(diff),dt*11);
-      heroGroup.position.y=Math.abs(Math.sin(elapsed*12))*.16;
-      heroLimbs.forEach((limb,i)=>{ limb.rotation.x=Math.sin(elapsed*12+(i%2)*Math.PI)*.42; });
-      document.getElementById('travel-banner').classList.remove('hidden');
+
+  if (heroGroup) {
+    const currentZ = heroGroup.position.z;
+    const diff = targetProgress - currentZ;
+    const slopeY = isSummitStage ? Math.max(0, (-currentZ + 2) * 0.23) : 0;
+
+    if (Math.abs(diff) > 0.08) {
+      isRunning = true;
+      heroGroup.position.z += Math.sign(diff) * Math.min(Math.abs(diff), dt * 11);
+      const prevS = Math.sin((elapsed - dt) * 14), currS = Math.sin(elapsed * 14);
+      if ((prevS < 0 && currS >= 0) || (prevS > 0 && currS <= 0)) AudioFX.footstep();
+      heroGroup.position.y = slopeY + Math.abs(currS) * 0.22;
+      const banner = document.getElementById('travel-banner');
+      banner.textContent = isSummitStage ? '🏔️ Nhà thám hiểm đang leo lên Đỉnh Núi Vinh Quang...' : '🏃 Nhà thám hiểm đang tiến bước...';
+      banner.classList.remove('hidden');
     } else {
-      heroGroup.position.y=Math.sin(elapsed*2)*.025;
-      heroLimbs.forEach(limb=>limb.rotation.x*=.82);
-      if(isRunning){isRunning=false;document.getElementById('travel-banner').classList.add('hidden');onHeroReachedCheckpoint();}
+      heroGroup.position.y = slopeY;
+      if (isRunning) {
+        isRunning = false;
+        document.getElementById('travel-banner').classList.add('hidden');
+        onHeroReachedCheckpoint();
+      }
     }
-    let shakeX=0,shakeY=0;
-    if(shakeIntensity>0){shakeX=(Math.random()-.5)*shakeIntensity;shakeY=(Math.random()-.5)*shakeIntensity;shakeIntensity=Math.max(0,shakeIntensity-dt*2.5);}
-    camera.position.x+=(heroGroup.position.x+shakeX-camera.position.x)*.08;
-    camera.position.y+=(6.0+shakeY-camera.position.y)*.08;
-    camera.position.z+=(heroGroup.position.z+10.8-camera.position.z)*.08;
-    camera.lookAt(heroGroup.position.x,1.25,heroGroup.position.z-5.7);
+
+    let shakeX = 0, shakeY = 0;
+    if (shakeIntensity > 0) {
+      shakeX = (Math.random() - 0.5) * shakeIntensity;
+      shakeY = (Math.random() - 0.5) * shakeIntensity;
+      shakeIntensity = Math.max(0, shakeIntensity - dt * 2.5);
+    }
+
+    camera.position.x += (heroGroup.position.x + shakeX - camera.position.x) * 0.1;
+    camera.position.y += (slopeY + 5.4 + shakeY - camera.position.y) * 0.1;
+    camera.position.z += (heroGroup.position.z + 8.8 - camera.position.z) * 0.1;
+    camera.lookAt(heroGroup.position.x, slopeY + 1.5, heroGroup.position.z - 6);
   }
-  renderer.render(scene,camera);
+
+  renderer.render(scene, camera);
 }
 
 // ==========================================
@@ -2089,7 +2473,7 @@ function updateLoginAttemptPreview() {
   const classVal = document.getElementById('input-class').value.trim();
   const preview = document.getElementById('login-attempt-preview');
   if (!nameVal || !classVal) {
-    preview.innerHTML = '🛡️ <strong>Quy định thi đấu:</strong> Mỗi học sinh có tối đa <strong>2 lượt chơi</strong> cho mỗi màn (tự động đổi bộ câu hỏi mới ở lượt 2). Tổng điểm tối đa cả 3 màn là <strong>350 điểm</strong>.';
+    preview.innerHTML = '🛡️ <strong>Quy định thi đấu:</strong> Mỗi học sinh có tối đa <strong>2 lượt chơi</strong> cho mỗi màn (tự động đổi bộ câu hỏi mới ở lượt 2). Tổng điểm tối đa cả 3 màn là <strong>550 điểm</strong>.';
     return;
   }
   try {
@@ -2184,8 +2568,41 @@ function renderMap() {
         ${btnHtml}
       </div>
     `;
-    container.appendChild(card);
+    if (cfg.id <= 3) container.appendChild(card);
   });
+
+  // Render Vòng 4: Đỉnh Núi Vinh Quang
+  const champBox = document.getElementById('champion-stage-container');
+  const st4 = gameState.stages[4];
+  const unlocked4 = isChampionUnlocked();
+  if (unlocked4) st4.unlocked = true;
+  const attemptsLeft4 = Math.max(0, 2 - (st4.attemptsUsed || 0));
+  const timeDisplay4 = st4.bestTimeSec > 0 ? ` (${formatDuration(st4.bestTimeSec)})` : '';
+
+  let champBtn = '';
+  if (!unlocked4) {
+    champBtn = `<button class="btn" style="background:#cbd5e1; color:#475569;" disabled>🔒 Hoàn thành ít nhất 1 lượt ở cả 3 màn trên để mở khóa</button>`;
+  } else if (attemptsLeft4 <= 0) {
+    champBtn = `<button class="btn" style="background:#fef3c7; color:#92400e;" disabled>👑 Đã hoàn thành Vòng Quán Quân (2/2 lượt)</button>`;
+  } else {
+    champBtn = `<button class="btn" style="background:linear-gradient(135deg,#f59e0b,#dc2626); color:white;" onclick="launchStage(4)">🏔️ LEO ĐỈNH VINH QUANG (Lượt ${(st4.attemptsUsed || 0) + 1}/2)</button>`;
+  }
+
+  champBox.innerHTML = `
+    <div class="champion-banner ${unlocked4 ? 'unlocked' : 'locked'}">
+      <div style="flex:1; min-width:240px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+          <span style="font-size:1.8rem;">🏔️👑</span>
+          <span style="background:#f59e0b; color:#fff; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:999px;">VÒNG QUÁN QUÂN • TỐI ĐA 200 ĐIỂM</span>
+        </div>
+        <div style="font-size:1.18rem; font-weight:800; color:#78350f;">Vòng 4: Đỉnh Núi Vinh Quang (Thử thách Nhà Quán Quân)</div>
+        <div style="font-size:0.86rem; color:#92400e; margin-top:2px;">
+          5 câu vận dụng cao (<strong>40 điểm/câu</strong>) dành cho học sinh đã tham gia đủ 3 vùng đất • Điểm cao nhất: <strong>${st4.bestScore}/200đ</strong>${timeDisplay4}
+        </div>
+      </div>
+      <div>${champBtn}</div>
+    </div>
+  `;
 }
 
 // ==========================================
@@ -2230,12 +2647,22 @@ function launchStage(stageId) {
 
   document.getElementById('desert-runes').classList.toggle('hidden', stageId !== 2);
   document.getElementById('boss-hud').classList.toggle('hidden', stageId !== 3);
+  document.getElementById('summit-hud').classList.toggle('hidden', stageId !== 4);
   if (stageId === 2) {
     [0,1,2,3].forEach(i => document.getElementById(`rune-${i}`).classList.remove('lit'));
   }
   if (stageId === 3) {
     document.getElementById('boss-hp-fill').style.width = '100%';
     document.getElementById('boss-hp-text').textContent = '100%';
+  }
+  if (stageId === 4) {
+    document.getElementById('summit-bar-fill').style.width = '0%';
+    document.getElementById('summit-alt-text').textContent = '0 / 1000 m';
+    AudioFX.championFanfare();
+    AudioFX.startBgm('summit');
+  } else {
+    AudioFX.click();
+    AudioFX.startBgm('normal');
   }
 
   const dotsWrap = document.getElementById('hud-dots');
@@ -2359,9 +2786,72 @@ function renderQuestion(q) {
     `;
     area.appendChild(wrap);
     setTimeout(() => document.getElementById('short-ans-input')?.focus(), 100);
+  } else if (q.type === 'ORDER') {
+    window.currentOrderSelected = [];
+    area.innerHTML = `
+      <div style="font-size:0.86rem; font-weight:700; color:#475569; margin-bottom:5px;">Thứ tự đã xếp (từ bé đến lớn — bấm thẻ để bỏ chọn):</div>
+      <div class="order-slots" id="order-slots-box"></div>
+      <div style="font-size:0.86rem; font-weight:700; color:#475569; margin-bottom:5px;">Kho thẻ biểu thức (bấm để đưa lên bậc thang):</div>
+      <div class="order-pool" id="order-pool-box"></div>
+      <button id="order-submit-btn" class="btn btn-primary" onclick="submitOrder()">✨ Xác nhận thứ tự</button>
+    `;
+    renderOrderChipsUI(q.items);
   }
 
   panel.classList.remove('hidden-panel');
+}
+
+function renderOrderChipsUI(allItems, locked = false) {
+  const slots = document.getElementById('order-slots-box');
+  const pool = document.getElementById('order-pool-box');
+  if (!slots || !pool) return;
+  slots.innerHTML = '';
+  pool.innerHTML = '';
+
+  window.currentOrderSelected.forEach((item, idx) => {
+    const chip = document.createElement('div');
+    chip.className = 'order-chip';
+    chip.textContent = item;
+    if (!locked) {
+      chip.onclick = () => {
+        AudioFX.click();
+        window.currentOrderSelected.splice(idx, 1);
+        renderOrderChipsUI(allItems, false);
+      };
+    }
+    slots.appendChild(chip);
+  });
+
+  allItems.forEach(item => {
+    if (!window.currentOrderSelected.includes(item)) {
+      const chip = document.createElement('div');
+      chip.className = 'order-chip';
+      chip.textContent = item;
+      if (!locked) {
+        chip.onclick = () => {
+          AudioFX.climbStep();
+          window.currentOrderSelected.push(item);
+          renderOrderChipsUI(allItems, false);
+        };
+      }
+      pool.appendChild(chip);
+    }
+  });
+}
+
+function submitOrder() {
+  const run = gameState.activeRun;
+  const q = run.questions[run.qIndex];
+  if (window.currentOrderSelected.length < q.items.length) {
+    alert('Em hãy sắp xếp đủ cả 4 thẻ biểu thức nhé!');
+    return;
+  }
+  const subBtn = document.getElementById('order-submit-btn');
+  if (subBtn) subBtn.disabled = true;
+  renderOrderChipsUI(q.items, true);
+
+  const isCorrect = JSON.stringify(window.currentOrderSelected) === JSON.stringify(q.correctOrder);
+  handleAnswerOutcome(isCorrect, isCorrect ? q.points : 0, q.explanation);
 }
 
 function selectTF(idx, val) {
@@ -2452,6 +2942,11 @@ function handleAnswerOutcome(isCorrect, earnedPoints, explanation, partialPass =
       document.getElementById('boss-hp-fill').style.width = remainingPct + '%';
       document.getElementById('boss-hp-text').textContent = remainingPct + '%';
     }
+    if (run.stageId === 4) {
+      const climbPct = Math.min(100, Math.round(((run.qIndex + 1) / run.questions.length) * 100));
+      document.getElementById('summit-bar-fill').style.width = climbPct + '%';
+      document.getElementById('summit-alt-text').textContent = `${climbPct * 10} / 1000 m`;
+    }
   } else {
     AudioFX.wrong();
     shakeIntensity = 0.65;
@@ -2508,9 +3003,16 @@ async function finishStage() {
   const st = gameState.stages[run.stageId];
   const cfg = STAGE_CONFIG.find(c => c.id === run.stageId);
 
-  AudioFX.victory();
-  if (typeof confetti === 'function') {
-    confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+  if (run.stageId === 4) {
+    AudioFX.championFanfare();
+    if (typeof confetti === 'function') {
+      confetti({ particleCount: 160, spread: 95, origin: { y: 0.55 } });
+    }
+  } else {
+    AudioFX.victory();
+    if (typeof confetti === 'function') {
+      confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+    }
   }
 
   // Cập nhật điểm cao nhất & thời gian tương ứng của màn này
@@ -2519,12 +3021,16 @@ async function finishStage() {
     st.bestTimeSec = run.elapsedSec;
   }
 
+  AudioFX.stopBgm();
   const passed = run.score >= cfg.maxScore * 0.5;
   if (passed) {
     st.gemCollected = true;
     if (run.stageId < 3) {
       gameState.stages[run.stageId + 1].unlocked = true;
     }
+  }
+  if (isChampionUnlocked()) {
+    gameState.stages[4].unlocked = true;
   }
   saveStudentProgress();
 
@@ -2541,7 +3047,7 @@ async function finishStage() {
   document.getElementById('res-run-score').textContent = `${run.score} / ${cfg.maxScore} điểm`;
   document.getElementById('res-run-time').textContent = formatDuration(run.elapsedSec);
   document.getElementById('res-best-score').textContent = `${st.bestScore} / ${cfg.maxScore} điểm (${formatDuration(st.bestTimeSec)})`;
-  document.getElementById('res-overall-rank').textContent = `${getCombinedTotalScore()}/350đ • Đang xếp hạng...`;
+  document.getElementById('res-overall-rank').textContent = `${getCombinedTotalScore()}/550đ • Đang xếp hạng...`;
   document.getElementById('res-attempts-left').textContent = `${attemptsLeft} lượt`;
 
   const retryBtn = document.getElementById('res-retry-btn');
@@ -2557,8 +3063,8 @@ async function finishStage() {
   const rankInfo = await syncOverallResultToServer();
   const totalScore = getCombinedTotalScore();
   document.getElementById('res-overall-rank').textContent = rankInfo.rank
-    ? `${totalScore}/350đ • Hạng #${rankInfo.rank}/${rankInfo.total}`
-    : `${totalScore}/350đ (Đã lưu)`;
+    ? `${totalScore}/550đ • Hạng #${rankInfo.rank}/${rankInfo.total}`
+    : `${totalScore}/550đ (Đã lưu)`;
 }
 
 function retryCurrentStage() {
@@ -2679,7 +3185,7 @@ function renderLeaderboardRows() {
       <td style="text-align:center; font-size:1.05rem;">${medal}</td>
       <td>${escapeHtml(item.name)} ${isMe ? '<span style="color:#b45309;">(Bạn)</span>' : ''}</td>
       <td style="text-align:center; color:#4f46e5;">${escapeHtml(item.className)}</td>
-      <td style="text-align:right; color:#b45309; font-weight:800;">${Number(item.score)} / 350 đ</td>
+      <td style="text-align:right; color:#b45309; font-weight:800;">${Number(item.score)} / 550 đ</td>
       <td style="text-align:center; font-size:0.82rem; color:#475569;">${escapeHtml(detailPart)}</td>
       <td style="text-align:center; font-family:monospace;">⏱️ ${escapeHtml(timeStr)}</td>
     `;

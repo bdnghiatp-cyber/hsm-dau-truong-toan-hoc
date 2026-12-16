@@ -247,7 +247,7 @@
     </div>
     <div class="badge-pill" id="hud-shield">🛡️ Khiên gợi ý: <span id="shield-count">2</span></div>
     <div class="badge-pill" id="hud-coins">🪙 <span id="coin-count">0</span></div>
-    <div class="badge-pill" style="border-color:#fbbf24; color:#fde047;">🏆 <span id="total-official-score">0</span>/350 đ</div>
+    <div class="badge-pill" style="border-color:#fbbf24; color:#fde047;">🏆 <span id="total-official-score">0</span>/530 đ</div>
     <button id="sound-toggle-btn" onclick="toggleSound()" class="badge-pill" style="cursor:pointer; border-color:#38bdf8; color:#38bdf8;" title="Bật/Tắt âm thanh & nhạc nền">🔊 Âm thanh</button>
   </div>
 </div>
@@ -328,20 +328,118 @@
       ⚠️ Nhập đầy đủ <b>Họ tên</b> và <b>Lớp</b> trước khi bắt đầu. Mỗi màn tối đa <b>2 lượt chơi</b> (tự động lưu điểm &amp; thời gian thực tế nếu thoát giữa chừng).
     </div>
 
-    <div class="stage-grid" id="stage-cards-container"></div>
+    <div class="stage-grid" id="stage-cards-container">
+      <!-- Màn 1 -->
+      <div class="stage-box active-stage" id="stage-box-1">
+        <div>
+          <div class="stage-art">
+            <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="fGrad1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="60%" stop-color="#047857"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+                <linearGradient id="rainbowStream1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
+              </defs>
+              <rect width="400" height="140" fill="url(#fGrad1)"/>
+              <circle cx="200" cy="40" r="65" fill="#fde047" opacity="0.22"/>
+              <path d="M 40 140 Q 190 95 360 140" stroke="url(#rainbowStream1)" stroke-width="18" fill="none" opacity="0.85"/>
+              <polygon points="75,120 88,80 102,120" fill="#38bdf8"/>
+              <polygon points="305,115 318,75 332,115" fill="#f472b6"/>
+            </svg>
+            <span class="stage-art-badge" style="background:rgba(15,23,42,0.82); color:#34d399; border:1px solid #34d399;">Nhận biết</span>
+            <span id="stage-att-1" class="stage-art-badge" style="background:rgba(15,23,42,0.82); color:#f8fafc;">Lượt: 0/2</span>
+          </div>
+          <div class="stage-body">
+            <div>
+              <div style="font-weight:800; font-size:15px; color:#f8fafc; margin-bottom:2px;">Màn 1: Rừng Thời Gian</div>
+              <div style="font-size:11.5px; color:#fde047; font-weight:700; margin-bottom:3px;">🏃 Vượt 6 trạm suối cầu vồng</div>
+              <div style="font-size:11.5px; color:#94a3b8; margin-bottom:8px;">Bài 5: Số thập phân vô hạn tuần hoàn</div>
+              <div id="stage-meta-1" style="font-size:12px; background:rgba(30,41,59,0.88); border:1px solid #334155; padding:7px 9px; border-radius:10px; color:#e2e8f0;">
+                <div>Lượt 1: <b>—</b> • Lượt 2: <b>—</b></div>
+                <div style="color:#fde047; margin-top:2px;">Cao nhất: <b>0/100 đ</b></div>
+              </div>
+            </div>
+            <button id="stage-btn-1" class="btn btn-primary" style="width:100%; font-size:13px; margin-top:6px;" onclick="startStage(1)">▶️ Chơi Lượt 1</button>
+          </div>
+        </div>
+      </div>
 
-    <!-- Secret Bonus Zone -->
-    <div id="secret-zone-box" style="background:linear-gradient(135deg, rgba(49,46,129,0.9), rgba(88,28,135,0.85)); border:1.5px solid #c084fc; border-radius:16px; padding:12px 15px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+      <!-- Màn 2 -->
+      <div class="stage-box active-stage" id="stage-box-2">
+        <div>
+          <div class="stage-art">
+            <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="dGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
+              </defs>
+              <rect width="400" height="140" fill="url(#dGrad2)"/>
+              <circle cx="310" cy="38" r="26" fill="#fffbeb" opacity="0.85"/>
+              <polygon points="80,115 165,30 250,115" fill="#d97706"/>
+              <rect x="240" y="65" width="75" height="50" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
+              <polygon points="235,65 277,32 320,65" fill="#dc2626"/>
+            </svg>
+            <span class="stage-art-badge" style="background:rgba(15,23,42,0.82); color:#fbbf24; border:1px solid #fbbf24;">Thông hiểu</span>
+            <span id="stage-att-2" class="stage-art-badge" style="background:rgba(15,23,42,0.82); color:#f8fafc;">Lượt: 0/2</span>
+          </div>
+          <div class="stage-body">
+            <div>
+              <div style="font-weight:800; font-size:15px; color:#f8fafc; margin-bottom:2px;">Màn 2: Sa Mạc Vô Tỉ</div>
+              <div style="font-size:11.5px; color:#fde047; font-weight:700; margin-bottom:3px;">🏗️ Xây dựng 6 phần Lâu đài</div>
+              <div style="font-size:11.5px; color:#94a3b8; margin-bottom:8px;">Bài 6: Số vô tỉ &amp; Căn bậc hai số học</div>
+              <div id="stage-meta-2" style="font-size:12px; background:rgba(30,41,59,0.88); border:1px solid #334155; padding:7px 9px; border-radius:10px; color:#e2e8f0;">
+                <div>Lượt 1: <b>—</b> • Lượt 2: <b>—</b></div>
+                <div style="color:#fde047; margin-top:2px;">Cao nhất: <b>0/100 đ</b></div>
+              </div>
+            </div>
+            <button id="stage-btn-2" class="btn btn-primary" style="width:100%; font-size:13px; margin-top:6px;" onclick="startStage(2)">▶️ Chơi Lượt 1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Màn 3 -->
+      <div class="stage-box active-stage" id="stage-box-3">
+        <div>
+          <div class="stage-art">
+            <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="cGrad3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="50%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#065f46"/></linearGradient>
+              </defs>
+              <rect width="400" height="140" fill="url(#cGrad3)"/>
+              <circle cx="200" cy="55" r="46" stroke="#38bdf8" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="6 4"/>
+              <ellipse cx="200" cy="122" rx="150" ry="22" fill="#10b981" opacity="0.85"/>
+              <circle cx="130" cy="115" r="10" fill="#f472b6"/><circle cx="130" cy="115" r="4" fill="#fde047"/>
+              <circle cx="200" cy="112" r="12" fill="#38bdf8"/><circle cx="200" cy="112" r="5" fill="#ffffff"/>
+              <circle cx="270" cy="116" r="10" fill="#c084fc"/><circle cx="270" cy="116" r="4" fill="#fde047"/>
+            </svg>
+            <span class="stage-art-badge" style="background:rgba(15,23,42,0.82); color:#c084fc; border:1px solid #c084fc;">Vận dụng</span>
+            <span id="stage-att-3" class="stage-art-badge" style="background:rgba(15,23,42,0.82); color:#f8fafc;">Lượt: 0/2</span>
+          </div>
+          <div class="stage-body">
+            <div>
+              <div style="font-weight:800; font-size:15px; color:#f8fafc; margin-bottom:2px;">Màn 3: Vườn Hoa Số Thực</div>
+              <div style="font-size:11.5px; color:#fde047; font-weight:700; margin-bottom:3px;">🌺 Gieo trồng 6 khóm hoa pha lê</div>
+              <div style="font-size:11.5px; color:#94a3b8; margin-bottom:8px;">Bài 7: Tập hợp các số thực</div>
+              <div id="stage-meta-3" style="font-size:12px; background:rgba(30,41,59,0.88); border:1px solid #334155; padding:7px 9px; border-radius:10px; color:#e2e8f0;">
+                <div>Lượt 1: <b>—</b> • Lượt 2: <b>—</b></div>
+                <div style="color:#fde047; margin-top:2px;">Cao nhất: <b>0/150 đ</b></div>
+              </div>
+            </div>
+            <button id="stage-btn-3" class="btn btn-primary" style="width:100%; font-size:13px; margin-top:6px;" onclick="startStage(3)">▶️ Chơi Lượt 1</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secret Bonus Zone: Đỉnh Núi Vinh Quang -->
+    <div id="secret-zone-box" style="background:linear-gradient(135deg, rgba(120,53,15,0.92), rgba(180,83,9,0.88)); border:2px solid #fbbf24; border-radius:16px; padding:13px 16px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; box-shadow:0 8px 24px rgba(245,158,11,0.28);">
       <div>
-        <div style="font-weight:800; color:#f3e8ff; font-size:14px;">✨ Khu Vực Bí Mật: Cánh Cổng Tri Thức (Thử Thách Cuối Chương)</div>
-        <div style="font-size:12px; color:#d8b4fe;">3 câu hỏi tổng hợp giành Huy Hiệu Danh Dự &amp; Xu thưởng (Mở khóa sau khi vượt qua cả 3 màn).</div>
+        <div style="font-weight:800; color:#fef08a; font-size:14.5px;">🏔️ Khu Vực Bí Mật: ĐỈNH NÚI VINH QUANG (Vòng Tìm Nhà Quán Quân)</div>
+        <div style="font-size:12px; color:#fde68a;">3 chặng leo núi nâng cao • <b>60 điểm/câu</b> (gấp đôi vòng 3, tối đa <b>180 điểm</b>) • Điểm hiện tại: <b id="secret-score-badge">0/180 đ</b></div>
       </div>
       <button class="btn btn-warning" id="btn-secret-quest" disabled onclick="startSecretQuest()">🔒 Chưa mở khóa</button>
     </div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div style="font-size:14px; color:#cbd5e1;">
-        Tổng điểm chính thức: <b style="color:#fde047; font-size:20px;" id="hub-total-score">0</b> / 350 điểm
+        Tổng điểm chính thức: <b style="color:#fde047; font-size:20px;" id="hub-total-score">0</b> / 530 điểm
       </div>
       <button class="btn btn-success" onclick="openFinalReport()">📜 Bảng Vàng Thành Tích</button>
     </div>
@@ -409,7 +507,7 @@
 
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div style="font-size:18px; font-weight:800;">
-        TỔNG ĐIỂM: <span style="color:#34d399; font-size:24px;" id="report-grand-total">0</span> / 350 điểm
+        TỔNG ĐIỂM: <span style="color:#34d399; font-size:24px;" id="report-grand-total">0</span> / 530 điểm
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-outline" onclick="closeFinalReport()">⬅️ Quay lại Sảnh</button>
@@ -575,11 +673,48 @@ const SoundFX = {
     melody.forEach((f, i) => this.tone(f, "triangle", 0.26, 0.15, i * 0.11));
   },
 
-  startBgm() {
-    if (!this.enabled || this.isBgmPlaying) return;
+  olympiaFanfare() {
+    // Khúc kèn hiệu rộn ràng kiểu Đường Lên Đỉnh Olympia
+    const notes = [392.00, 523.25, 659.25, 783.99, 659.25, 1046.50];
+    const times = [0, 0.11, 0.22, 0.34, 0.50, 0.65];
+    notes.forEach((f, i) => this.tone(f, "triangle", 0.3, 0.16, times[i]));
+  },
+
+  climbStep() {
+    this.tone(330, "triangle", 0.1, 0.1, 0, 440);
+    this.tone(523.25, "sine", 0.14, 0.11, 0.06);
+  },
+
+  startBgm(mode = "normal") {
+    this.bgmMode = mode;
+    if (!this.enabled) return;
+    this.stopBgm();
     this.init();
     this.isBgmPlaying = true;
-    // Giai điệu đàn harp phiêu lưu êm dịu (Pentatonic C major / A minor)
+    this.bgmStep = 0;
+
+    if (mode === "olympia") {
+      // Nhạc nền sôi động, tiết tấu nhanh dồn dập kiểu leo đỉnh Olympia
+      const melody = [
+        523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50, 880.00, 1046.50,
+        587.33, 783.99, 880.00, 1174.66, 987.77, 1046.50, 1174.66, 1318.51
+      ];
+      const bass = [
+        130.81, 196.00, 130.81, 196.00, 174.61, 220.00, 174.61, 220.00,
+        146.83, 220.00, 196.00, 246.94, 196.00, 246.94, 261.63, 196.00
+      ];
+      this.bgmTimer = setInterval(() => {
+        if (!this.enabled || !this.isBgmPlaying) return;
+        const idx = this.bgmStep % 16;
+        this.tone(melody[idx], "triangle", 0.18, 0.048, 0);
+        if (idx % 2 === 0) {
+          this.tone(bass[idx], "triangle", 0.2, 0.042, 0);
+        }
+        this.bgmStep++;
+      }, 215);
+      return;
+    }
+
     const pattern = [
       261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
       220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63,
@@ -611,7 +746,7 @@ function toggleSound() {
     btn.style.borderColor = "#38bdf8";
     btn.style.color = "#38bdf8";
     SoundFX.click();
-    if (state.activeStage) SoundFX.startBgm();
+    if (state.activeStage) SoundFX.startBgm(state.activeStage === "secret" ? "olympia" : "normal");
   } else {
     btn.textContent = "🔇 Tắt tiếng";
     btn.style.borderColor = "#64748b";
@@ -956,21 +1091,21 @@ const QUESTION_BANK = {
   },
   secret: [
     {
-      scene: "Thử Thách Bí Mật 1 – Số Thập Phân Tuần Hoàn", type: "mcq", points: 0,
+      scene: "Chặng 1 Leo Núi – Số Thập Phân Tuần Hoàn", type: "mcq", points: 60,
       prompt: "Chữ số thập phân thứ $105$ sau dấu phẩy của phân số $\\dfrac{1}{7}$ (viết dưới dạng số thập phân) là chữ số nào?",
       options: ["$1$", "$4$", "$2$", "$8$"], answer: 2,
       hint: "$\\dfrac{1}{7} = 0,(142857)$ có chu kì gồm $6$ chữ số. Lấy $105$ chia cho $6$ tìm số dư.",
       explain: "$105 : 6 = 17$ dư $3$. Chữ số thứ $3$ trong chu kì $142857$ là chữ số $2$."
     },
     {
-      scene: "Thử Thách Bí Mật 2 – Số Vô Tỉ & Căn Bậc Hai", type: "mcq", points: 0,
+      scene: "Chặng 2 Leo Núi – Số Vô Tỉ & Căn Bậc Hai", type: "mcq", points: 60,
       prompt: "Giá trị nhỏ nhất của biểu thức $\\sqrt{x^2 + 16} - 8$ là:",
       options: ["$-4$", "$8$", "$0$", "$-8$"], answer: 0,
       hint: "Vì $x^2 \\ge 0$ với mọi số thực $x$ nên $x^2 + 16 \\ge 16$.",
       explain: "$x^2 + 16 \\ge 16 \\Rightarrow \\sqrt{x^2 + 16} \\ge \\sqrt{16} = 4 \\Rightarrow \\sqrt{x^2 + 16} - 8 \\ge 4 - 8 = -4$ (khi $x = 0$)."
     },
     {
-      scene: "Thử Thách Bí Mật 3 – Tổng Hợp Số Thực", type: "short", points: 0,
+      scene: "Chặng 3 Chạm Đỉnh Vinh Quang – Số Thực", type: "short", points: 60,
       prompt: "Có bao nhiêu số nguyên $x$ thỏa mãn điều kiện $|x| < 5$?",
       acceptable: ["9"],
       hint: "Liệt kê các số nguyên nằm giữa $-5$ và $5$: $-4, -3, \\dots, 3, 4$.",
@@ -1112,6 +1247,8 @@ const state = {
   streak: 0,
   scores: { 1: [null, null], 2: [null, null], 3: [null, null] },
   bestTimes: { 1: 0, 2: 0, 3: 0 },
+  secretBestScore: 0,
+  secretBestTimeSec: 0,
   secretCompleted: false,
   activeStage: null,
   activeRunIndex: 0,
@@ -1150,11 +1287,11 @@ function getBestScore(stageId) {
 }
 
 function getOfficialTotal() {
-  return getBestScore(1) + getBestScore(2) + getBestScore(3);
+  return getBestScore(1) + getBestScore(2) + getBestScore(3) + (state.secretBestScore || 0);
 }
 
 function getOfficialTotalTimeSec() {
-  return (state.bestTimes[1] || 0) + (state.bestTimes[2] || 0) + (state.bestTimes[3] || 0);
+  return (state.bestTimes[1] || 0) + (state.bestTimes[2] || 0) + (state.bestTimes[3] || 0) + (state.secretBestTimeSec || 0);
 }
 
 function loadStudentProgress(name, className) {
@@ -1163,11 +1300,13 @@ function loadStudentProgress(name, className) {
     const saved = allMap[normalizeStudentKey(name, className)];
     if (saved && saved.scores) {
       state.scores = {
-        1: saved.scores[1] || [null, null],
-        2: saved.scores[2] || [null, null],
-        3: saved.scores[3] || [null, null]
+        1: Array.isArray(saved.scores[1]) ? saved.scores[1] : [null, null],
+        2: Array.isArray(saved.scores[2]) ? saved.scores[2] : [null, null],
+        3: Array.isArray(saved.scores[3]) ? saved.scores[3] : [null, null]
       };
       state.bestTimes = saved.bestTimes || { 1: 0, 2: 0, 3: 0 };
+      state.secretBestScore = Number(saved.secretBestScore || 0);
+      state.secretBestTimeSec = Number(saved.secretBestTimeSec || 0);
       state.coins = Number(saved.coins || 0);
       state.shields = saved.shields !== undefined ? Number(saved.shields) : 2;
       state.secretCompleted = Boolean(saved.secretCompleted);
@@ -1176,6 +1315,8 @@ function loadStudentProgress(name, className) {
   } catch (e) {}
   state.scores = { 1: [null, null], 2: [null, null], 3: [null, null] };
   state.bestTimes = { 1: 0, 2: 0, 3: 0 };
+  state.secretBestScore = 0;
+  state.secretBestTimeSec = 0;
   state.coins = 0;
   state.shields = 2;
   state.secretCompleted = false;
@@ -1190,6 +1331,8 @@ function saveStudentProgress() {
       className: state.studentClass,
       scores: state.scores,
       bestTimes: state.bestTimes,
+      secretBestScore: state.secretBestScore,
+      secretBestTimeSec: state.secretBestTimeSec,
       coins: state.coins,
       shields: state.shields,
       secretCompleted: state.secretCompleted,
@@ -1214,8 +1357,8 @@ function updateLiveBackupSnapshot() {
   const b3 = Math.max(tempScores[3][0] || 0, tempScores[3][1] || 0);
   const totalScore = b1 + b2 + b3;
   const totalTimeSec = (tempTimes[1] || 0) + (tempTimes[2] || 0) + (tempTimes[3] || 0);
-  const accuracy = Math.round((totalScore / 350) * 100);
-  const detailStr = `M1:${b1} | M2:${b2} | M3:${b3}`;
+  const accuracy = Math.round((totalScore / 530) * 100);
+  const detailStr = `M1:${b1} | M2:${b2} | M3:${b3} | VQ:${state.secretBestScore || 0}`;
 
   try {
     localStorage.setItem(LIVE_BACKUP_KEY, JSON.stringify({
@@ -1282,9 +1425,9 @@ function sendSuddenExitRecord() {
 
   const totalScore = getOfficialTotal();
   const totalTimeSec = getOfficialTotalTimeSec();
-  const accuracy = Math.round((totalScore / 350) * 100);
+  const accuracy = Math.round((totalScore / 530) * 100);
   const timeStr = formatDuration(totalTimeSec);
-  const detailStr = `M1:${getBestScore(1)} | M2:${getBestScore(2)} | M3:${getBestScore(3)}`;
+  const detailStr = `M1:${getBestScore(1)} | M2:${getBestScore(2)} | M3:${getBestScore(3)} | VQ:${state.secretBestScore || 0}`;
   const modeText = `${timeStr} | ${detailStr} (Thoát M${state.activeStage}-L${state.activeRunIndex + 1})`;
 
   try {
@@ -1343,10 +1486,10 @@ function saveFallbackLeaderboard(record) {
 async function syncOverallResultToServer() {
   const totalScore = getOfficialTotal();
   const totalTimeSec = getOfficialTotalTimeSec();
-  const accuracy = Math.round((totalScore / 350) * 100);
+  const accuracy = Math.round((totalScore / 530) * 100);
   const crystals = [1, 2, 3].filter(id => getBestScore(id) > 0).length;
   const timeStr = formatDuration(totalTimeSec);
-  const detailStr = `M1:${getBestScore(1)} | M2:${getBestScore(2)} | M3:${getBestScore(3)}`;
+  const detailStr = `M1:${getBestScore(1)} | M2:${getBestScore(2)} | M3:${getBestScore(3)} | VQ:${state.secretBestScore || 0}`;
   const modeText = `${timeStr} | ${detailStr}`;
 
   const payload = {
@@ -1550,7 +1693,7 @@ function renderLeaderboardRows() {
       <td style="font-size:16px;">${medal}</td>
       <td style="text-align:left; font-weight:700; color:#fff;">${escapeHtml(item.name)} ${isMe ? '<span style="color:#fde047;">(Bạn)</span>' : ''}</td>
       <td style="color:#38bdf8; font-weight:700;">${escapeHtml(item.className)}</td>
-      <td style="color:#fde047; font-weight:800;">${Number(item.score)} / 350 đ</td>
+      <td style="color:#fde047; font-weight:800;">${Number(item.score)} / 530 đ</td>
       <td style="font-size:12.5px; color:#cbd5e1;">${escapeHtml(detailPart)}</td>
       <td style="font-family:monospace; color:#34d399;">⏱️ ${escapeHtml(timeStr)}</td>
     `;
@@ -1580,23 +1723,28 @@ const STAGE_WAYPOINTS = {
   3: [ // Vòng 3: Đi qua 6 luống đất quanh Đài Phun Nước để gieo hạt & tưới hoa nở
     { x: -5.2, z: -9 }, { x: 5.2, z: -9 }, { x: -6.8, z: -17 },
     { x: 6.8, z: -17 }, { x: -4.8, z: -25 }, { x: 4.8, z: -25 }
+  ],
+  secret: [ // Khu vực bí mật: 3 chặng leo lên Đỉnh Núi Vinh Quang
+    { x: 0, z: -18 }, { x: 0, z: -38 }, { x: 0, z: -58 }
   ]
 };
 
 function init3D() {
-  const container = document.getElementById("game-container");
-  scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b132b);
-  scene.fog = new THREE.FogExp2(0x0b132b, 0.015);
+  try {
+    if (typeof THREE === "undefined") return;
+    const container = document.getElementById("game-container");
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b132b);
+    scene.fog = new THREE.FogExp2(0x0b132b, 0.015);
 
-  camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 220);
-  camera.position.set(0, 5.5, 11);
+    camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 220);
+    camera.position.set(0, 5.5, 11);
 
-  renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
-  container.appendChild(renderer.domElement);
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    container.appendChild(renderer.domElement);
 
   const ambient = new THREE.AmbientLight(0xffffff, 0.78);
   scene.add(ambient);
@@ -1619,7 +1767,10 @@ function init3D() {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  animate3D();
+    animate3D();
+  } catch (err) {
+    console.warn("3D WebGL fallback:", err);
+  }
 }
 
 function buildFantasyCharacter() {
@@ -1686,6 +1837,7 @@ function buildFantasyCharacter() {
 }
 
 function updateAvatarOutfit() {
+  if (!tunicMesh || !hatMesh || !capeMesh) return;
   const style = document.getElementById("avatar-style").value;
   state.avatarStyle = style;
   if (style === "explorer") {
@@ -1704,6 +1856,7 @@ function updateAvatarOutfit() {
 }
 
 function buildEnvironment(theme) {
+  if (!scene || !worldGroup) return;
   while (worldGroup.children.length > 0) {
     worldGroup.remove(worldGroup.children[0]);
   }
@@ -1866,7 +2019,7 @@ function buildEnvironment(theme) {
 
     stage2HouseParts = [part1, part2, part3, part4, part5, part6];
 
-  } else {
+  } else if (theme !== "summit") {
     // ==================== VÒNG 3: KHU VƯỜN GIEO TRỒNG HOA PHA LÊ ====================
     scene.background = new THREE.Color(0x132a2e);
     scene.fog = new THREE.FogExp2(0x132a2e, 0.014);
@@ -1959,6 +2112,92 @@ function buildEnvironment(theme) {
       worldGroup.add(patchGroup);
       stage3FlowerPatches.push(patchGroup);
     });
+  } else if (theme === "summit") {
+    // ==================== KHU VỰC BÍ MẬT: ĐỈNH NÚI VINH QUANG (OLYMPIA) ====================
+    scene.background = new THREE.Color(0x1e1b4b);
+    scene.fog = new THREE.FogExp2(0x311042, 0.013);
+
+    // Mặt trời hoàng kim rực rỡ trên đỉnh núi
+    const sunHalo = new THREE.Mesh(
+      new THREE.SphereGeometry(9, 24, 18),
+      new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 1.15 })
+    );
+    sunHalo.position.set(0, 26, -82);
+    worldGroup.add(sunHalo);
+
+    // 24 bậc thang vàng dẫn lên Đỉnh Núi Vinh Quang (y tăng dần theo -z)
+    for (let step = 0; step < 24; step++) {
+      const zStep = 2 - step * 2.7;
+      const yStep = step * 0.65;
+      const width = 6.4 - step * 0.08;
+
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(width + 10, yStep + 4, 3.2),
+        new THREE.MeshStandardMaterial({ color: step % 2 ? 0x4338ca : 0x312e81, roughness: 0.8 })
+      );
+      body.position.set(0, (yStep - 3.6) / 2, zStep);
+      worldGroup.add(body);
+
+      const stair = new THREE.Mesh(
+        new THREE.BoxGeometry(width, 0.36, 2.7),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.4 })
+      );
+      stair.position.set(0, yStep, zStep);
+      worldGroup.add(stair);
+
+      if (step % 3 === 0) {
+        [-width / 2 - 0.5, width / 2 + 0.5].forEach(tx => {
+          const pole = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.1, 0.14, 1.1, 8),
+            new THREE.MeshStandardMaterial({ color: 0x78350f })
+          );
+          pole.position.set(tx, yStep + 0.55, zStep);
+          const flame = new THREE.Mesh(
+            new THREE.SphereGeometry(0.25, 10, 8),
+            new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 1.35 })
+          );
+          flame.position.set(tx, yStep + 1.25, zStep);
+          worldGroup.add(pole, flame);
+        });
+      }
+    }
+
+    // 3 Cổng Khải Hoàn Môn vàng trên 3 chặng leo núi
+    [-18, -38, -58].forEach(zPos => {
+      const yBase = Math.max(0, (-zPos + 2) * 0.24);
+      const arch = new THREE.Group();
+      [-2.1, 2.1].forEach(px => {
+        const p = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.32, 0.4, 4.2, 12),
+          new THREE.MeshStandardMaterial({ color: 0xfef3c7 })
+        );
+        p.position.set(px, 2.1, 0);
+        arch.add(p);
+      });
+      const crownRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.1, 0.22, 10, 32, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.85 })
+      );
+      crownRing.position.set(0, 4.1, 0);
+      arch.add(crownRing);
+      arch.position.set(0, yBase, zPos);
+      worldGroup.add(arch);
+    });
+
+    // Đài Vinh Quang & Vương Miện Quán Quân trên đỉnh núi
+    const peakPlatform = new THREE.Mesh(
+      new THREE.CylinderGeometry(4.6, 6.2, 1.2, 16),
+      new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xb45309, emissiveIntensity: 0.45 })
+    );
+    peakPlatform.position.set(0, 15.2, -63);
+    worldGroup.add(peakPlatform);
+
+    portalMesh = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.5, 0),
+      new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 1.45, metalness: 0.4 })
+    );
+    portalMesh.position.set(0, 18.0, -63);
+    worldGroup.add(portalMesh);
   }
 
   state.playerX = 0;
@@ -2049,7 +2288,10 @@ function animate3D() {
     rightArm.rotation.x = 0;
   }
 
-  // Di chuyển 2D (X, Z) đến đúng vị trí trạm/công trình/luống hoa
+  const isSummitStage = state.activeStage === "secret";
+  const slopeY = isSummitStage ? Math.max(0, (-state.playerZ + 2) * 0.24) : 0;
+
+  // Di chuyển 2D (X, Z) đến đúng vị trí trạm/công trình/luống hoa/bậc núi
   if (state.isMoving) {
     const dx = state.targetX - state.playerX;
     const dz = state.targetZ - state.playerZ;
@@ -2060,7 +2302,6 @@ function animate3D() {
       const step = Math.min(dist, speed * dt);
       state.playerX += (dx / dist) * step;
       state.playerZ += (dz / dist) * step;
-      // Xoay mặt nhân vật theo hướng di chuyển
       playerGroup.rotation.y = Math.atan2(-dx, -dz);
 
       const prevSin = Math.sin((elapsed - dt) * 14);
@@ -2072,15 +2313,14 @@ function animate3D() {
       rightLeg.rotation.x = -currSin * 0.65;
       leftArm.rotation.x = -Math.sin(elapsed * 14) * 0.45;
       rightArm.rotation.x = Math.sin(elapsed * 14) * 0.35;
-      playerGroup.position.y = Math.abs(Math.sin(elapsed * 14)) * 0.18;
+      playerGroup.position.y = slopeY + Math.abs(Math.sin(elapsed * 14)) * 0.18;
     } else {
       state.playerX = state.targetX;
       state.playerZ = state.targetZ;
       state.isMoving = false;
       leftLeg.rotation.x = rightLeg.rotation.x = leftArm.rotation.x = 0;
-      playerGroup.position.y = 0;
+      playerGroup.position.y = slopeY;
 
-      // Ở Vòng 2 & 3, quay mặt nhân vật về phía công trình/đài phun nước trung tâm
       if (state.activeStage === 2 || state.activeStage === 3) {
         playerGroup.rotation.y = Math.atan2(state.playerX, state.playerZ + 18);
       } else {
@@ -2089,7 +2329,7 @@ function animate3D() {
       openCurrentQuestion();
     }
   } else {
-    playerGroup.position.y = Math.sin(elapsed * 3) * 0.06;
+    playerGroup.position.y = slopeY + Math.sin(elapsed * 3) * 0.06;
   }
 
   playerGroup.position.x = state.playerX;
@@ -2097,7 +2337,6 @@ function animate3D() {
 
   // Góc nhìn Camera linh hoạt theo từng vòng
   if (state.activeStage === 2 || state.activeStage === 3) {
-    // Vòng 2 (Xây lâu đài) & Vòng 3 (Trồng vườn hoa): Camera bao quát cả nhân vật và công trình trung tâm
     if (state.camMode === 0) {
       camera.position.lerp(new THREE.Vector3(state.playerX * 0.5, 7.8, state.playerZ + 12.5), 0.08);
       camera.lookAt(0, 2.5, -18);
@@ -2106,13 +2345,12 @@ function animate3D() {
       camera.lookAt(0, 2.0, -18);
     }
   } else {
-    // Vòng 1 & Sảnh chính
     if (state.camMode === 0) {
-      camera.position.set(0, 5.2, state.playerZ + 9.5);
-      camera.lookAt(0, 2.1, state.playerZ - 6);
+      camera.position.set(0, slopeY + 5.3, state.playerZ + 9.5);
+      camera.lookAt(0, slopeY + 2.2, state.playerZ - 6);
     } else {
-      camera.position.set(6.5, 9.5, state.playerZ + 12.5);
-      camera.lookAt(0, 2.0, state.playerZ - 8);
+      camera.position.set(6.5, slopeY + 9.5, state.playerZ + 12.5);
+      camera.lookAt(0, slopeY + 2.1, state.playerZ - 8);
     }
   }
 
@@ -2121,55 +2359,49 @@ function animate3D() {
 
 // ==================== 5. LOGIC LUỒNG CHƠI & UI ====================
 function renderHub() {
-  const container = document.getElementById("stage-cards-container");
-  container.innerHTML = "";
-
   STAGE_META.forEach(st => {
     const [r1, r2] = state.scores[st.id];
     const attemptsUsed = (r1 !== null ? 1 : 0) + (r2 !== null ? 1 : 0);
     const best = getBestScore(st.id);
 
-    if (attemptsUsed > 0) {
-      document.getElementById(`crys-${st.id}`).classList.add("unlocked");
+    const crysEl = document.getElementById(`crys-${st.id}`);
+    if (crysEl) crysEl.classList.toggle("unlocked", attemptsUsed > 0);
+
+    const boxEl = document.getElementById(`stage-box-${st.id}`);
+    if (boxEl) boxEl.className = `stage-box ${attemptsUsed < 2 ? "active-stage" : ""}`;
+
+    const attEl = document.getElementById(`stage-att-${st.id}`);
+    if (attEl) attEl.textContent = `Lượt: ${attemptsUsed}/2`;
+
+    const metaEl = document.getElementById(`stage-meta-${st.id}`);
+    if (metaEl) {
+      metaEl.innerHTML = `
+        <div>Lượt 1: <b>${r1 !== null ? r1 + " đ" : "—"}</b> • Lượt 2: <b>${r2 !== null ? r2 + " đ" : "—"}</b></div>
+        <div style="color:#fde047; margin-top:2px;">Cao nhất: <b>${best}/${st.maxScore} đ</b></div>
+      `;
     }
 
-    const box = document.createElement("div");
-    box.className = `stage-box ${attemptsUsed < 2 ? "active-stage" : ""}`;
-    box.innerHTML = `
-      <div>
-        <div class="stage-art">
-          ${STAGE_ARTWORKS[st.id]}
-          <span class="stage-art-badge" style="background:rgba(15,23,42,0.82); color:${st.color}; border:1px solid ${st.color};">${st.level}</span>
-          <span class="stage-art-badge" style="background:rgba(15,23,42,0.82); color:#f8fafc;">Lượt: ${attemptsUsed}/2</span>
-        </div>
-        <div class="stage-body">
-          <div>
-            <div style="font-weight:800; font-size:15px; color:#f8fafc; margin-bottom:2px;">${st.name}</div>
-            <div style="font-size:11.5px; color:#fde047; font-weight:700; margin-bottom:3px;">${st.taskLabel}</div>
-            <div style="font-size:11.5px; color:#94a3b8; margin-bottom:8px;">${st.lesson}</div>
-            <div style="font-size:12px; background:rgba(30,41,59,0.88); border:1px solid #334155; padding:7px 9px; border-radius:10px; color:#e2e8f0;">
-              <div>Lượt 1: <b>${r1 !== null ? r1 + " đ" : "—"}</b> • Lượt 2: <b>${r2 !== null ? r2 + " đ" : "—"}</b></div>
-              <div style="color:#fde047; margin-top:2px;">Cao nhất: <b>${best}/${st.maxScore} đ</b></div>
-            </div>
-          </div>
-          <button class="btn ${attemptsUsed >= 2 ? "btn-outline" : "btn-primary"}" style="width:100%; font-size:13px; margin-top:6px;"
-            ${attemptsUsed >= 2 ? "disabled" : ""} onclick="startStage(${st.id})">
-            ${attemptsUsed === 0 ? "▶️ Chơi Lượt 1" : attemptsUsed === 1 ? "🔄 Chơi Lượt 2 (Đề mới)" : "✅ Đã hết 2 lượt"}
-          </button>
-        </div>
-      </div>
-    `;
-    container.appendChild(box);
+    const btnEl = document.getElementById(`stage-btn-${st.id}`);
+    if (btnEl) {
+      btnEl.disabled = attemptsUsed >= 2;
+      btnEl.className = `btn ${attemptsUsed >= 2 ? "btn-outline" : "btn-primary"}`;
+      btnEl.textContent = attemptsUsed === 0 ? "▶️ Chơi Lượt 1" : attemptsUsed === 1 ? "🔄 Chơi Lượt 2 (Đề mới)" : "✅ Đã hết 2 lượt";
+    }
   });
 
   const allThreePlayed = state.scores[1][0] !== null && state.scores[2][0] !== null && state.scores[3][0] !== null;
   const secretBtn = document.getElementById("btn-secret-quest");
+  const secretBadge = document.getElementById("secret-score-badge");
+  if (secretBadge) secretBadge.textContent = `${state.secretBestScore || 0}/180 đ`;
   if (state.secretCompleted) {
     secretBtn.disabled = true;
-    secretBtn.textContent = "🏅 Đã hoàn thành";
+    secretBtn.textContent = "👑 Đã chinh phục Đỉnh Vinh Quang";
   } else if (allThreePlayed) {
     secretBtn.disabled = false;
-    secretBtn.textContent = "✨ Khám phá ngay";
+    secretBtn.textContent = "🏔️ Leo Đỉnh Vinh Quang";
+  } else {
+    secretBtn.disabled = true;
+    secretBtn.textContent = "🔒 Chưa mở khóa";
   }
 
   document.getElementById("hub-total-score").textContent = getOfficialTotal();
@@ -2191,7 +2423,7 @@ function onStudentFieldChange() {
   loadStudentProgress(n, c);
   document.getElementById("hud-player").textContent = `🧭 ${n} (${c})`;
   const tot = getOfficialTotal();
-  statusEl.innerHTML = `✅ Đã nhận diện: <b>${escapeHtml(n)} (${escapeHtml(c)})</b> • Tổng điểm hiện tại: <b>${tot}/350 điểm</b>`;
+  statusEl.innerHTML = `✅ Đã nhận diện: <b>${escapeHtml(n)} (${escapeHtml(c)})</b> • Tổng điểm hiện tại: <b>${tot}/530 điểm</b>`;
   renderHub();
 }
 
@@ -2303,6 +2535,10 @@ function startStage(stageId) {
 
 function startSecretQuest() {
   if (!validateAndSyncStudent()) return;
+  if (state.secretCompleted) {
+    alert("Em đã hoàn thành chặng leo Đỉnh Núi Vinh Quang rồi!");
+    return;
+  }
   state.activeStage = "secret";
   state.activeRunIndex = 0;
   state.questions = QUESTION_BANK.secret;
@@ -2313,28 +2549,43 @@ function startSecretQuest() {
   state.playerX = 0;
   state.playerZ = 0;
 
-  buildEnvironment("forest");
+  clearInterval(runTimerInterval);
+  document.getElementById("hud-run-timer").textContent = "⏱️ 00:00";
+  runTimerInterval = setInterval(() => {
+    if (state.activeStage === "secret" && !state.runFinalized) {
+      state.runElapsedSec++;
+      document.getElementById("hud-run-timer").textContent = `⏱️ ${formatDuration(state.runElapsedSec)}`;
+    }
+  }, 1000);
+
+  buildEnvironment("summit");
   document.getElementById("hub-overlay").style.display = "none";
-  document.getElementById("hud-stage").textContent = "✨ Cánh Cổng Tri Thức (Bí Mật)";
+  document.getElementById("hud-stage").textContent = "🏔️ ĐỈNH NÚI VINH QUANG (VÒNG QUÁN QUÂN)";
   document.getElementById("hud-bottom").style.display = "flex";
-  document.getElementById("task-hud").style.display = "none";
+  const taskHud = document.getElementById("task-hud");
+  taskHud.style.display = "block";
+  document.getElementById("task-hud-title").textContent = "🏔️ HÀNH TRÌNH LÊN ĐỈNH OLYMPIA SỐ THỰC";
+  document.getElementById("task-hud-pct").textContent = "0 / 3 chặng (60đ/câu)";
+  document.getElementById("task-hp-fill").style.width = "0%";
   updateBottomHud();
 
-  document.getElementById("story-icon").textContent = "🌌";
-  document.getElementById("story-title").textContent = "Nhiệm Vụ Bí Mật: Cánh Cổng Tri Thức";
-  document.getElementById("story-desc").textContent = "Chúc mừng con đã vượt qua cả ba vùng đất! Đây là 3 câu hỏi tổng hợp cuối chương II để giành danh hiệu Huyền Thoại Vương Quốc Số Thực.";
+  document.getElementById("story-icon").textContent = "🏔️👑";
+  document.getElementById("story-title").textContent = "ĐỈNH NÚI VINH QUANG • TÌM NHÀ QUÁN QUÂN";
+  document.getElementById("story-desc").textContent = "Chào mừng nhà leo núi xuất sắc đã vượt qua cả 3 vùng đất! Trước mặt em là 3 bậc thang vàng dẫn lên Đỉnh Núi Vinh Quang. Mỗi câu trả lời đúng được 60 ĐIỂM (gấp đôi vòng 3, tối đa 180 điểm) để chạm tay vào Vương Miện Quán Quân!";
   document.getElementById("story-overlay").style.display = "flex";
+  SoundFX.olympiaFanfare();
+  SoundFX.startBgm("olympia");
 }
 
 function dismissStory() {
   SoundFX.click();
-  SoundFX.startBgm();
+  SoundFX.startBgm(state.activeStage === "secret" ? "olympia" : "normal");
   document.getElementById("story-overlay").style.display = "none";
   moveToNextCheckpoint();
 }
 
 function moveToNextCheckpoint() {
-  const stageKey = state.activeStage === "secret" ? 1 : state.activeStage;
+  const stageKey = state.activeStage === "secret" ? "secret" : state.activeStage;
   const wpList = STAGE_WAYPOINTS[stageKey] || STAGE_WAYPOINTS[1];
   const wp = wpList[state.qIndex] || { x: 0, z: -(state.qIndex + 1) * 16 };
   state.targetX = wp.x;
@@ -2344,9 +2595,9 @@ function moveToNextCheckpoint() {
 
 function updateBottomHud() {
   const totalQ = state.questions.length;
-  document.getElementById("checkpoint-label").textContent = `Trạm ${state.qIndex}/${totalQ}`;
+  document.getElementById("checkpoint-label").textContent = state.activeStage === "secret" ? `Chặng ${state.qIndex}/${totalQ}` : `Trạm ${state.qIndex}/${totalQ}`;
   document.getElementById("stage-prog-fill").style.width = `${(state.qIndex / totalQ) * 100}%`;
-  document.getElementById("current-run-score").textContent = state.activeStage === "secret" ? "Nhiệm vụ danh dự" : `Lượt này: ${state.runScore} đ`;
+  document.getElementById("current-run-score").textContent = `Lượt này: ${state.runScore} đ`;
 }
 
 function openCurrentQuestion() {
@@ -2581,11 +2832,16 @@ function continueAdventure() {
   document.getElementById("q-feedback").innerHTML = "";
   document.getElementById("question-overlay").style.display = "none";
 
-  // Kích hoạt hiệu ứng 3D của vòng hiện tại (Xây thêm 1 phần nhà ở Vòng 2 / Nở thêm 1 khóm hoa ở Vòng 3)
+  // Kích hoạt hiệu ứng 3D của vòng hiện tại
   if (state.activeStage === 2 || state.activeStage === 3) {
     triggerStageActionEffect(state.qIndex);
     state.tasksCompletedCount++;
     updateTaskHud();
+  } else if (state.activeStage === "secret") {
+    SoundFX.climbStep();
+    const nextStepCount = state.qIndex + 1;
+    document.getElementById("task-hud-pct").textContent = `${nextStepCount} / 3 chặng`;
+    document.getElementById("task-hp-fill").style.width = `${(nextStepCount / 3) * 100}%`;
   }
 
   state.qIndex++;
@@ -2620,10 +2876,20 @@ async function finishCurrentRun() {
   document.getElementById("question-overlay").style.display = "none";
 
   if (state.activeStage === "secret") {
+    state.runFinalized = true;
     state.secretCompleted = true;
-    state.coins += 100;
+    if (state.runScore > (state.secretBestScore || 0) || state.secretBestTimeSec === 0) {
+      state.secretBestScore = state.runScore;
+      state.secretBestTimeSec = state.runElapsedSec;
+    }
+    state.coins += 150;
     saveStudentProgress();
-    showToast("🏅 Hoàn thành Cánh Cổng Tri Thức! +100 Xu!");
+    SoundFX.olympiaFanfare();
+    if (typeof confetti === "function") {
+      confetti({ particleCount: 160, spread: 95, origin: { y: 0.55 } });
+    }
+    showToast(`👑 Chạm Đỉnh Vinh Quang! +${state.runScore} điểm & +150 Xu!`);
+    syncOverallResultToServer();
   } else if (state.activeStage) {
     state.runFinalized = true;
     try {
@@ -2668,6 +2934,14 @@ function openFinalReport() {
       </tr>
     `;
   });
+  tbody.innerHTML += `
+    <tr style="background:rgba(245,158,11,0.14);">
+      <td style="text-align:left; font-weight:800; color:#fde047;">🏔️ Đỉnh Núi Vinh Quang (Quán Quân)</td>
+      <td>${state.secretCompleted ? (state.secretBestScore + " / 180") : "Chưa thi"}</td>
+      <td>—</td>
+      <td style="color:#fde047; font-weight:800;">${state.secretBestScore || 0} / 180 điểm</td>
+    </tr>
+  `;
 
   const total = getOfficialTotal();
   document.getElementById("report-grand-total").textContent = total;
@@ -2703,8 +2977,7 @@ window.addEventListener("beforeunload", (e) => {
   }
 });
 
-flushUnfinishedBackupIfAny();
-init3D();
+renderHub();
 try {
   const savedPlayer = JSON.parse(localStorage.getItem(PLAYER_KEY) || "null");
   if (savedPlayer && savedPlayer.name) {
@@ -2713,7 +2986,8 @@ try {
     onStudentFieldChange();
   }
 } catch (e) {}
-renderHub();
+flushUnfinishedBackupIfAny();
+init3D();
 </script>
 </body>
 </html>
