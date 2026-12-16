@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuộc Phiêu Lưu Giải Mã Vương Quốc Số Thực - Toán 7 (3D Fantasy Edition)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- MathJax v3 cho công thức Toán học chuẩn LaTeX -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    svg: {
+      fontCache: 'global',
+      scale: 1.06
+    },
+    options: {
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+    }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; }
+  body { overflow: hidden; background: #070b19; color: #f8fafc; user-select: none; }
+  input { user-select: text; }
+  #game-container { position: fixed; inset: 0; z-index: 1; }
+
+  .fantasy-title { font-family: 'Cinzel', serif; letter-spacing: 0.5px; }
+
+  /* Căn chỉnh MathJax nằm cùng dòng tự nhiên với văn bản */
+  mjx-container,
+  mjx-container[jax="SVG"] {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    font-size: 105% !important;
+    line-height: normal !important;
+    margin: 0 2px !important;
+  }
+  mjx-container svg,
+  mjx-container[jax="SVG"] > svg {
+    display: inline-block !important;
+    vertical-align: middle !important;
+  }
+
+  /* HUD Top */
+  #hud-top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 20px; background: linear-gradient(180deg, rgba(7,11,25,0.9) 0%, rgba(7,11,25,0) 100%);
+    pointer-events: none; flex-wrap: wrap; gap: 8px;
+  }
+  .hud-group { display: flex; gap: 8px; align-items: center; pointer-events: auto; flex-wrap: wrap; }
+  .badge-pill {
+    background: linear-gradient(135deg, rgba(22, 33, 62, 0.88), rgba(15, 23, 42, 0.94));
+    border: 1.5px solid rgba(251, 191, 36, 0.45);
+    backdrop-filter: blur(10px); padding: 6px 14px; border-radius: 999px;
+    font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 7px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    color: #f1f5f9;
+  }
+  .crystal-slot { opacity: 0.3; filter: grayscale(1); transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); font-size: 17px; }
+  .crystal-slot.unlocked { opacity: 1; filter: grayscale(0); transform: scale(1.25); text-shadow: 0 0 14px #38bdf8, 0 0 24px #fbbf24; }
+
+  /* Stage Task Progress Banner (Xây Lâu Đài / Trồng Vườn Hoa) */
+  #task-hud {
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 10;
+    width: min(500px, 92vw); background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(30, 27, 75, 0.94));
+    border: 2px solid #fbbf24; border-radius: 16px; padding: 9px 16px; display: none;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+  }
+  .task-header { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #fde047; margin-bottom: 5px; }
+  .hp-track { width: 100%; height: 12px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid #475569; }
+  .hp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24); transition: width 0.5s ease; }
+
+  /* Action Status Banner when Hero performs task */
+  #action-toast-center {
+    position: fixed; top: 135px; left: 50%; transform: translateX(-50%); z-index: 11;
+    background: rgba(15, 23, 42, 0.86); border: 1.5px solid #38bdf8; color: #e0f2fe;
+    padding: 8px 20px; border-radius: 999px; font-weight: 700; font-size: 14px;
+    backdrop-filter: blur(8px); display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+
+  /* Bottom Progress */
+  #hud-bottom {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 27, 75, 0.9));
+    border: 1.5px solid rgba(129, 140, 248, 0.45); backdrop-filter: blur(12px);
+    padding: 9px 18px; border-radius: 999px; display: flex; align-items: center; gap: 12px;
+    width: min(680px, 95vw); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  }
+  .prog-track { flex: 1; height: 10px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid #334155; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6, #fbbf24); transition: width 0.5s ease; }
+
+  /* Modals & Overlays */
+  .overlay {
+    position: fixed; inset: 0; z-index: 20; background: radial-gradient(circle at center, rgba(15, 23, 42, 0.72), rgba(5, 8, 18, 0.88));
+    backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); color: #0f172a; border-radius: 26px; padding: 24px 28px;
+    width: min(760px, 96vw); max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(251, 191, 36, 0.4);
+    border: 3px solid #cbd5e1; animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.93) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+  .dark-card {
+    background: linear-gradient(165deg, rgba(22, 30, 58, 0.96) 0%, rgba(11, 16, 33, 0.98) 100%);
+    color: #f8fafc; border: 2px solid rgba(251, 191, 36, 0.45);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(99, 102, 241, 0.25);
+  }
+  h1 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+  h2 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+  p { line-height: 1.55; margin-bottom: 10px; }
+
+  .btn {
+    border: none; border-radius: 14px; padding: 10px 16px; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(135deg, #3b82f6, #6366f1); color: #fff; box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4); border: 1px solid rgba(255,255,255,0.2); }
+  .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35); }
+  .btn-warning { background: linear-gradient(135deg, #d97706, #fbbf24); color: #0f172a; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35); }
+  .btn-outline { background: rgba(255,255,255,0.06); border: 1.5px solid #475569; color: #e2e8f0; }
+
+  /* Stage Cards */
+  .stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 13px; margin: 14px 0; }
+  .stage-box {
+    background: rgba(15, 23, 42, 0.88); border: 2px solid #334155; border-radius: 18px; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s, border-color 0.25s;
+  }
+  .stage-box:hover { transform: translateY(-4px); }
+  .stage-box.active-stage { border-color: #fbbf24; box-shadow: 0 8px 25px rgba(251, 191, 36, 0.2); }
+  .stage-art {
+    height: 98px; width: 100%; position: relative; display: flex; align-items: flex-end; justify-content: space-between;
+    padding: 9px 11px; overflow: hidden;
+  }
+  .stage-art svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .stage-art-badge { position: relative; z-index: 1; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; backdrop-filter: blur(4px); }
+  .stage-body { padding: 13px; display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: space-between; }
+
+  /* Scene Banner inside Question Modal */
+  .scene-banner {
+    width: 100%; height: 82px; border-radius: 16px; margin-bottom: 12px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
+    border: 2px solid rgba(251, 191, 36, 0.5); box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+  }
+  .scene-banner svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .scene-banner-content { position: relative; z-index: 1; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
+
+  /* Question UI */
+  .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+  .q-text { font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 14px; line-height: 1.55; }
+
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 540px) { .options-grid { grid-template-columns: 1fr; } }
+  .opt-btn {
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px 14px;
+    text-align: left; font-size: 15.5px; font-weight: 700; color: #1e293b; cursor: pointer;
+    transition: all 0.15s; display: flex; align-items: center; gap: 10px;
+  }
+  .opt-btn:hover { border-color: #6366f1; background: #eef2ff; }
+  .opt-btn.selected { border-color: #4f46e5; background: #e0e7ff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18); }
+
+  /* True/False Rows */
+  .tf-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 9px 14px; margin-bottom: 8px;
+  }
+  .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .tf-choice {
+    padding: 6px 13px; border-radius: 8px; border: 1.5px solid #94a3b8; background: #fff;
+    font-weight: 700; cursor: pointer; font-size: 13px; transition: all 0.15s;
+  }
+  .tf-choice.active-true { background: #10b981; border-color: #059669; color: #fff; }
+  .tf-choice.active-false { background: #ef4444; border-color: #dc2626; color: #fff; }
+
+  /* Short Answer & Drag/Order */
+  .short-input {
+    width: 100%; padding: 12px 16px; font-size: 17px; font-weight: 700;
+    border: 2px solid #94a3b8; border-radius: 14px; outline: none; margin-bottom: 10px;
+  }
+  .short-input:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
+
+  .sort-pool, .sort-slots {
+    display: flex; flex-wrap: wrap; gap: 10px; min-height: 52px; padding: 10px 12px;
+    border-radius: 14px; background: #f1f5f9; border: 2px dashed #94a3b8; margin-bottom: 10px; align-items: center;
+  }
+  .sort-chip {
+    background: linear-gradient(135deg, #3b82f6, #6366f1); color: #fff; padding: 8px 15px; border-radius: 10px;
+    font-weight: 700; font-size: 15.5px; cursor: pointer; box-shadow: 0 3px 8px rgba(79, 70, 229, 0.3);
+  }
+  .sort-slots .sort-chip { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #fbbf24; }
+
+  /* Hint & Feedback */
+  .hint-box {
+    background: #fef3c7; border-left: 4px solid #f59e0b; color: #92400e;
+    padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600; margin-bottom: 12px; display: none;
+  }
+  .feedback-banner { padding: 12px 15px; border-radius: 12px; font-weight: 700; font-size: 14px; margin-top: 12px; display: none; }
+  .fb-ok { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+  .fb-err { background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; }
+
+  /* Toast Notification */
+  #toast {
+    position: fixed; top: 76px; right: 20px; z-index: 30;
+    background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+    padding: 11px 17px; border-radius: 14px; font-weight: 700; font-size: 13.5px;
+    border: 1.5px solid #fef08a; box-shadow: 0 10px 25px rgba(245, 158, 11, 0.5);
+    transform: translateX(150%); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #toast.show { transform: translateX(0); }
+
+  /* Table & Badges */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #334155; padding: 9px 10px; text-align: center; }
+  th { background: #0f172a; color: #fbbf24; }
+  .badge-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .earned-badge { background: linear-gradient(135deg, #312e81, #4c1d95); border: 1px solid #fbbf24; color: #fef08a; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div id="game-container"></div>
+
+<!-- HUD Top -->
+<div id="hud-top">
+  <div class="hud-group">
+    <div class="badge-pill" id="hud-player">🧭 Nhà Thám Hiểm</div>
+    <div class="badge-pill" id="hud-stage">🏰 Sảnh Đảo Bay Số Thực</div>
+  </div>
+  <div class="hud-group">
+    <div class="badge-pill" title="Ba Viên Pha Lê Quyền Năng">
+      <span class="crystal-slot" id="crys-1">💎</span>
+      <span class="crystal-slot" id="crys-2">🏰</span>
+      <span class="crystal-slot" id="crys-3">🌺</span>
+    </div>
+    <div class="badge-pill" id="hud-shield">🛡️ Khiên gợi ý: <span id="shield-count">2</span></div>
+    <div class="badge-pill" id="hud-coins">🪙 <span id="coin-count">0</span></div>
+    <div class="badge-pill" style="border-color:#fbbf24; color:#fde047;">🏆 <span id="total-official-score">0</span>/350 đ</div>
+    <button id="sound-toggle-btn" onclick="toggleSound()" class="badge-pill" style="cursor:pointer; border-color:#38bdf8; color:#38bdf8;" title="Bật/Tắt âm thanh & nhạc nền">🔊 Âm thanh</button>
+  </div>
+</div>
+
+<!-- Stage Task Progress HUD (Vòng 2 Xây Nhà / Vòng 3 Trồng Vườn Hoa) -->
+<div id="task-hud">
+  <div class="task-header">
+    <span id="task-hud-title">🏗️ TIẾN ĐỘ XÂY DỰNG LÂU ĐÀI SỐ VÔ TỈ</span>
+    <span id="task-hud-pct">0 / 6 phần</span>
+  </div>
+  <div class="hp-track"><div class="hp-fill" id="task-hp-fill"></div></div>
+</div>
+
+<!-- Center Action Toast -->
+<div id="action-toast-center">🔨 Đang đặt viên đá nền móng...</div>
+
+<!-- HUD Bottom -->
+<div id="hud-bottom" style="display:none;">
+  <span style="font-size:13px; font-weight:700; white-space:nowrap; color:#fde047;" id="checkpoint-label">Trạm 0/6</span>
+  <div class="prog-track"><div class="prog-fill" id="stage-prog-fill"></div></div>
+  <span style="font-size:13px; font-weight:700; color:#34d399; font-family:monospace; white-space:nowrap;" id="hud-run-timer">⏱️ 00:00</span>
+  <span style="font-size:13px; font-weight:700; color:#38bdf8; white-space:nowrap;" id="current-run-score">Lượt này: 0 đ</span>
+  <button class="btn btn-outline" style="padding:4px 10px; font-size:12px; border-radius:999px;" onclick="toggleCameraAngle()" title="Đổi góc nhìn 3D">🎥 Góc nhìn</button>
+  <button class="btn btn-outline" style="padding:4px 10px; font-size:12px; border-radius:999px; border-color:#f43f5e; color:#fda4af;" onclick="exitStageEarly()">🚪 Về Sảnh</button>
+</div>
+
+<!-- Toast -->
+<div id="toast">🎁 Rương Kho Báu! +50 Xu & +1 Khiên!</div>
+
+<!-- START / HUB OVERLAY -->
+<div class="overlay" id="hub-overlay">
+  <div class="card dark-card">
+    <div style="position:relative; border-radius:18px; overflow:hidden; margin-bottom:14px; border:1.5px solid rgba(251,191,36,0.4); height:128px; display:flex; align-items:center; padding:16px 20px;">
+      <svg viewBox="0 0 800 180" preserveAspectRatio="xMidYMid slice" style="position:absolute; inset:0; width:100%; height:100%; z-index:0;">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e1b4b"/>
+            <stop offset="50%" stop-color="#311042"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <radialGradient id="glowCenter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="180" fill="url(#skyGrad)"/>
+        <circle cx="620" cy="90" r="110" fill="url(#glowCenter)"/>
+        <path d="M 120 140 Q 400 40 680 130" stroke="#a855f7" stroke-width="4" fill="none" opacity="0.5" stroke-dasharray="8 6"/>
+        <polygon points="580,120 620,40 660,120 620,155" fill="#38bdf8" opacity="0.85"/>
+        <polygon points="620,40 660,120 620,110" fill="#818cf8" opacity="0.9"/>
+        <polygon points="700,85 720,45 740,85 720,105" fill="#fbbf24" opacity="0.8"/>
+        <text x="510" y="55" fill="#e0e7ff" opacity="0.35" font-size="18" font-family="serif">√2 ≈ 1,414...   ℝ = ℚ ∪ 𝕀   0,(3) = 1/3</text>
+      </svg>
+      <div style="position:relative; z-index:1; max-width:560px;">
+        <span style="background:rgba(251,191,36,0.2); border:1px solid #fbbf24; color:#fde047; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700;">TOÁN 7 • CHƯƠNG II: SỐ THỰC (KNTT)</span>
+        <h1 class="fantasy-title" style="color:#ffffff; margin-top:6px; text-shadow:0 2px 12px rgba(0,0,0,0.8);">VƯƠNG QUỐC SỐ THỰC 3D</h1>
+        <p style="color:#e2e8f0; font-size:13px; margin:0;">3 vùng đất – 3 nhiệm vụ độc đáo: <b>Vượt Suối Cầu Vồng</b> • <b>Xây Lâu Đài Sa Mạc</b> • <b>Gieo Trồng Vườn Hoa Pha Lê</b>!</p>
+      </div>
+    </div>
+
+    <!-- Top Nav Links -->
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+      <a href="../index.html" onclick="handleSafeExitBeforeNavigate()" class="btn btn-outline" style="padding:7px 14px; font-size:13px; text-decoration:none;">🏠 Về Trang Chủ</a>
+      <button type="button" class="btn btn-warning" style="padding:7px 14px; font-size:13px;" onclick="openLeaderboardModal()">🏆 Thành Tích &amp; Bảng Xếp Hạng</button>
+    </div>
+
+    <!-- Player Info & Avatar Selector -->
+    <div style="display:flex; gap:10px; margin-bottom:8px; flex-wrap:wrap; align-items:center;">
+      <input type="text" id="student-name" oninput="onStudentFieldChange()" placeholder="Nhập họ tên Nhà Thám Hiểm *" style="flex:1; min-width:170px; padding:10px 14px; border-radius:12px; border:1.5px solid #475569; background:#0f172a; color:#fff; font-weight:700;">
+      <input type="text" id="student-class" oninput="onStudentFieldChange()" placeholder="Lớp (7A1) *" style="width:115px; padding:10px 14px; border-radius:12px; border:1.5px solid #475569; background:#0f172a; color:#fff; font-weight:700;">
+      <select id="avatar-style" onchange="updateAvatarOutfit()" style="padding:10px 12px; border-radius:12px; border:1.5px solid #fbbf24; background:#1e1b4b; color:#fde047; font-weight:700; cursor:pointer;">
+        <option value="explorer">🎒 Nhà Thám Hiểm Áo Chàm</option>
+        <option value="mage">🧙 Pháp Sư Số Học Áo Tím</option>
+        <option value="ranger">🌿 Cung Thủ Rừng Xanh</option>
+      </select>
+    </div>
+    <div id="hub-login-status" style="font-size:12.5px; color:#fde047; background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.35); border-radius:10px; padding:7px 12px; margin-bottom:10px; font-weight:600;">
+      ⚠️ Nhập đầy đủ <b>Họ tên</b> và <b>Lớp</b> trước khi bắt đầu. Mỗi màn tối đa <b>2 lượt chơi</b> (tự động lưu điểm &amp; thời gian thực tế nếu thoát giữa chừng).
+    </div>
+
+    <div class="stage-grid" id="stage-cards-container"></div>
+
+    <!-- Secret Bonus Zone -->
+    <div id="secret-zone-box" style="background:linear-gradient(135deg, rgba(49,46,129,0.9), rgba(88,28,135,0.85)); border:1.5px solid #c084fc; border-radius:16px; padding:12px 15px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+      <div>
+        <div style="font-weight:800; color:#f3e8ff; font-size:14px;">✨ Khu Vực Bí Mật: Cánh Cổng Tri Thức (Thử Thách Cuối Chương)</div>
+        <div style="font-size:12px; color:#d8b4fe;">3 câu hỏi tổng hợp giành Huy Hiệu Danh Dự &amp; Xu thưởng (Mở khóa sau khi vượt qua cả 3 màn).</div>
+      </div>
+      <button class="btn btn-warning" id="btn-secret-quest" disabled onclick="startSecretQuest()">🔒 Chưa mở khóa</button>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="font-size:14px; color:#cbd5e1;">
+        Tổng điểm chính thức: <b style="color:#fde047; font-size:20px;" id="hub-total-score">0</b> / 350 điểm
+      </div>
+      <button class="btn btn-success" onclick="openFinalReport()">📜 Bảng Vàng Thành Tích</button>
+    </div>
+  </div>
+</div>
+
+<!-- STORY / NARRATIVE POPUP -->
+<div class="overlay" id="story-overlay" style="display:none;">
+  <div class="card dark-card" style="text-align:center; max-width:530px;">
+    <div id="story-icon" style="font-size:54px; margin-bottom:8px;">🦉</div>
+    <h2 class="fantasy-title" id="story-title" style="color:#fde047;">Rừng Thời Gian</h2>
+    <p id="story-desc" style="color:#e2e8f0; font-size:15px;"></p>
+    <button class="btn btn-warning" style="width:100%; font-size:16px;" onclick="dismissStory()">🚀 Bắt Đầu Nhiệm Vụ</button>
+  </div>
+</div>
+
+<!-- QUESTION MODAL -->
+<div class="overlay" id="question-overlay" style="display:none;">
+  <div class="card">
+    <div class="scene-banner" id="q-scene-banner"></div>
+
+    <div class="q-meta">
+      <span style="background:#e0e7ff; color:#3730a3; padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:800;" id="q-type-badge">Trắc nghiệm</span>
+      <button class="btn btn-warning" style="padding:6px 13px; font-size:12.5px; border-radius:999px;" id="btn-use-shield" onclick="useShieldHint()">🛡️ Dùng Khiên Gợi Ý</button>
+    </div>
+
+    <div class="hint-box" id="q-hint-box"></div>
+    <div class="q-text" id="q-prompt">Nội dung câu hỏi...</div>
+    <div id="q-interaction-area"></div>
+
+    <div class="feedback-banner" id="q-feedback"></div>
+
+    <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:10px;">
+      <button class="btn btn-primary" id="btn-submit-answer" onclick="submitAnswer()">✅ Xác Nhận Đáp Án</button>
+      <button class="btn btn-success" id="btn-continue-adventure" style="display:none;" onclick="continueAdventure()">🏃 Tiếp Tục Nhiệm Vụ</button>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL REPORT MODAL -->
+<div class="overlay" id="report-overlay" style="display:none;">
+  <div class="card dark-card">
+    <div style="text-align:center; margin-bottom:12px;">
+      <div style="font-size:42px;">🏆💎🏰🌺</div>
+      <h1 class="fantasy-title" style="color:#fbbf24;">BẢNG VÀNG GIẢI CỨU VƯƠNG QUỐC SỐ THỰC</h1>
+      <p id="report-student-info" style="color:#cbd5e1; font-weight:700;"></p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Vùng Đất / Nhiệm Vụ</th>
+          <th>Lượt 1</th>
+          <th>Lượt 2</th>
+          <th>Điểm Chính Thức (Cao nhất)</th>
+        </tr>
+      </thead>
+      <tbody id="report-table-body"></tbody>
+    </table>
+
+    <div style="background:rgba(15,23,42,0.85); border:1px solid #475569; padding:12px; border-radius:14px; margin-bottom:14px;">
+      <div style="font-weight:700; color:#fde047; margin-bottom:6px;">🎖️ Huy Hiệu Danh Dự Đạt Được:</div>
+      <div class="badge-list" id="report-badges"></div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="font-size:18px; font-weight:800;">
+        TỔNG ĐIỂM: <span style="color:#34d399; font-size:24px;" id="report-grand-total">0</span> / 350 điểm
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="closeFinalReport()">⬅️ Quay lại Sảnh</button>
+        <button class="btn btn-primary" onclick="closeFinalReport(); openLeaderboardModal();">🏆 Bảng Xếp Hạng Trực Tuyến</button>
+        <button class="btn btn-warning" onclick="window.print()">🖨️ In Phiếu Thành Tích</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ONLINE LEADERBOARD MODAL -->
+<div class="overlay" id="leaderboard-overlay" style="display:none; z-index:25;">
+  <div class="card dark-card" style="width:min(820px, 96vw);">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <div>
+        <h2 class="fantasy-title" id="lb-main-title" style="color:#fbbf24; margin-bottom:2px;">🏅 THÀNH TÍCH &amp; THỨ HẠNG CỦA EM • TOÁN 7</h2>
+        <div id="lb-status-text" style="font-size:13px; color:#93c5fd; font-weight:700;">Chế độ bảo mật: Chỉ hiển thị kết quả cá nhân</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="admin-toggle-btn" class="btn btn-warning" style="padding:7px 13px; font-size:13px;" onclick="toggleAdminAuth()">🔐 Giáo viên (Admin)</button>
+        <button class="btn btn-primary" style="padding:7px 13px; font-size:13px;" onclick="refreshLeaderboard()">🔄 Làm mới</button>
+        <button class="btn btn-outline" style="padding:7px 13px; font-size:13px;" onclick="closeLeaderboardModal()">✕ Đóng</button>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto; max-height:360px; overflow-y:auto; border:1.5px solid #334155; border-radius:14px;">
+      <table style="margin:0;">
+        <thead>
+          <tr>
+            <th>Hạng</th>
+            <th style="text-align:left;">Họ và tên</th>
+            <th>Lớp</th>
+            <th>Tổng điểm</th>
+            <th>Chi tiết 3 màn</th>
+            <th>Tổng thời gian</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="overlay" id="admin-login-overlay" style="display:none; z-index:35;">
+  <div class="card dark-card" style="max-width:400px; text-align:center;">
+    <div style="font-size:42px; margin-bottom:6px;">🔐</div>
+    <h2 class="fantasy-title" style="color:#fbbf24;">Đăng Nhập Giáo Viên</h2>
+    <p style="font-size:13px; color:#cbd5e1;">Nhập tài khoản Admin để xem toàn bộ Bảng xếp hạng</p>
+    <input type="text" id="admin-user-inp" placeholder="Tên đăng nhập (admin)" style="width:100%; padding:10px 14px; border-radius:12px; border:1.5px solid #475569; background:#0f172a; color:#fff; font-weight:700; margin-bottom:10px;">
+    <input type="password" id="admin-pass-inp" placeholder="Mật khẩu" onkeydown="if(event.key==='Enter') submitAdminLogin()" style="width:100%; padding:10px 14px; border-radius:12px; border:1.5px solid #475569; background:#0f172a; color:#fff; font-weight:700; margin-bottom:10px;">
+    <div id="admin-err-text" style="display:none; color:#fb7185; font-size:13px; font-weight:700; margin-bottom:10px;">❌ Sai tên đăng nhập hoặc mật khẩu!</div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-outline" style="flex:1;" onclick="closeAdminLoginModal()">Hủy</button>
+      <button class="btn btn-warning" style="flex:1;" onclick="submitAdminLogin()">Mở Khóa BXH</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== 0. HỆ THỐNG ÂM THANH & NHẠC NỀN PHIÊU LƯU (WEB AUDIO API) ====================
+const SoundFX = {
+  ctx: null,
+  enabled: true,
+  bgmTimer: null,
+  bgmStep: 0,
+  isBgmPlaying: false,
+
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
+  },
+
+  tone(freq, type = "sine", dur = 0.14, vol = 0.12, delay = 0, slideTo = null) {
+    if (!this.enabled) return;
+    this.init();
+    if (!this.ctx) return;
+    try {
+      const now = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+      }
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    } catch (e) {}
+  },
+
+  click() {
+    this.tone(580, "sine", 0.065, 0.08);
+  },
+
+  select() {
+    this.tone(660, "triangle", 0.075, 0.09);
+  },
+
+  footstep() {
+    this.tone(150, "triangle", 0.055, 0.035, 0, 95);
+  },
+
+  shield() {
+    this.tone(523.25, "sine", 0.12, 0.11, 0);
+    this.tone(783.99, "sine", 0.16, 0.11, 0.07);
+    this.tone(1046.5, "triangle", 0.24, 0.12, 0.14);
+  },
+
+  correct() {
+    this.tone(523.25, "triangle", 0.14, 0.14, 0);
+    this.tone(659.25, "triangle", 0.14, 0.14, 0.08);
+    this.tone(783.99, "triangle", 0.18, 0.15, 0.16);
+    this.tone(1046.5, "sine", 0.3, 0.16, 0.24);
+  },
+
+  partial() {
+    this.tone(523.25, "triangle", 0.14, 0.12, 0);
+    this.tone(659.25, "triangle", 0.22, 0.13, 0.1);
+  },
+
+  wrong() {
+    this.tone(210, "sawtooth", 0.18, 0.1, 0, 175);
+    this.tone(165, "sawtooth", 0.28, 0.11, 0.13, 130);
+  },
+
+  treasure() {
+    const notes = [659.25, 783.99, 987.77, 1318.51];
+    notes.forEach((f, i) => this.tone(f, "sine", 0.18, 0.13, i * 0.065));
+  },
+
+  buildHammer() {
+    // Tiếng gõ búa dựng nhà & phép thuật nâng khối đá ở Vòng 2
+    this.tone(220, "square", 0.09, 0.08, 0, 140);
+    this.tone(280, "square", 0.09, 0.08, 0.14, 180);
+    this.tone(587.33, "triangle", 0.22, 0.12, 0.28);
+    this.tone(880, "sine", 0.32, 0.13, 0.38);
+  },
+
+  bloomMagic() {
+    // Tiếng nước tưới & chuông pha lê nở hoa ở Vòng 3
+    const harp = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+    harp.forEach((f, i) => this.tone(f, "sine", 0.25, 0.095, i * 0.055));
+  },
+
+  stageStart() {
+    const fanfare = [392.0, 523.25, 659.25, 783.99];
+    fanfare.forEach((f, i) => this.tone(f, "triangle", 0.22, 0.13, i * 0.09));
+  },
+
+  victory() {
+    const melody = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+    melody.forEach((f, i) => this.tone(f, "triangle", 0.26, 0.15, i * 0.11));
+  },
+
+  startBgm() {
+    if (!this.enabled || this.isBgmPlaying) return;
+    this.init();
+    this.isBgmPlaying = true;
+    // Giai điệu đàn harp phiêu lưu êm dịu (Pentatonic C major / A minor)
+    const pattern = [
+      261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
+      220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63,
+      174.61, 220.00, 261.63, 349.23, 392.00, 349.23, 261.63, 220.00,
+      196.00, 246.94, 293.66, 392.00, 440.00, 392.00, 293.66, 246.94
+    ];
+    this.bgmTimer = setInterval(() => {
+      if (!this.enabled || !this.isBgmPlaying) return;
+      const freq = pattern[this.bgmStep % pattern.length];
+      this.tone(freq, "sine", 0.36, 0.026, 0);
+      this.bgmStep++;
+    }, 380);
+  },
+
+  stopBgm() {
+    this.isBgmPlaying = false;
+    if (this.bgmTimer) {
+      clearInterval(this.bgmTimer);
+      this.bgmTimer = null;
+    }
+  }
+};
+
+function toggleSound() {
+  SoundFX.enabled = !SoundFX.enabled;
+  const btn = document.getElementById("sound-toggle-btn");
+  if (SoundFX.enabled) {
+    btn.textContent = "🔊 Âm thanh";
+    btn.style.borderColor = "#38bdf8";
+    btn.style.color = "#38bdf8";
+    SoundFX.click();
+    if (state.activeStage) SoundFX.startBgm();
+  } else {
+    btn.textContent = "🔇 Tắt tiếng";
+    btn.style.borderColor = "#64748b";
+    btn.style.color = "#94a3b8";
+    SoundFX.stopBgm();
+  }
+}
+
+// ==================== 1. NGÂN HÀNG CÂU HỎI CHUẨN LATEX ($...$) TOÁN 7 KNTT ====================
+const QUESTION_BANK = {
+  1: { // Màn 1: Rừng Thời Gian (Vượt suối cầu vồng - Bài 5: Số thập phân vô hạn tuần hoàn)
+    run1: [
+      {
+        scene: "Trạm 1 – Cổng Rừng Thời Gian", type: "mcq", points: 15,
+        prompt: "Trong các số thập phân sau, số nào là số thập phân vô hạn tuần hoàn?",
+        options: ["$0,25$", "$0,333\\dots$", "$1,125$", "$2,75$"], answer: 1,
+        hint: "Số thập phân vô hạn tuần hoàn có phần thập phân kéo dài mãi và lặp lại theo một chu kì nhất định.",
+        explain: "$0,333\\dots = 0,(3)$ có chữ số $3$ lặp lại vô hạn lần nên là số thập phân vô hạn tuần hoàn."
+      },
+      {
+        scene: "Trạm 2 – Cây Cầu Đá Phát Sáng", type: "mcq", points: 15,
+        prompt: "Số thập phân vô hạn tuần hoàn $0,272727\\dots$ có chu kì là:",
+        options: ["$2$", "$7$", "$27$", "$272$"], answer: 2,
+        hint: "Hãy quan sát nhóm chữ số ngắn nhất lặp đi lặp lại ngay sau dấu phẩy.",
+        explain: "Nhóm chữ số $27$ lặp lại mãi sau dấu phẩy nên chu kì là $27$, viết gọn là $0,(27)$."
+      },
+      {
+        scene: "Trạm 3 – Dòng Suối Cầu Vồng", type: "mcq", points: 15,
+        prompt: "Phân số nào sau đây viết được dưới dạng số thập phân vô hạn tuần hoàn?",
+        options: ["$\\dfrac{3}{4}$", "$\\dfrac{7}{20}$", "$\\dfrac{5}{18}$", "$\\dfrac{9}{8}$"], answer: 2,
+        hint: "Một phân số tối giản với mẫu dương có mẫu chứa ước nguyên tố khác $2$ và $5$ thì viết được dưới dạng số thập phân vô hạn tuần hoàn.",
+        explain: "Mẫu số $18 = 2 \\cdot 3^2$ có ước nguyên tố $3$ (khác $2$ và $5$) nên $\\dfrac{5}{18} = 0,2(7)$ là số thập phân vô hạn tuần hoàn."
+      },
+      {
+        scene: "Trạm 4 – Cánh Cửa Vòng Lặp", type: "tf", points: 20,
+        prompt: "Xét tính Đúng / Sai của các khẳng định sau về số thập phân:",
+        statements: [
+          { text: "a) Số $0,2777\\dots$ được viết gọn là $0,2(7)$.", correct: true },
+          { text: "b) Mọi số hữu tỉ đều viết được dưới dạng số thập phân hữu hạn.", correct: false },
+          { text: "c) Phân số $\\dfrac{21}{56}$ viết được dưới dạng số thập phân hữu hạn.", correct: true },
+          { text: "d) Làm tròn số $46,333\\dots$ với độ chính xác $0,5$ ta được $46$.", correct: true }
+        ],
+        hint: "Lưu ý rút gọn phân số $\\dfrac{21}{56} = \\dfrac{3}{8}$ trước khi xét mẫu; độ chính xác $0,5$ ứng với làm tròn đến hàng đơn vị.",
+        explain: "a) Đúng; b) Sai (có thể là vô hạn tuần hoàn); c) Đúng vì $\\dfrac{21}{56} = \\dfrac{3}{8}$; d) Đúng."
+      },
+      {
+        scene: "Trạm 5 – Cổ Thụ Ký Hiệu Cổ", type: "tf", points: 20,
+        prompt: "Đánh giá các nhận định sau về làm tròn và viết gọn số thập phân:",
+        statements: [
+          { text: "a) Chu kì của số $-1,545454\\dots$ là $54$.", correct: true },
+          { text: "b) Số $0,1010010001\\dots$ (tăng dần số chữ số $0$) là số thập phân vô hạn tuần hoàn.", correct: false },
+          { text: "c) Làm tròn số $3,14159$ với độ chính xác $0,005$ ta được $3,14$.", correct: true },
+          { text: "d) Phân số $\\dfrac{1}{9}$ có dạng thập phân là $0,(1)$.", correct: true }
+        ],
+        hint: "Độ chính xác $0,005$ tương ứng với làm tròn đến hàng phần trăm.",
+        explain: "b) Sai vì không có nhóm chữ số nào lặp lại cố định; các ý a, c, d đều đúng."
+      },
+      {
+        scene: "Trạm 6 – Bệ Đá Pha Lê Tuần Hoàn", type: "short", points: 15,
+        prompt: "Viết phân số $\\dfrac{7}{22}$ dưới dạng số thập phân vô hạn tuần hoàn, hãy cho biết CHU KÌ của nó là số nguyên nào?",
+        acceptable: ["18"],
+        hint: "Thực hiện phép chia $7 : 22 = 0,3181818\\dots$",
+        explain: "$\\dfrac{7}{22} = 0,31818\\dots = 0,3(18)$ nên chu kì của nó là $18$."
+      }
+    ],
+    run2: [
+      {
+        scene: "Trạm 1 – Cổng Rừng Thời Gian (Lượt 2)", type: "mcq", points: 15,
+        prompt: "Cách viết gọn đúng của số thập phân vô hạn tuần hoàn $-1,545454\\dots$ là:",
+        options: ["$-1,(5)$", "$-1,5(4)$", "$-1,(54)$", "$-1,(545)$"], answer: 2,
+        hint: "Đặt chu kì gồm hai chữ số lặp lại vào trong dấu ngoặc đơn.",
+        explain: "Nhóm chữ số $54$ lặp lại vô hạn sau dấu phẩy nên viết gọn là $-1,(54)$."
+      },
+      {
+        scene: "Trạm 2 – Cây Cầu Đá Phát Sáng (Lượt 2)", type: "mcq", points: 15,
+        prompt: "Phân số nào sau đây viết được dưới dạng số thập phân HỮU HẠN?",
+        options: ["$\\dfrac{13}{15}$", "$\\dfrac{-1}{18}$", "$\\dfrac{11}{6}$", "$\\dfrac{7}{20}$"], answer: 3,
+        hint: "Xét mẫu của phân số tối giản chỉ chứa ước nguyên tố $2$ và $5$.",
+        explain: "$\\dfrac{7}{20}$ có mẫu $20 = 2^2 \\cdot 5$ chỉ có ước nguyên tố $2$ và $5$ nên viết được dưới dạng số thập phân hữu hạn ($0,35$)."
+      },
+      {
+        scene: "Trạm 3 – Dòng Suối Cầu Vồng (Lượt 2)", type: "mcq", points: 15,
+        prompt: "Làm tròn số thập phân vô hạn tuần hoàn $0,958(3)$ với độ chính xác $0,005$ ta được kết quả là:",
+        options: ["$0,95$", "$0,96$", "$0,958$", "$1,0$"], answer: 1,
+        hint: "Độ chính xác $0,005$ nghĩa là làm tròn đến hàng phần trăm.",
+        explain: "Chữ số ngay sau hàng phần trăm là $8 > 5$ nên làm tròn lên thành $0,96$."
+      },
+      {
+        scene: "Trạm 4 – Cánh Cửa Vòng Lặp (Lượt 2)", type: "tf", points: 20,
+        prompt: "Xét tính Đúng / Sai của các phát biểu sau:",
+        statements: [
+          { text: "a) Phân số $\\dfrac{28}{-63}$ viết được dưới dạng số thập phân vô hạn tuần hoàn.", correct: true },
+          { text: "b) Số $6,725$ là số thập phân vô hạn tuần hoàn.", correct: false },
+          { text: "c) Số thập phân $2,75$ viết dưới dạng phân số tối giản là $\\dfrac{11}{4}$.", correct: true },
+          { text: "d) Kết quả của phép chia $1$ cho $9$ là số thập phân hữu hạn.", correct: false }
+        ],
+        hint: "Rút gọn $\\dfrac{28}{-63} = -\\dfrac{4}{9}$; $\\dfrac{1}{9} = 0,111\\dots$",
+        explain: "a) Đúng (mẫu $9$ có ước $3$); b) Sai (hữu hạn); c) Đúng; d) Sai ($\\dfrac{1}{9} = 0,(1)$)."
+      },
+      {
+        scene: "Trạm 5 – Cổ Thụ Ký Hiệu Cổ (Lượt 2)", type: "tf", points: 20,
+        prompt: "Đánh giá các nhận định sau về chu kì và làm tròn số:",
+        statements: [
+          { text: "a) Chữ số thập phân thứ năm của số $3,2(31)$ là $1$.", correct: true },
+          { text: "b) Số $0,(9)$ có giá trị bằng $1$.", correct: true },
+          { text: "c) Muốn độ chính xác là $50$, ta phải làm tròn số đến hàng chục.", correct: false },
+          { text: "d) So sánh: $0,91(6) < 0,958(3)$.", correct: true }
+        ],
+        hint: "Viết khai triển $3,2(31) = 3,2313131\\dots$ để đếm chữ số thập phân thứ $5$.",
+        explain: "c) Sai vì độ chính xác $50 = \\dfrac{100}{2}$ nên phải làm tròn đến hàng trăm."
+      },
+      {
+        scene: "Trạm 6 – Bệ Đá Pha Lê Tuần Hoàn (Lượt 2)", type: "short", points: 15,
+        prompt: "Viết số thập phân $0,(1)$ dưới dạng phân số tối giản $\\dfrac{a}{b}$ (nhập dạng a/b):",
+        acceptable: ["1/9"],
+        hint: "Theo quy tắc đổi số thập phân vô hạn tuần hoàn đơn: $0,(1) = \\dfrac{1}{?}$",
+        explain: "$0,(1) = 0,111\\dots = \\dfrac{1}{9}$."
+      }
+    ]
+  },
+  2: { // Màn 2: Công Trường Xây Lâu Đài Sa Mạc (Bài 6: Số vô tỉ. Căn bậc hai số học)
+    run1: [
+      {
+        scene: "Công đoạn 1 – Đổ Móng Đá Hoa Cương", type: "mcq", points: 15,
+        prompt: "Căn bậc hai số học của $49$ là:",
+        options: ["$7$", "$-7$", "$\\pm 7$", "$49$"], answer: 0,
+        hint: "Căn bậc hai số học của một số $a$ không âm là số $x$ không âm sao cho $x^2 = a$.",
+        explain: "Vì $7 > 0$ và $7^2 = 49$ nên căn bậc hai số học của $49$ là $\\sqrt{49} = 7$."
+      },
+      {
+        scene: "Công đoạn 2 – Dựng Cột Trụ Vô Tỉ", type: "mcq", points: 15,
+        prompt: "Số nào sau đây là số vô tỉ?",
+        options: ["$\\sqrt{4}$", "$\\sqrt{9}$", "$\\sqrt{2}$", "$\\dfrac{3}{4}$"], answer: 2,
+        hint: "Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn.",
+        explain: "$\\sqrt{4} = 2$; $\\sqrt{9} = 3$; $\\dfrac{3}{4} = 0,75$ đều là số hữu tỉ. $\\sqrt{2} = 1,4142135\\dots$ là số vô tỉ."
+      },
+      {
+        scene: "Công đoạn 3 – Lát Sân Quảng Trường Hình Vuông", type: "mcq", points: 15,
+        prompt: "Một quảng trường hình vuông trước lâu đài có diện tích $144\\text{ m}^2$. Độ dài cạnh của quảng trường đó là:",
+        options: ["$14\\text{ m}$", "$12\\text{ m}$", "$36\\text{ m}$", "$72\\text{ m}$"], answer: 1,
+        hint: "Hình vuông có diện tích $S$ thì độ dài cạnh là $\\sqrt{S}$.",
+        explain: "Độ dài cạnh hình vuông là $\\sqrt{144} = 12\\text{ m}$."
+      },
+      {
+        scene: "Công đoạn 4 – Xây Tường Thành Phép Thuật", type: "tf", points: 20,
+        prompt: "Kiến trúc sư trưởng đưa ra 4 bản vẽ thiết kế. Em hãy xét tính Đúng / Sai:",
+        statements: [
+          { text: "a) $\\sqrt{25} = 5$.", correct: true },
+          { text: "b) $\\sqrt{36} = -6$.", correct: false },
+          { text: "c) $\\sqrt{2}$ là số vô tỉ.", correct: true },
+          { text: "d) $\\sqrt{100} = 10$.", correct: true }
+        ],
+        hint: "Kí hiệu $\\sqrt{a}$ chỉ giá trị căn bậc hai số học (luôn không âm với $a \\ge 0$).",
+        explain: "b) Sai vì $\\sqrt{36} = 6$ (không phải $-6$). Các khẳng định a, c, d đều đúng."
+      },
+      {
+        scene: "Công đoạn 5 – Lợp Mái Vòm Kim Tự Tháp", type: "tf", points: 20,
+        prompt: "Xét tính Đúng / Sai của các khẳng định về số vô tỉ và căn bậc hai:",
+        statements: [
+          { text: "a) Số $\\pi = 3,14159265\\dots$ là một số vô tỉ.", correct: true },
+          { text: "b) Số âm $-4$ có căn bậc hai số học là $-2$.", correct: false },
+          { text: "c) $\\sqrt{2021^2} = 2021$.", correct: true },
+          { text: "d) $\\sqrt{0,04} = 0,2$.", correct: true }
+        ],
+        hint: "Chỉ các số không âm mới có căn bậc hai số học.",
+        explain: "b) Sai vì số âm không có căn bậc hai số học. Các câu a, c, d đúng."
+      },
+      {
+        scene: "Công đoạn 6 – Gắn Đỉnh Tháp Pha Lê", type: "short", points: 15,
+        prompt: "Tính giá trị của căn bậc hai số học: $\\sqrt{81} = ?$",
+        acceptable: ["9"],
+        hint: "Tìm số dương $x$ sao cho $x^2 = 81$.",
+        explain: "Vì $9 > 0$ và $9^2 = 81$ nên $\\sqrt{81} = 9$."
+      }
+    ],
+    run2: [
+      {
+        scene: "Công đoạn 1 – Đổ Móng Đá Hoa Cương (Lượt 2)", type: "mcq", points: 15,
+        prompt: "Trong các kết quả sau, kết quả nào ĐÚNG?",
+        options: ["$\\sqrt{0,1} = 0,01$", "$\\sqrt{16} = -4$", "$\\sqrt{(-0,3)^2} = -0,3$", "$\\sqrt{0,04} = 0,2$"], answer: 3,
+        hint: "Kiểm tra bình phương của kết quả phải bằng số dưới dấu căn và kết quả không âm.",
+        explain: "Vì $0,2 > 0$ và $0,2^2 = 0,04$ nên $\\sqrt{0,04} = 0,2$ là đúng."
+      },
+      {
+        scene: "Công đoạn 2 – Dựng Cột Trụ Vô Tỉ (Lượt 2)", type: "mcq", points: 15,
+        prompt: "Trong các số sau: $-\\dfrac{16}{3};\\; \\sqrt{36};\\; \\sqrt{47};\\; \\sqrt{0,01}$, số nào là số vô tỉ?",
+        options: ["$-\\dfrac{16}{3}$", "$\\sqrt{36}$", "$\\sqrt{47}$", "$\\sqrt{0,01}$"], answer: 2,
+        hint: "$47$ là số tự nhiên không chính phương.",
+        explain: "$\\sqrt{36} = 6$; $\\sqrt{0,01} = 0,1$ đều là số hữu tỉ. Chỉ có $\\sqrt{47}$ là số vô tỉ."
+      },
+      {
+        scene: "Công đoạn 3 – Lát Sân Quảng Trường Hình Vuông (Lượt 2)", type: "mcq", points: 15,
+        prompt: "Giá trị của biểu thức $(\\sqrt{3})^2 + \\sqrt{16}$ bằng:",
+        options: ["$7$", "$19$", "$13$", "$25$"], answer: 0,
+        hint: "Với $a \\ge 0$ thì $(\\sqrt{a})^2 = a$.",
+        explain: "$(\\sqrt{3})^2 + \\sqrt{16} = 3 + 4 = 7$."
+      },
+      {
+        scene: "Công đoạn 4 – Xây Tường Thành Phép Thuật (Lượt 2)", type: "tf", points: 20,
+        prompt: "Xét tính Đúng / Sai của các khẳng định sau:",
+        statements: [
+          { text: "a) $\\sqrt{21,5^2} = 21,5$.", correct: true },
+          { text: "b) $\\sqrt{0,81} = 0,9$.", correct: true },
+          { text: "c) Số $0,777\\dots$ là số vô tỉ.", correct: false },
+          { text: "d) $\\sqrt{(-7)^2} = 7$.", correct: true }
+        ],
+        hint: "$0,777\\dots = 0,(7)$ là số thập phân vô hạn tuần hoàn nên là số hữu tỉ.",
+        explain: "c) Sai vì $0,(7) = \\dfrac{7}{9}$ là số hữu tỉ. Các ý a, b, d đều đúng."
+      },
+      {
+        scene: "Công đoạn 5 – Lợp Mái Vòm Kim Tự Tháp (Lượt 2)", type: "tf", points: 20,
+        prompt: "Đánh giá các nhận định sau về căn bậc hai số học:",
+        statements: [
+          { text: "a) Hình vuông diện tích $2\\text{ dm}^2$ có độ dài cạnh là $\\sqrt{2}\\text{ dm}$.", correct: true },
+          { text: "b) $\\sqrt{1 + 2 + 1} = 2$.", correct: true },
+          { text: "c) Làm tròn số $\\sqrt{2} \\approx 1,41421\\dots$ đến hàng phần trăm ta được $1,42$.", correct: false },
+          { text: "d) Số $0$ có căn bậc hai số học là $0$.", correct: true }
+        ],
+        hint: "Chữ số hàng phần nghìn của $1,41421\\dots$ là $4 < 5$.",
+        explain: "c) Sai vì làm tròn đến hàng phần trăm phải được $1,41$."
+      },
+      {
+        scene: "Công đoạn 6 – Gắn Đỉnh Tháp Pha Lê (Lượt 2)", type: "short", points: 15,
+        prompt: "Tính giá trị của biểu thức: $\\sqrt{1 + 2 + 3 + 2 + 1} = ?$",
+        acceptable: ["3"],
+        hint: "Tính tổng bên trong dấu căn trước: $1 + 2 + 3 + 2 + 1 = 9$.",
+        explain: "$1 + 2 + 3 + 2 + 1 = 9$, do đó $\\sqrt{9} = 3$."
+      }
+    ]
+  },
+  3: { // Màn 3: Gieo Trồng Vườn Hoa Pha Lê (Bài 7: Tập hợp các số thực)
+    run1: [
+      {
+        scene: "Luống Hoa 1 – Khai Hoang Đất Số Thực ℝ", type: "mcq", points: 20,
+        prompt: "Số nào sau đây thuộc tập hợp số thực $\\mathbb{R}$?",
+        options: ["$\\sqrt{2}$", "$-5$", "$0,75$", "Cả ba số trên đều thuộc $\\mathbb{R}$"], answer: 3,
+        hint: "Số hữu tỉ và số vô tỉ được gọi chung là số thực ($\\mathbb{R}$).",
+        explain: "$-5$ và $0,75$ là số hữu tỉ; $\\sqrt{2}$ là số vô tỉ. Tất cả đều là số thực."
+      },
+      {
+        scene: "Luống Hoa 2 – Tưới Nước Nguồn Trục Số", type: "mcq", points: 25,
+        prompt: "Trong hai số $\\sqrt{5}$ và $2$, số nào lớn hơn?",
+        options: ["$\\sqrt{5} > 2$", "$\\sqrt{5} < 2$", "$\\sqrt{5} = 2$", "Không so sánh được"], answer: 0,
+        hint: "Viết $2 = \\sqrt{4}$ và dùng tính chất: với $0 < a < b$ thì $\\sqrt{a} < \\sqrt{b}$.",
+        explain: "Vì $4 < 5$ nên $\\sqrt{4} < \\sqrt{5}$, hay $2 < \\sqrt{5}$ (tức là $\\sqrt{5} > 2$)."
+      },
+      {
+        scene: "Luống Hoa 3 – Xếp Hàng Khóm Hoa Theo Thứ Tự", type: "order", points: 25,
+        prompt: "Bấm chọn lần lượt các thẻ số để sắp xếp theo thứ tự TĂNG DẦN (từ bé đến lớn):",
+        items: ["$\\sqrt{2}$", "$-2$", "$2,5$", "$0$"],
+        correctOrder: ["$-2$", "$0$", "$\\sqrt{2}$", "$2,5$"],
+        hint: "Số âm bé hơn $0$; so sánh $\\sqrt{2} \\approx 1,414\\dots$ với $2,5$.",
+        explain: "Ta có $-2 < 0 < \\sqrt{2} < 2,5$."
+      },
+      {
+        scene: "Luống Hoa 4 – Bón Phân Giá Trị Tuyệt Đối", type: "tf", points: 25,
+        prompt: "Xét tính Đúng / Sai của các khẳng định về số đối và giá trị tuyệt đối:",
+        statements: [
+          { text: "a) Số đối của $-\\sqrt{5}$ là $\\sqrt{5}$.", correct: true },
+          { text: "b) $|-2,5| = -2,5$.", correct: false },
+          { text: "c) Khoảng cách từ điểm $-4$ trên trục số đến gốc $O$ là $4$.", correct: true },
+          { text: "d) $|-\\sqrt{8}| = \\sqrt{8}$.", correct: true }
+        ],
+        hint: "Giá trị tuyệt đối của một số thực luôn không âm ($|a| \\ge 0$).",
+        explain: "b) Sai vì $|-2,5| = 2,5$. Các khẳng định a, c, d đều đúng."
+      },
+      {
+        scene: "Luống Hoa 5 – Đánh Thức Cây Hoa Thần Cổ Đại", type: "mcq", points: 25,
+        prompt: "Khẳng định nào sau đây ĐÚNG về quan hệ giữa các tập hợp số?",
+        options: [
+          "Mọi số hữu tỉ đều là số nguyên.",
+          "Mọi số nguyên đều là số hữu tỉ.",
+          "Mọi số thực đều là số hữu tỉ.",
+          "Không có số vô tỉ nào là số thực."
+        ], answer: 1,
+        hint: "Mọi số nguyên $n$ đều viết được dưới dạng phân số $\\dfrac{n}{1}$.",
+        explain: "Tập $\\mathbb{Z}$ là tập con của $\\mathbb{Q}$, và cả $\\mathbb{Q}$ lẫn tập số vô tỉ đều nằm trong $\\mathbb{R}$. Vậy mọi số nguyên đều là số hữu tỉ."
+      },
+      {
+        scene: "Luống Hoa 6 – Nở Rộ Vườn Hoa Pha Lê", type: "short", points: 30,
+        prompt: "Tính giá trị của biểu thức: $|-3,5| + \\sqrt{25} = ?$",
+        acceptable: ["8,5", "8.5"],
+        hint: "Tính riêng $|-3,5| = 3,5$ và $\\sqrt{25} = 5$ rồi cộng lại.",
+        explain: "$|-3,5| + \\sqrt{25} = 3,5 + 5 = 8,5$."
+      }
+    ],
+    run2: [
+      {
+        scene: "Luống Hoa 1 – Khai Hoang Đất Số Thực ℝ (Lượt 2)", type: "mcq", points: 20,
+        prompt: "Trong các cách viết sau, cách viết nào ĐÚNG?",
+        options: ["$\\sqrt{2} \\in \\mathbb{Q}$", "$15 \\in \\mathbb{R}$", "$\\pi \\in \\mathbb{Q}$", "$-3 \\in \\mathbb{N}$"], answer: 1,
+        hint: "Tập số thực $\\mathbb{R}$ bao gồm cả số hữu tỉ và số vô tỉ.",
+        explain: "$15$ là số tự nhiên nên cũng là số thực ($15 \\in \\mathbb{R}$). $\\sqrt{2}$ và $\\pi$ là số vô tỉ nên không thuộc $\\mathbb{Q}$."
+      },
+      {
+        scene: "Luống Hoa 2 – Tưới Nước Nguồn Trục Số (Lượt 2)", type: "mcq", points: 25,
+        prompt: "Cho $a = -\\sqrt{9}$ và $b = -2$. So sánh $a$ và $b$ ta được:",
+        options: ["$a > b$", "$a = b$", "$a < b$", "$a \\ge b$"], answer: 2,
+        hint: "Tính giá trị của $a = -\\sqrt{9}$ trước, sau đó so sánh hai số âm.",
+        explain: "Ta có $a = -\\sqrt{9} = -3$. Vì $-3 < -2$ nên $a < b$."
+      },
+      {
+        scene: "Luống Hoa 3 – Xếp Hàng Khóm Hoa Theo Thứ Tự (Lượt 2)", type: "order", points: 25,
+        prompt: "Bấm chọn lần lượt các thẻ số để sắp xếp theo thứ tự TĂNG DẦN:",
+        items: ["$\\sqrt{5}$", "$-\\sqrt{2}$", "$\\dfrac{3}{2}$", "$-2$"],
+        correctOrder: ["$-2$", "$-\\sqrt{2}$", "$\\dfrac{3}{2}$", "$\\sqrt{5}$"],
+        hint: "$-\\sqrt{2} \\approx -1,414$; $\\dfrac{3}{2} = 1,5$; $\\sqrt{5} \\approx 2,236$.",
+        explain: "$-2 < -\\sqrt{2} < \\dfrac{3}{2} < \\sqrt{5}$."
+      },
+      {
+        scene: "Luống Hoa 4 – Bón Phân Giá Trị Tuyệt Đối (Lượt 2)", type: "tf", points: 25,
+        prompt: "Xét tính Đúng / Sai của các khẳng định sau:",
+        statements: [
+          { text: "a) Mỗi điểm trên trục số đều biểu diễn một số thực.", correct: true },
+          { text: "b) Hai số đối nhau thì có giá trị tuyệt đối bằng nhau.", correct: true },
+          { text: "c) Nếu $|x| = 2,5$ thì chỉ có một giá trị duy nhất là $x = 2,5$.", correct: false },
+          { text: "d) $|0| = 0$.", correct: true }
+        ],
+        hint: "Có hai số đối nhau có khoảng cách tới gốc $O$ bằng $2,5$.",
+        explain: "c) Sai vì $|x| = 2,5$ thì $x = 2,5$ hoặc $x = -2,5$."
+      },
+      {
+        scene: "Luống Hoa 5 – Đánh Thức Cây Hoa Thần Cổ Đại (Lượt 2)", type: "mcq", points: 25,
+        prompt: "Kí hiệu $\\mathbb{N}, \\mathbb{Z}, \\mathbb{Q}, \\mathbb{I}, \\mathbb{R}$ lần lượt là tập hợp số tự nhiên, nguyên, hữu tỉ, vô tỉ, thực. Khẳng định nào SAI?",
+        options: [
+          "Nếu $x \\in \\mathbb{N}$ thì $x \\in \\mathbb{Z}$.",
+          "Nếu $x \\in \\mathbb{R}$ và $x \\notin \\mathbb{Q}$ thì $x \\in \\mathbb{I}$.",
+          "$1 \\in \\mathbb{R}$.",
+          "Nếu $x \\notin \\mathbb{I}$ thì $x$ viết được thành số thập phân hữu hạn."
+        ], answer: 3,
+        hint: "Nếu $x \\notin \\mathbb{I}$ (và $x \\in \\mathbb{R}$) thì $x$ là số hữu tỉ, mà số hữu tỉ có thể là số thập phân vô hạn tuần hoàn.",
+        explain: "D sai vì số hữu tỉ (ví dụ $\\dfrac{1}{3} = 0,(3)$) không thuộc $\\mathbb{I}$ nhưng viết dưới dạng số thập phân vô hạn tuần hoàn."
+      },
+      {
+        scene: "Luống Hoa 6 – Nở Rộ Vườn Hoa Pha Lê (Lượt 2)", type: "short", points: 30,
+        prompt: "Tính giá trị của biểu thức: $\\sqrt{0,25} - \\sqrt{0,49} = ?$",
+        acceptable: ["-0,2", "-0.2"],
+        hint: "$\\sqrt{0,25} = 0,5$ và $\\sqrt{0,49} = 0,7$.",
+        explain: "$\\sqrt{0,25} - \\sqrt{0,49} = 0,5 - 0,7 = -0,2$."
+      }
+    ]
+  },
+  secret: [
+    {
+      scene: "Thử Thách Bí Mật 1 – Số Thập Phân Tuần Hoàn", type: "mcq", points: 0,
+      prompt: "Chữ số thập phân thứ $105$ sau dấu phẩy của phân số $\\dfrac{1}{7}$ (viết dưới dạng số thập phân) là chữ số nào?",
+      options: ["$1$", "$4$", "$2$", "$8$"], answer: 2,
+      hint: "$\\dfrac{1}{7} = 0,(142857)$ có chu kì gồm $6$ chữ số. Lấy $105$ chia cho $6$ tìm số dư.",
+      explain: "$105 : 6 = 17$ dư $3$. Chữ số thứ $3$ trong chu kì $142857$ là chữ số $2$."
+    },
+    {
+      scene: "Thử Thách Bí Mật 2 – Số Vô Tỉ & Căn Bậc Hai", type: "mcq", points: 0,
+      prompt: "Giá trị nhỏ nhất của biểu thức $\\sqrt{x^2 + 16} - 8$ là:",
+      options: ["$-4$", "$8$", "$0$", "$-8$"], answer: 0,
+      hint: "Vì $x^2 \\ge 0$ với mọi số thực $x$ nên $x^2 + 16 \\ge 16$.",
+      explain: "$x^2 + 16 \\ge 16 \\Rightarrow \\sqrt{x^2 + 16} \\ge \\sqrt{16} = 4 \\Rightarrow \\sqrt{x^2 + 16} - 8 \\ge 4 - 8 = -4$ (khi $x = 0$)."
+    },
+    {
+      scene: "Thử Thách Bí Mật 3 – Tổng Hợp Số Thực", type: "short", points: 0,
+      prompt: "Có bao nhiêu số nguyên $x$ thỏa mãn điều kiện $|x| < 5$?",
+      acceptable: ["9"],
+      hint: "Liệt kê các số nguyên nằm giữa $-5$ và $5$: $-4, -3, \\dots, 3, 4$.",
+      explain: "Các số nguyên $x$ là: $-4;\\; -3;\\; -2;\\; -1;\\; 0;\\; 1;\\; 2;\\; 3;\\; 4$. Có tất cả $9$ số nguyên."
+    }
+  ]
+};
+
+// ==================== 2. HỆ THỐNG MINH HỌA NGHỆ THUẬT SVG CHO TỪNG MÀN ====================
+const STAGE_ARTWORKS = {
+  1: `
+    <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="fGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="60%" stop-color="#047857"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+        <linearGradient id="rainbowStream" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
+      </defs>
+      <rect width="400" height="140" fill="url(#fGrad)"/>
+      <circle cx="200" cy="40" r="65" fill="#fde047" opacity="0.22"/>
+      <path d="M 40 140 Q 190 95 360 140" stroke="url(#rainbowStream)" stroke-width="18" fill="none" opacity="0.85"/>
+      <path d="M 0 0 L 45 0 L 35 140 L 0 140 Z" fill="#27170e"/>
+      <path d="M 355 0 L 400 0 L 400 140 L 365 140 Z" fill="#27170e"/>
+      <polygon points="75,120 88,80 102,120" fill="#38bdf8"/>
+      <polygon points="305,115 318,75 332,115" fill="#f472b6"/>
+    </svg>`,
+  2: `
+    <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="dGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
+      </defs>
+      <rect width="400" height="140" fill="url(#dGrad)"/>
+      <circle cx="310" cy="38" r="26" fill="#fffbeb" opacity="0.85"/>
+      <polygon points="80,115 165,30 250,115" fill="#d97706"/>
+      <polygon points="165,30 250,115 185,115" fill="#b45309"/>
+      <rect x="240" y="65" width="75" height="50" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
+      <polygon points="235,65 277,32 320,65" fill="#dc2626"/>
+    </svg>`,
+  3: `
+    <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="cGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="50%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#065f46"/></linearGradient>
+      </defs>
+      <rect width="400" height="140" fill="url(#cGrad)"/>
+      <circle cx="200" cy="55" r="46" stroke="#38bdf8" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="6 4"/>
+      <ellipse cx="200" cy="122" rx="150" ry="22" fill="#10b981" opacity="0.85"/>
+      <circle cx="130" cy="115" r="10" fill="#f472b6"/><circle cx="130" cy="115" r="4" fill="#fde047"/>
+      <circle cx="200" cy="112" r="12" fill="#38bdf8"/><circle cx="200" cy="112" r="5" fill="#ffffff"/>
+      <circle cx="270" cy="116" r="10" fill="#c084fc"/><circle cx="270" cy="116" r="4" fill="#fde047"/>
+    </svg>`
+};
+
+// ==================== 3. KẾT NỐI GOOGLE SHEETS, LƯU TIẾN ĐỘ & QUẢN LÝ TRẠNG THÁI ====================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIAPf-_SYUZpyZ-TKGW-CnE8li-Fhs6-XRrddqjgWkYox7xuz-Wq3dVFIzlY1HYS60DQ/exec";
+const GAME_ID = "k7-on-tap-chuong-2-v2";
+const PLAYER_KEY = "dcdt_current_player";
+const PROGRESS_STORE_KEY = `dcdt_k7_progress_${GAME_ID}`;
+const FALLBACK_LB_KEY = `dcdt_leaderboard_${GAME_ID}`;
+const LIVE_BACKUP_KEY = `dcdt_live_backup_${GAME_ID}`;
+
+function isScriptConfigured() {
+  return SCRIPT_URL && SCRIPT_URL.startsWith("https://script.google.com/");
+}
+
+function normalizeStudentKey(name, className) {
+  return `${String(name || "").trim().toLowerCase()}_${String(className || "").trim().toUpperCase()}`;
+}
+
+function formatDuration(sec) {
+  const sNum = Math.max(0, Math.round(Number(sec) || 0));
+  if (sNum >= 999999) return "—";
+  const m = Math.floor(sNum / 60);
+  const s = sNum % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function parseTimeToSeconds(item) {
+  if (item && typeof item.timeSec === "number" && !isNaN(item.timeSec)) return item.timeSec;
+  const str = String((item && item.mode) || "").trim().replace(/^'/, "");
+  if (str.includes("T") && str.endsWith("Z")) {
+    const d = new Date(str);
+    if (!isNaN(d.getTime())) {
+      const vn = new Date(d.getTime() + 7 * 3600 * 1000);
+      return vn.getUTCHours() * 60 + vn.getUTCMinutes();
+    }
+  }
+  const match = str.match(/(\d{1,2}):(\d{2})/);
+  if (match) return Number(match[1]) * 60 + Number(match[2]);
+  return 999999;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+}
+
+function typesetMath(elements = null) {
+  if (window.MathJax) {
+    const run = () => {
+      if (typeof window.MathJax.typesetPromise === "function") {
+        window.MathJax.typesetPromise(elements).catch(() => {});
+      }
+    };
+    if (window.MathJax.startup && window.MathJax.startup.promise) {
+      window.MathJax.startup.promise.then(run);
+    } else {
+      run();
+    }
+  }
+}
+
+function buildUniqueRankedLeaderboard(rawList) {
+  const bestByStudent = new Map();
+  (rawList || []).forEach(item => {
+    if (!item.name || !item.className) return;
+    const key = normalizeStudentKey(item.name, item.className);
+    const score = Number(item.score || 0);
+    const timeSec = parseTimeToSeconds(item);
+    const existing = bestByStudent.get(key);
+    if (!existing) {
+      bestByStudent.set(key, { ...item, score, timeSec });
+    } else {
+      if (score > existing.score || (score === existing.score && timeSec < existing.timeSec)) {
+        bestByStudent.set(key, { ...item, score, timeSec });
+      }
+    }
+  });
+
+  return Array.from(bestByStudent.values()).sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    if (a.timeSec !== b.timeSec) return a.timeSec - b.timeSec;
+    return Number(b.accuracy || 0) - Number(a.accuracy || 0);
+  });
+}
+
+const state = {
+  studentName: "",
+  studentClass: "",
+  avatarStyle: "explorer",
+  coins: 0,
+  shields: 2,
+  streak: 0,
+  scores: { 1: [null, null], 2: [null, null], 3: [null, null] },
+  bestTimes: { 1: 0, 2: 0, 3: 0 },
+  secretCompleted: false,
+  activeStage: null,
+  activeRunIndex: 0,
+  questions: [],
+  qIndex: 0,
+  runScore: 0,
+  runElapsedSec: 0,
+  runFinalized: false,
+  tasksCompletedCount: 0,
+  hintUsedThisQ: false,
+  selectedMcq: null,
+  tfAnswers: [],
+  orderedItems: [],
+  isMoving: false,
+  targetX: 0,
+  targetZ: 0,
+  playerX: 0,
+  playerZ: 0,
+  camMode: 0
+};
+
+let runTimerInterval = null;
+let onlineLeaderboard = [];
+let isAdminMode = false;
+let adminCreds = { user: "", pass: "" };
+
+const STAGE_META = [
+  { id: 1, name: "Màn 1: Rừng Thời Gian", taskLabel: "🏃 Vượt 6 trạm suối cầu vồng", lesson: "Bài 5: Số thập phân vô hạn tuần hoàn", level: "Nhận biết", maxScore: 100, color: "#34d399", theme: "forest" },
+  { id: 2, name: "Màn 2: Sa Mạc Vô Tỉ", taskLabel: "🏗️ Xây dựng 6 phần Lâu đài", lesson: "Bài 6: Số vô tỉ & Căn bậc hai số học", level: "Thông hiểu", maxScore: 100, color: "#fbbf24", theme: "desert" },
+  { id: 3, name: "Màn 3: Vườn Hoa Số Thực", taskLabel: "🌺 Gieo trồng 6 khóm hoa pha lê", lesson: "Bài 7: Tập hợp các số thực", level: "Vận dụng", maxScore: 150, color: "#c084fc", theme: "citadel" }
+];
+
+function getBestScore(stageId) {
+  const [s1, s2] = state.scores[stageId];
+  return Math.max(s1 || 0, s2 || 0);
+}
+
+function getOfficialTotal() {
+  return getBestScore(1) + getBestScore(2) + getBestScore(3);
+}
+
+function getOfficialTotalTimeSec() {
+  return (state.bestTimes[1] || 0) + (state.bestTimes[2] || 0) + (state.bestTimes[3] || 0);
+}
+
+function loadStudentProgress(name, className) {
+  try {
+    const allMap = JSON.parse(localStorage.getItem(PROGRESS_STORE_KEY) || "{}");
+    const saved = allMap[normalizeStudentKey(name, className)];
+    if (saved && saved.scores) {
+      state.scores = {
+        1: saved.scores[1] || [null, null],
+        2: saved.scores[2] || [null, null],
+        3: saved.scores[3] || [null, null]
+      };
+      state.bestTimes = saved.bestTimes || { 1: 0, 2: 0, 3: 0 };
+      state.coins = Number(saved.coins || 0);
+      state.shields = saved.shields !== undefined ? Number(saved.shields) : 2;
+      state.secretCompleted = Boolean(saved.secretCompleted);
+      return;
+    }
+  } catch (e) {}
+  state.scores = { 1: [null, null], 2: [null, null], 3: [null, null] };
+  state.bestTimes = { 1: 0, 2: 0, 3: 0 };
+  state.coins = 0;
+  state.shields = 2;
+  state.secretCompleted = false;
+}
+
+function saveStudentProgress() {
+  if (!state.studentName || !state.studentClass) return;
+  try {
+    const allMap = JSON.parse(localStorage.getItem(PROGRESS_STORE_KEY) || "{}");
+    allMap[normalizeStudentKey(state.studentName, state.studentClass)] = {
+      name: state.studentName,
+      className: state.studentClass,
+      scores: state.scores,
+      bestTimes: state.bestTimes,
+      coins: state.coins,
+      shields: state.shields,
+      secretCompleted: state.secretCompleted,
+      updatedAt: Date.now()
+    };
+    localStorage.setItem(PROGRESS_STORE_KEY, JSON.stringify(allMap));
+  } catch (e) {}
+}
+
+function updateLiveBackupSnapshot() {
+  if (!state.activeStage || state.activeStage === "secret" || state.runFinalized) return;
+  const tempScores = JSON.parse(JSON.stringify(state.scores));
+  const tempTimes = { ...state.bestTimes };
+  tempScores[state.activeStage][state.activeRunIndex] = state.runScore;
+  const prevBest = Math.max(state.scores[state.activeStage][0] || 0, state.scores[state.activeStage][1] || 0);
+  if (state.runScore > prevBest || tempTimes[state.activeStage] === 0) {
+    tempTimes[state.activeStage] = state.runElapsedSec;
+  }
+
+  const b1 = Math.max(tempScores[1][0] || 0, tempScores[1][1] || 0);
+  const b2 = Math.max(tempScores[2][0] || 0, tempScores[2][1] || 0);
+  const b3 = Math.max(tempScores[3][0] || 0, tempScores[3][1] || 0);
+  const totalScore = b1 + b2 + b3;
+  const totalTimeSec = (tempTimes[1] || 0) + (tempTimes[2] || 0) + (tempTimes[3] || 0);
+  const accuracy = Math.round((totalScore / 350) * 100);
+  const detailStr = `M1:${b1} | M2:${b2} | M3:${b3}`;
+
+  try {
+    localStorage.setItem(LIVE_BACKUP_KEY, JSON.stringify({
+      name: state.studentName,
+      className: state.studentClass,
+      stageId: state.activeStage,
+      attemptNum: state.activeRunIndex + 1,
+      totalScore,
+      totalTimeSec,
+      accuracy,
+      detailStr,
+      flushed: false
+    }));
+  } catch (e) {}
+}
+
+function flushUnfinishedBackupIfAny() {
+  try {
+    const raw = localStorage.getItem(LIVE_BACKUP_KEY);
+    if (!raw) return;
+    const b = JSON.parse(raw);
+    if (b && !b.flushed && b.name && b.className) {
+      b.flushed = true;
+      localStorage.setItem(LIVE_BACKUP_KEY, JSON.stringify(b));
+
+      const timeStr = formatDuration(b.totalTimeSec || 0);
+      const modeText = `${timeStr} | ${b.detailStr} (Thoát M${b.stageId}-L${b.attemptNum})`;
+      const payload = {
+        name: b.name,
+        className: b.className,
+        mode: `'${modeText}`,
+        score: Number(b.totalScore || 0),
+        accuracy: Number(b.accuracy || 0),
+        maxStreak: 0,
+        gameId: GAME_ID
+      };
+
+      saveFallbackLeaderboard({ ...payload, mode: modeText, timeSec: Number(b.totalTimeSec || 0) });
+
+      if (isScriptConfigured()) {
+        fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      }
+    }
+  } catch (e) {}
+}
+
+function sendSuddenExitRecord() {
+  if (!state.activeStage || state.activeStage === "secret" || state.runFinalized) return;
+  state.runFinalized = true;
+  clearInterval(runTimerInterval);
+
+  const prevBest = getBestScore(state.activeStage);
+  state.scores[state.activeStage][state.activeRunIndex] = state.runScore;
+  if (state.runScore > prevBest || state.bestTimes[state.activeStage] === 0) {
+    state.bestTimes[state.activeStage] = state.runElapsedSec;
+  }
+  saveStudentProgress();
+
+  const totalScore = getOfficialTotal();
+  const totalTimeSec = getOfficialTotalTimeSec();
+  const accuracy = Math.round((totalScore / 350) * 100);
+  const timeStr = formatDuration(totalTimeSec);
+  const detailStr = `M1:${getBestScore(1)} | M2:${getBestScore(2)} | M3:${getBestScore(3)}`;
+  const modeText = `${timeStr} | ${detailStr} (Thoát M${state.activeStage}-L${state.activeRunIndex + 1})`;
+
+  try {
+    const raw = localStorage.getItem(LIVE_BACKUP_KEY);
+    if (raw) {
+      const b = JSON.parse(raw);
+      b.flushed = true;
+      localStorage.setItem(LIVE_BACKUP_KEY, JSON.stringify(b));
+    }
+  } catch (e) {}
+
+  const payload = {
+    name: state.studentName,
+    className: state.studentClass,
+    mode: `'${modeText}`,
+    score: totalScore,
+    accuracy: accuracy,
+    maxStreak: [1, 2, 3].filter(id => getBestScore(id) > 0).length,
+    gameId: GAME_ID
+  };
+
+  saveFallbackLeaderboard({ ...payload, mode: modeText, timeSec: totalTimeSec });
+
+  if (isScriptConfigured()) {
+    try {
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {}
+  }
+}
+
+function getFallbackLeaderboard() {
+  try {
+    const list = JSON.parse(localStorage.getItem(FALLBACK_LB_KEY) || "[]");
+    return Array.isArray(list) ? buildUniqueRankedLeaderboard(list) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveFallbackLeaderboard(record) {
+  const list = getFallbackLeaderboard();
+  list.push(record);
+  const ranked = buildUniqueRankedLeaderboard(list);
+  try {
+    localStorage.setItem(FALLBACK_LB_KEY, JSON.stringify(ranked.slice(0, 150)));
+  } catch (e) {}
+  return ranked;
+}
+
+async function syncOverallResultToServer() {
+  const totalScore = getOfficialTotal();
+  const totalTimeSec = getOfficialTotalTimeSec();
+  const accuracy = Math.round((totalScore / 350) * 100);
+  const crystals = [1, 2, 3].filter(id => getBestScore(id) > 0).length;
+  const timeStr = formatDuration(totalTimeSec);
+  const detailStr = `M1:${getBestScore(1)} | M2:${getBestScore(2)} | M3:${getBestScore(3)}`;
+  const modeText = `${timeStr} | ${detailStr}`;
+
+  const payload = {
+    name: state.studentName,
+    className: state.studentClass,
+    mode: `'${modeText}`,
+    score: totalScore,
+    accuracy: accuracy,
+    maxStreak: crystals,
+    gameId: GAME_ID
+  };
+
+  const localRanked = saveFallbackLeaderboard({ ...payload, mode: modeText, timeSec: totalTimeSec });
+
+  if (!isScriptConfigured()) {
+    onlineLeaderboard = localRanked;
+    const idx = onlineLeaderboard.findIndex(x => normalizeStudentKey(x.name, x.className) === normalizeStudentKey(state.studentName, state.studentClass));
+    return { online: false, rank: idx !== -1 ? idx + 1 : 1, total: onlineLeaderboard.length };
+  }
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+
+    await new Promise(r => setTimeout(r, 850));
+
+    const qParams = new URLSearchParams({
+      gameId: GAME_ID,
+      name: state.studentName,
+      className: state.studentClass
+    });
+    if (isAdminMode) {
+      qParams.set('adminUser', adminCreds.user);
+      qParams.set('adminPass', adminCreds.pass);
+    }
+    const res = await fetch(`${SCRIPT_URL}?${qParams.toString()}`);
+    const data = await res.json();
+    if (data && Array.isArray(data.items)) {
+      const ranked = buildUniqueRankedLeaderboard(data.items);
+      onlineLeaderboard = ranked;
+      return { online: true, rank: data.bestRank || null, total: data.total || ranked.length };
+    } else if (Array.isArray(data)) {
+      const sorted = buildUniqueRankedLeaderboard(data).map((it, i) => ({ ...it, rank: i + 1 }));
+      const myKey = normalizeStudentKey(state.studentName, state.studentClass);
+      const found = sorted.find(x => normalizeStudentKey(x.name, x.className) === myKey);
+      onlineLeaderboard = isAdminMode ? sorted : sorted.filter(x => normalizeStudentKey(x.name, x.className) === myKey);
+      return { online: true, rank: found ? found.rank : null, total: sorted.length };
+    }
+  } catch (e) {}
+
+  onlineLeaderboard = localRanked;
+  return { online: false, rank: null, total: localRanked.length };
+}
+
+function toggleAdminAuth() {
+  if (isAdminMode) {
+    isAdminMode = false;
+    adminCreds = { user: "", pass: "" };
+    updateAdminUI();
+    refreshLeaderboard();
+  } else {
+    document.getElementById('admin-err-text').style.display = 'none';
+    document.getElementById('admin-user-inp').value = '';
+    document.getElementById('admin-pass-inp').value = '';
+    document.getElementById('admin-login-overlay').style.display = 'flex';
+    setTimeout(() => document.getElementById('admin-user-inp').focus(), 60);
+  }
+}
+
+function closeAdminLoginModal() {
+  document.getElementById('admin-login-overlay').style.display = 'none';
+}
+
+function submitAdminLogin() {
+  const u = document.getElementById('admin-user-inp').value.trim();
+  const p = document.getElementById('admin-pass-inp').value.trim();
+  if (u === 'admin' && p === '235711') {
+    isAdminMode = true;
+    adminCreds = { user: u, pass: p };
+    closeAdminLoginModal();
+    updateAdminUI();
+    refreshLeaderboard();
+  } else {
+    document.getElementById('admin-err-text').style.display = 'block';
+  }
+}
+
+function updateAdminUI() {
+  const btn = document.getElementById('admin-toggle-btn');
+  const title = document.getElementById('lb-main-title');
+  if (isAdminMode) {
+    btn.textContent = '🔓 Thoát Admin';
+    btn.className = 'btn btn-outline';
+    btn.style.padding = '7px 13px';
+    btn.style.fontSize = '13px';
+    btn.style.borderColor = '#f43f5e';
+    btn.style.color = '#fda4af';
+    title.innerHTML = '🏆 TOÀN BỘ BẢNG XẾP HẠNG (GIÁO VIÊN)';
+  } else {
+    btn.textContent = '🔐 Giáo viên (Admin)';
+    btn.className = 'btn btn-warning';
+    btn.style.padding = '7px 13px';
+    btn.style.fontSize = '13px';
+    title.innerHTML = '🏅 THÀNH TÍCH &amp; THỨ HẠNG CỦA EM • TOÁN 7';
+  }
+}
+
+async function openLeaderboardModal() {
+  if (state.activeStage && state.activeStage !== "secret" && !state.runFinalized) {
+    sendSuddenExitRecord();
+  }
+  document.getElementById('leaderboard-overlay').style.display = 'flex';
+  await refreshLeaderboard();
+}
+
+function closeLeaderboardModal() {
+  document.getElementById('leaderboard-overlay').style.display = 'none';
+}
+
+async function refreshLeaderboard() {
+  const tbody = document.getElementById('leaderboard-tbody');
+  const statusEl = document.getElementById('lb-status-text');
+  tbody.innerHTML = `<tr><td colspan="6" style="padding:20px; color:#38bdf8; font-weight:700;">⏳ Đang tải bảng xếp hạng trực tuyến...</td></tr>`;
+
+  if (isScriptConfigured()) {
+    try {
+      const qParams = new URLSearchParams({
+        gameId: GAME_ID,
+        name: state.studentName || '',
+        className: state.studentClass || ''
+      });
+      if (isAdminMode) {
+        qParams.set('adminUser', adminCreds.user);
+        qParams.set('adminPass', adminCreds.pass);
+      }
+      const res = await fetch(`${SCRIPT_URL}?${qParams.toString()}`);
+      const data = await res.json();
+      if (data && Array.isArray(data.items)) {
+        onlineLeaderboard = buildUniqueRankedLeaderboard(data.items);
+        if (!isAdminMode && data.bestRank && onlineLeaderboard.length > 0) {
+          onlineLeaderboard[0].rank = data.bestRank;
+        }
+        statusEl.textContent = isAdminMode
+          ? `Chế độ Giáo viên • Hiển thị toàn bộ ${data.total} lượt tham gia`
+          : `Chế độ Học sinh • Chỉ hiển thị thành tích của em (Tổng ${data.total} lượt toàn lớp)`;
+        renderLeaderboardRows();
+        return;
+      } else if (Array.isArray(data)) {
+        const sorted = buildUniqueRankedLeaderboard(data).map((it, i) => ({ ...it, rank: i + 1 }));
+        const myKey = normalizeStudentKey(state.studentName, state.studentClass);
+        onlineLeaderboard = isAdminMode
+          ? sorted
+          : (state.studentName ? sorted.filter(x => normalizeStudentKey(x.name, x.className) === myKey) : []);
+        statusEl.textContent = isAdminMode
+          ? `Chế độ Giáo viên • Hiển thị toàn bộ ${sorted.length} lượt tham gia`
+          : `Chế độ Học sinh • Chỉ hiển thị thành tích của em (Tổng ${sorted.length} lượt toàn lớp)`;
+        renderLeaderboardRows();
+        return;
+      }
+    } catch (e) {
+      statusEl.textContent = 'Không thể kết nối máy chủ, hiển thị dữ liệu lưu trên máy';
+    }
+  }
+
+  const localAll = getFallbackLeaderboard().map((it, i) => ({ ...it, rank: i + 1 }));
+  const myKey = normalizeStudentKey(state.studentName, state.studentClass);
+  onlineLeaderboard = isAdminMode
+    ? localAll
+    : (state.studentName ? localAll.filter(x => normalizeStudentKey(x.name, x.className) === myKey) : []);
+  renderLeaderboardRows();
+}
+
+function renderLeaderboardRows() {
+  const tbody = document.getElementById('leaderboard-tbody');
+  tbody.innerHTML = '';
+
+  if (!onlineLeaderboard || onlineLeaderboard.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="padding:20px; color:#94a3b8;">Chưa có dữ liệu. Hãy nhập Họ tên &amp; Lớp và hoàn thành màn chơi đầu tiên!</td></tr>`;
+    return;
+  }
+
+  const myKey = normalizeStudentKey(state.studentName, state.studentClass);
+
+  onlineLeaderboard.forEach((item, idx) => {
+    const rank = item.rank || (idx + 1);
+    const isMe = myKey && normalizeStudentKey(item.name, item.className) === myKey;
+    const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+
+    const rawMode = String(item.mode || '').replace(/^'/, '');
+    const parts = rawMode.split('|');
+    const detailPart = parts[1] ? parts[1].trim() : '—';
+    const timeStr = formatDuration(item.timeSec);
+
+    const tr = document.createElement('tr');
+    if (isMe) tr.style.background = 'rgba(251, 191, 36, 0.16)';
+    tr.innerHTML = `
+      <td style="font-size:16px;">${medal}</td>
+      <td style="text-align:left; font-weight:700; color:#fff;">${escapeHtml(item.name)} ${isMe ? '<span style="color:#fde047;">(Bạn)</span>' : ''}</td>
+      <td style="color:#38bdf8; font-weight:700;">${escapeHtml(item.className)}</td>
+      <td style="color:#fde047; font-weight:800;">${Number(item.score)} / 350 đ</td>
+      <td style="font-size:12.5px; color:#cbd5e1;">${escapeHtml(detailPart)}</td>
+      <td style="font-family:monospace; color:#34d399;">⏱️ ${escapeHtml(timeStr)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ==================== 4. THREE.JS 3D FANTASY WORLD ENGINE (3 MÀN – 3 HOẠT ĐỘNG KHÁC NHAU) ====================
+let scene, camera, renderer, playerGroup, leftLeg, rightLeg, leftArm, rightArm, staffOrb;
+let tunicMesh, hatMesh, capeMesh;
+let worldGroup, particles, portalMesh;
+let stage2HouseParts = []; // 6 phần của Lâu đài Sa Mạc ở Vòng 2
+let stage3FlowerPatches = []; // 6 khóm hoa pha lê nở rộ ở Vòng 3
+let workAnimTimer = 0; // Hiệu ứng nhân vật vung quyền trượng xây nhà / tưới hoa
+let clock = new THREE.Clock();
+
+// Tọa độ các trạm đứng của nhân vật cho từng vòng (không còn chạy thẳng 1 kiểu)
+const STAGE_WAYPOINTS = {
+  1: [ // Vòng 1: Chạy dọc dòng suối cầu vồng trong rừng
+    { x: 0, z: -16 }, { x: 0, z: -32 }, { x: 0, z: -48 },
+    { x: 0, z: -64 }, { x: 0, z: -80 }, { x: 0, z: -96 }
+  ],
+  2: [ // Vòng 2: Đi vòng quanh công trường 6 mặt của Lâu đài Sa Mạc để xây dựng từng phần
+    { x: -5.5, z: -10 }, { x: 5.5, z: -10 }, { x: 6.5, z: -18 },
+    { x: -6.5, z: -18 }, { x: -4.5, z: -25 }, { x: 4.5, z: -25 }
+  ],
+  3: [ // Vòng 3: Đi qua 6 luống đất quanh Đài Phun Nước để gieo hạt & tưới hoa nở
+    { x: -5.2, z: -9 }, { x: 5.2, z: -9 }, { x: -6.8, z: -17 },
+    { x: 6.8, z: -17 }, { x: -4.8, z: -25 }, { x: 4.8, z: -25 }
+  ]
+};
+
+function init3D() {
+  const container = document.getElementById("game-container");
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b132b);
+  scene.fog = new THREE.FogExp2(0x0b132b, 0.015);
+
+  camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 220);
+  camera.position.set(0, 5.5, 11);
+
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  container.appendChild(renderer.domElement);
+
+  const ambient = new THREE.AmbientLight(0xffffff, 0.78);
+  scene.add(ambient);
+
+  const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.2);
+  dirLight.position.set(14, 26, 16);
+  dirLight.castShadow = true;
+  scene.add(dirLight);
+
+  worldGroup = new THREE.Group();
+  scene.add(worldGroup);
+
+  buildFantasyCharacter();
+  buildEnvironment("forest");
+  createMagicParticles();
+
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  animate3D();
+}
+
+function buildFantasyCharacter() {
+  playerGroup = new THREE.Group();
+
+  const skinMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.45 });
+  const tunicMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.5 });
+  const bagMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.65 });
+  const hatMat = new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.5 });
+  const pantsMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 });
+
+  tunicMesh = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.12, 0.56), tunicMat);
+  tunicMesh.position.y = 1.35;
+  tunicMesh.castShadow = true;
+  playerGroup.add(tunicMesh);
+
+  capeMesh = new THREE.Mesh(new THREE.BoxGeometry(0.86, 1.05, 0.08), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.25 }));
+  capeMesh.position.set(0, 1.32, 0.32);
+  capeMesh.rotation.x = 0.14;
+  playerGroup.add(capeMesh);
+
+  const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.78, 0.36), bagMat);
+  backpack.position.set(0, 1.42, 0.48);
+  playerGroup.add(backpack);
+
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.75, 0.75), skinMat);
+  head.position.y = 2.35;
+  playerGroup.add(head);
+
+  const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.08, 20), hatMat);
+  hatBrim.position.y = 2.75;
+  playerGroup.add(hatBrim);
+  hatMesh = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.75, 20), hatMat);
+  hatMesh.position.y = 3.12;
+  hatMesh.rotation.x = -0.12;
+  playerGroup.add(hatMesh);
+
+  leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.8, 0.35), pantsMat);
+  leftLeg.position.set(-0.24, 0.4, 0);
+  playerGroup.add(leftLeg);
+
+  rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.8, 0.35), pantsMat);
+  rightLeg.position.set(0.24, 0.4, 0);
+  playerGroup.add(rightLeg);
+
+  leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.85, 0.26), skinMat);
+  leftArm.position.set(-0.62, 1.35, 0);
+  playerGroup.add(leftArm);
+
+  rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.85, 0.26), skinMat);
+  rightArm.position.set(0.62, 1.35, 0);
+
+  const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.8, 8), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.6 }));
+  staff.position.set(0, -0.1, -0.35);
+  staff.rotation.x = Math.PI / 3;
+  rightArm.add(staff);
+
+  staffOrb = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.9 }));
+  staffOrb.position.set(0, 0.35, -1.1);
+  rightArm.add(staffOrb);
+
+  playerGroup.add(rightArm);
+  scene.add(playerGroup);
+}
+
+function updateAvatarOutfit() {
+  const style = document.getElementById("avatar-style").value;
+  state.avatarStyle = style;
+  if (style === "explorer") {
+    tunicMesh.material.color.setHex(0x2563eb);
+    hatMesh.material.color.setHex(0x1e1b4b);
+    capeMesh.material.color.setHex(0x38bdf8);
+  } else if (style === "mage") {
+    tunicMesh.material.color.setHex(0x7e22ce);
+    hatMesh.material.color.setHex(0x4c1d95);
+    capeMesh.material.color.setHex(0xf472b6);
+  } else {
+    tunicMesh.material.color.setHex(0x059669);
+    hatMesh.material.color.setHex(0x064e3b);
+    capeMesh.material.color.setHex(0xfbbf24);
+  }
+}
+
+function buildEnvironment(theme) {
+  while (worldGroup.children.length > 0) {
+    worldGroup.remove(worldGroup.children[0]);
+  }
+  stage2HouseParts = [];
+  stage3FlowerPatches = [];
+
+  if (theme === "forest") {
+    // ==================== VÒNG 1: RỪNG THỜI GIAN (CHẠY QUA CÁC TRẠM SUỐI) ====================
+    scene.background = new THREE.Color(0x07261e);
+    scene.fog = new THREE.FogExp2(0x07261e, 0.015);
+
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(160, 200),
+      new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.88 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.z = -55;
+    worldGroup.add(ground);
+
+    const stepColors = [0x38bdf8, 0x818cf8, 0xc084fc, 0xf472b6, 0xfbbf24, 0x34d399];
+    for (let s = 0; s < 38; s++) {
+      const col = stepColors[s % stepColors.length];
+      const tile = new THREE.Mesh(
+        new THREE.BoxGeometry(4.4, 0.18, 2.4),
+        new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.35, roughness: 0.3 })
+      );
+      tile.position.set(0, 0.09, 4 - s * 3.0);
+      worldGroup.add(tile);
+    }
+
+    for (let i = 1; i <= 6; i++) {
+      const zPos = -i * 16;
+      const pillarMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.35, roughness: 0.35 });
+      const leftP = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.48, 4.2, 12), pillarMat);
+      leftP.position.set(-2.6, 2.1, zPos);
+      const rightP = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.48, 4.2, 12), pillarMat);
+      rightP.position.set(2.6, 2.1, zPos);
+      const archRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.6, 0.25, 12, 32, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.55 })
+      );
+      archRing.position.set(0, 4.1, zPos);
+      worldGroup.add(leftP, rightP, archRing);
+
+      for (let side of [-1, 1]) {
+        const xPos = side * (6.2 + Math.random() * 4);
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.58, 2.8, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+        trunk.position.set(xPos, 1.4, zPos + 4);
+        const leaves = new THREE.Mesh(new THREE.ConeGeometry(2.3, 4.8, 8), new THREE.MeshStandardMaterial({ color: 0x10b981 }));
+        leaves.position.set(xPos, 4.5, zPos + 4);
+        worldGroup.add(trunk, leaves);
+      }
+    }
+
+    portalMesh = new THREE.Mesh(
+      new THREE.OctahedronGeometry(2.0, 0),
+      new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.85 })
+    );
+    portalMesh.position.set(0, 3.4, -106);
+    worldGroup.add(portalMesh);
+
+  } else if (theme === "desert") {
+    // ==================== VÒNG 2: CÔNG TRƯỜNG XÂY LÂU ĐÀI SA MẠC ====================
+    scene.background = new THREE.Color(0x451a03);
+    scene.fog = new THREE.FogExp2(0x451a03, 0.014);
+
+    const sand = new THREE.Mesh(
+      new THREE.PlaneGeometry(160, 160),
+      new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.9 })
+    );
+    sand.rotation.x = -Math.PI / 2;
+    sand.position.z = -25;
+    worldGroup.add(sand);
+
+    // Nền móng sân công trường ở trung tâm (x = 0, z = -18)
+    const siteBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(9.5, 10.2, 0.3, 16),
+      new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.8 })
+    );
+    siteBase.position.set(0, 0.15, -18);
+    worldGroup.add(siteBase);
+
+    // Kim tự tháp trang trí xung quanh
+    [[-16, -12], [16, -14], [-18, -32], [18, -30]].forEach(([px, pz]) => {
+      const pyr = new THREE.Mesh(new THREE.ConeGeometry(4.5, 6.5, 4), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
+      pyr.position.set(px, 3.25, pz);
+      worldGroup.add(pyr);
+    });
+
+    // 6 BỘ PHẬN CỦA LÂU ĐÀI SA MẠC (Ẩn ban đầu, mỗi câu trả lời sẽ xây lên 1 phần!)
+    const castleCenterZ = -18;
+
+    // Phần 1: Nền móng đá hoa cương
+    const part1 = new THREE.Mesh(
+      new THREE.BoxGeometry(7.2, 0.8, 6.2),
+      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 })
+    );
+    part1.position.set(0, 0.7, castleCenterZ);
+    part1.visible = false;
+    worldGroup.add(part1);
+
+    // Phần 2: Tầng trệt lâu đài & cổng vòm
+    const part2 = new THREE.Group();
+    const body1 = new THREE.Mesh(new THREE.BoxGeometry(6.2, 2.4, 5.2), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.4 }));
+    body1.position.y = 2.3;
+    const door = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.8, 5.4), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+    door.position.y = 2.0;
+    part2.add(body1, door);
+    part2.position.set(0, 0, castleCenterZ);
+    part2.visible = false;
+    worldGroup.add(part2);
+
+    // Phần 3: Hai tháp canh bên trái & phải
+    const part3 = new THREE.Group();
+    [-3.4, 3.4].forEach(tx => {
+      const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.1, 4.6, 12), new THREE.MeshStandardMaterial({ color: 0xfde68a }));
+      tower.position.set(tx, 2.6, 0);
+      part3.add(tower);
+    });
+    part3.position.set(0, 0, castleCenterZ);
+    part3.visible = false;
+    worldGroup.add(part3);
+
+    // Phần 4: Tầng tháp trung tâm & cửa sổ ánh sáng
+    const part4 = new THREE.Group();
+    const upperBody = new THREE.Mesh(new THREE.BoxGeometry(4.0, 2.2, 3.6), new THREE.MeshStandardMaterial({ color: 0xfbbf24 }));
+    upperBody.position.y = 4.6;
+    const win = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 3.8), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.8 }));
+    win.position.y = 4.6;
+    part4.add(upperBody, win);
+    part4.position.set(0, 0, castleCenterZ);
+    part4.visible = false;
+    worldGroup.add(part4);
+
+    // Phần 5: Hệ thống mái ngói đỏ hoàng gia
+    const part5 = new THREE.Group();
+    const mainRoof = new THREE.Mesh(new THREE.ConeGeometry(3.4, 2.6, 4), new THREE.MeshStandardMaterial({ color: 0xdc2626 }));
+    mainRoof.position.y = 7.0;
+    mainRoof.rotation.y = Math.PI / 4;
+    [-3.4, 3.4].forEach(tx => {
+      const tRoof = new THREE.Mesh(new THREE.ConeGeometry(1.3, 1.8, 12), new THREE.MeshStandardMaterial({ color: 0xb91c1c }));
+      tRoof.position.set(tx, 5.8, 0);
+      part5.add(tRoof);
+    });
+    part5.add(mainRoof);
+    part5.position.set(0, 0, castleCenterZ);
+    part5.visible = false;
+    worldGroup.add(part5);
+
+    // Phần 6: Viên Pha Lê Vô Tỉ tỏa sáng trên đỉnh tháp
+    const part6 = new THREE.Group();
+    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.25, 1.2, 8), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8 }));
+    spire.position.y = 8.8;
+    portalMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.95, 0), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.95 }));
+    portalMesh.position.y = 10.2;
+    part6.add(spire, portalMesh);
+    part6.position.set(0, 0, castleCenterZ);
+    part6.visible = false;
+    worldGroup.add(part6);
+
+    stage2HouseParts = [part1, part2, part3, part4, part5, part6];
+
+  } else {
+    // ==================== VÒNG 3: KHU VƯỜN GIEO TRỒNG HOA PHA LÊ ====================
+    scene.background = new THREE.Color(0x132a2e);
+    scene.fog = new THREE.FogExp2(0x132a2e, 0.014);
+
+    // Thảm cỏ xanh ngọc bích
+    const meadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(160, 160),
+      new THREE.MeshStandardMaterial({ color: 0x065f46, roughness: 0.85 })
+    );
+    meadow.rotation.x = -Math.PI / 2;
+    meadow.position.z = -25;
+    worldGroup.add(meadow);
+
+    // Đài phun nước pha lê trung tâm khu vườn (x = 0, z = -17)
+    const fountainBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.2, 3.6, 0.8, 20),
+      new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
+    );
+    fountainBase.position.set(0, 0.4, -17);
+    const fountainWater = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.8, 2.8, 0.85, 20),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.6 })
+    );
+    fountainWater.position.set(0, 0.42, -17);
+    portalMesh = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.1, 0),
+      new THREE.MeshStandardMaterial({ color: 0xf472b6, emissive: 0xdb2777, emissiveIntensity: 0.85 })
+    );
+    portalMesh.position.set(0, 2.5, -17);
+    worldGroup.add(fountainBase, fountainWater, portalMesh);
+
+    // 6 LUỐNG ĐẤT TRỒNG HOA (Mỗi câu trả lời sẽ gieo hạt & nở ra một khóm hoa pha lê rực rỡ!)
+    const bedCoords = [
+      [-5.2, -9], [5.2, -9],
+      [-6.8, -17], [6.8, -17],
+      [-4.8, -25], [4.8, -25]
+    ];
+    const flowerColors = [0xf472b6, 0xfbbf24, 0x38bdf8, 0xc084fc, 0xfb7185, 0x34d399];
+
+    bedCoords.forEach(([bx, bz], idx) => {
+      // Luống đất nâu
+      const soil = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.8, 2.0, 0.25, 14),
+        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.95 })
+      );
+      soil.position.set(bx, 0.12, bz);
+      worldGroup.add(soil);
+
+      // Khóm hoa 3D (ẩn ban đầu, sẽ mọc lên khi hoàn thành trạm)
+      const patchGroup = new THREE.Group();
+      patchGroup.position.set(bx, 0.25, bz);
+      const fColor = flowerColors[idx % flowerColors.length];
+
+      for (let f = 0; f < 5; f++) {
+        const angle = (f / 5) * Math.PI * 2;
+        const r = f === 0 ? 0 : 0.85;
+        const fx = Math.cos(angle) * r;
+        const fz = Math.sin(angle) * r;
+        const stemH = f === 0 ? 1.8 : 1.3;
+
+        const stem = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.06, 0.08, stemH, 8),
+          new THREE.MeshStandardMaterial({ color: 0x22c55e })
+        );
+        stem.position.set(fx, stemH / 2, fz);
+
+        const blossom = new THREE.Group();
+        blossom.position.set(fx, stemH, fz);
+        for (let p = 0; p < 5; p++) {
+          const pAng = (p / 5) * Math.PI * 2;
+          const petal = new THREE.Mesh(
+            new THREE.SphereGeometry(0.28, 10, 10),
+            new THREE.MeshStandardMaterial({ color: fColor, emissive: fColor, emissiveIntensity: 0.45 })
+          );
+          petal.scale.set(1.2, 0.5, 0.8);
+          petal.position.set(Math.cos(pAng) * 0.28, 0, Math.sin(pAng) * 0.28);
+          petal.rotation.y = -pAng;
+          blossom.add(petal);
+        }
+        const center = new THREE.Mesh(
+          new THREE.SphereGeometry(0.2, 10, 10),
+          new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.7 })
+        );
+        blossom.add(center);
+        patchGroup.add(stem, blossom);
+      }
+
+      patchGroup.visible = false;
+      patchGroup.scale.set(0.01, 0.01, 0.01);
+      worldGroup.add(patchGroup);
+      stage3FlowerPatches.push(patchGroup);
+    });
+  }
+
+  state.playerX = 0;
+  state.playerZ = 0;
+  playerGroup.position.set(0, 0, 0);
+  playerGroup.rotation.y = 0;
+}
+
+function createMagicParticles() {
+  const count = 260;
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(count * 3);
+  for (let i = 0; i < count * 3; i += 3) {
+    pos[i] = (Math.random() - 0.5) * 44;
+    pos[i + 1] = Math.random() * 14;
+    pos[i + 2] = -Math.random() * 110 + 10;
+  }
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({ color: 0xfde047, size: 0.24, transparent: true, opacity: 0.85 });
+  particles = new THREE.Points(geo, mat);
+  scene.add(particles);
+}
+
+function toggleCameraAngle() {
+  state.camMode = (state.camMode + 1) % 2;
+}
+
+function triggerStageActionEffect(completedIdx) {
+  workAnimTimer = 1.2; // Nhân vật vung quyền trượng phép thuật
+  const banner = document.getElementById("action-toast-center");
+
+  if (state.activeStage === 2) {
+    SoundFX.buildHammer();
+    const partNames = [
+      "🧱 Đã đặt nền móng đá hoa cương!",
+      "🏛️ Đã dựng xong tầng trệt & cổng vòm lâu đài!",
+      "🗼 Đã xây xong hai tháp canh hai bên!",
+      "🪟 Đã hoàn thiện tầng tháp trung tâm!",
+      "🏯 Đã lợp xong mái ngói hoàng gia!",
+      "💎 Đã gắn Pha Lê Vô Tỉ lên đỉnh lâu đài!"
+    ];
+    if (stage2HouseParts[completedIdx]) {
+      stage2HouseParts[completedIdx].visible = true;
+    }
+    banner.textContent = partNames[completedIdx] || "🏗️ Đang xây dựng lâu đài...";
+    banner.style.display = "block";
+    setTimeout(() => { banner.style.display = "none"; }, 2200);
+  } else if (state.activeStage === 3) {
+    SoundFX.bloomMagic();
+    const flowerNames = [
+      "🌱 Khóm hoa Hồng Ngọc đã nở rộ!",
+      "🌻 Khóm hoa Hướng Dương Pha Lê đã bung cánh!",
+      "💠 Khóm hoa Thanh Ngọc tỏa sáng!",
+      "🪻 Khóm hoa Oải Hương Số Thực đã nở!",
+      "🌹 Khóm hoa Tường Vi rực rỡ sắc màu!",
+      "🌺 Vườn hoa Pha Lê đã nở rộ toàn khu vườn!"
+    ];
+    if (stage3FlowerPatches[completedIdx]) {
+      stage3FlowerPatches[completedIdx].visible = true;
+      stage3FlowerPatches[completedIdx].scale.set(1, 1, 1);
+    }
+    banner.textContent = flowerNames[completedIdx] || "🌺 Đang gieo trồng hoa...";
+    banner.style.display = "block";
+    setTimeout(() => { banner.style.display = "none"; }, 2200);
+  }
+}
+
+function animate3D() {
+  requestAnimationFrame(animate3D);
+  const dt = clock.getDelta();
+  const elapsed = clock.getElapsedTime();
+
+  if (portalMesh) {
+    portalMesh.rotation.y += dt * 1.6;
+  }
+  if (staffOrb) {
+    staffOrb.rotation.y += dt * 3;
+  }
+  if (particles) {
+    particles.position.y = Math.sin(elapsed * 0.9) * 0.4;
+  }
+
+  // Hiệu ứng vung quyền trượng khi xây nhà / trồng hoa
+  if (workAnimTimer > 0) {
+    workAnimTimer -= dt;
+    rightArm.rotation.x = -1.2 + Math.sin(elapsed * 20) * 0.5;
+  } else if (!state.isMoving) {
+    rightArm.rotation.x = 0;
+  }
+
+  // Di chuyển 2D (X, Z) đến đúng vị trí trạm/công trình/luống hoa
+  if (state.isMoving) {
+    const dx = state.targetX - state.playerX;
+    const dz = state.targetZ - state.playerZ;
+    const dist = Math.hypot(dx, dz);
+    const speed = 13.5;
+
+    if (dist > 0.15) {
+      const step = Math.min(dist, speed * dt);
+      state.playerX += (dx / dist) * step;
+      state.playerZ += (dz / dist) * step;
+      // Xoay mặt nhân vật theo hướng di chuyển
+      playerGroup.rotation.y = Math.atan2(-dx, -dz);
+
+      const prevSin = Math.sin((elapsed - dt) * 14);
+      const currSin = Math.sin(elapsed * 14);
+      if ((prevSin < 0 && currSin >= 0) || (prevSin > 0 && currSin <= 0)) {
+        SoundFX.footstep();
+      }
+      leftLeg.rotation.x = currSin * 0.65;
+      rightLeg.rotation.x = -currSin * 0.65;
+      leftArm.rotation.x = -Math.sin(elapsed * 14) * 0.45;
+      rightArm.rotation.x = Math.sin(elapsed * 14) * 0.35;
+      playerGroup.position.y = Math.abs(Math.sin(elapsed * 14)) * 0.18;
+    } else {
+      state.playerX = state.targetX;
+      state.playerZ = state.targetZ;
+      state.isMoving = false;
+      leftLeg.rotation.x = rightLeg.rotation.x = leftArm.rotation.x = 0;
+      playerGroup.position.y = 0;
+
+      // Ở Vòng 2 & 3, quay mặt nhân vật về phía công trình/đài phun nước trung tâm
+      if (state.activeStage === 2 || state.activeStage === 3) {
+        playerGroup.rotation.y = Math.atan2(state.playerX, state.playerZ + 18);
+      } else {
+        playerGroup.rotation.y = 0;
+      }
+      openCurrentQuestion();
+    }
+  } else {
+    playerGroup.position.y = Math.sin(elapsed * 3) * 0.06;
+  }
+
+  playerGroup.position.x = state.playerX;
+  playerGroup.position.z = state.playerZ;
+
+  // Góc nhìn Camera linh hoạt theo từng vòng
+  if (state.activeStage === 2 || state.activeStage === 3) {
+    // Vòng 2 (Xây lâu đài) & Vòng 3 (Trồng vườn hoa): Camera bao quát cả nhân vật và công trình trung tâm
+    if (state.camMode === 0) {
+      camera.position.lerp(new THREE.Vector3(state.playerX * 0.5, 7.8, state.playerZ + 12.5), 0.08);
+      camera.lookAt(0, 2.5, -18);
+    } else {
+      camera.position.lerp(new THREE.Vector3(0, 15.5, -2.5), 0.08);
+      camera.lookAt(0, 2.0, -18);
+    }
+  } else {
+    // Vòng 1 & Sảnh chính
+    if (state.camMode === 0) {
+      camera.position.set(0, 5.2, state.playerZ + 9.5);
+      camera.lookAt(0, 2.1, state.playerZ - 6);
+    } else {
+      camera.position.set(6.5, 9.5, state.playerZ + 12.5);
+      camera.lookAt(0, 2.0, state.playerZ - 8);
+    }
+  }
+
+  renderer.render(scene, camera);
+}
+
+// ==================== 5. LOGIC LUỒNG CHƠI & UI ====================
+function renderHub() {
+  const container = document.getElementById("stage-cards-container");
+  container.innerHTML = "";
+
+  STAGE_META.forEach(st => {
+    const [r1, r2] = state.scores[st.id];
+    const attemptsUsed = (r1 !== null ? 1 : 0) + (r2 !== null ? 1 : 0);
+    const best = getBestScore(st.id);
+
+    if (attemptsUsed > 0) {
+      document.getElementById(`crys-${st.id}`).classList.add("unlocked");
+    }
+
+    const box = document.createElement("div");
+    box.className = `stage-box ${attemptsUsed < 2 ? "active-stage" : ""}`;
+    box.innerHTML = `
+      <div>
+        <div class="stage-art">
+          ${STAGE_ARTWORKS[st.id]}
+          <span class="stage-art-badge" style="background:rgba(15,23,42,0.82); color:${st.color}; border:1px solid ${st.color};">${st.level}</span>
+          <span class="stage-art-badge" style="background:rgba(15,23,42,0.82); color:#f8fafc;">Lượt: ${attemptsUsed}/2</span>
+        </div>
+        <div class="stage-body">
+          <div>
+            <div style="font-weight:800; font-size:15px; color:#f8fafc; margin-bottom:2px;">${st.name}</div>
+            <div style="font-size:11.5px; color:#fde047; font-weight:700; margin-bottom:3px;">${st.taskLabel}</div>
+            <div style="font-size:11.5px; color:#94a3b8; margin-bottom:8px;">${st.lesson}</div>
+            <div style="font-size:12px; background:rgba(30,41,59,0.88); border:1px solid #334155; padding:7px 9px; border-radius:10px; color:#e2e8f0;">
+              <div>Lượt 1: <b>${r1 !== null ? r1 + " đ" : "—"}</b> • Lượt 2: <b>${r2 !== null ? r2 + " đ" : "—"}</b></div>
+              <div style="color:#fde047; margin-top:2px;">Cao nhất: <b>${best}/${st.maxScore} đ</b></div>
+            </div>
+          </div>
+          <button class="btn ${attemptsUsed >= 2 ? "btn-outline" : "btn-primary"}" style="width:100%; font-size:13px; margin-top:6px;"
+            ${attemptsUsed >= 2 ? "disabled" : ""} onclick="startStage(${st.id})">
+            ${attemptsUsed === 0 ? "▶️ Chơi Lượt 1" : attemptsUsed === 1 ? "🔄 Chơi Lượt 2 (Đề mới)" : "✅ Đã hết 2 lượt"}
+          </button>
+        </div>
+      </div>
+    `;
+    container.appendChild(box);
+  });
+
+  const allThreePlayed = state.scores[1][0] !== null && state.scores[2][0] !== null && state.scores[3][0] !== null;
+  const secretBtn = document.getElementById("btn-secret-quest");
+  if (state.secretCompleted) {
+    secretBtn.disabled = true;
+    secretBtn.textContent = "🏅 Đã hoàn thành";
+  } else if (allThreePlayed) {
+    secretBtn.disabled = false;
+    secretBtn.textContent = "✨ Khám phá ngay";
+  }
+
+  document.getElementById("hub-total-score").textContent = getOfficialTotal();
+  document.getElementById("total-official-score").textContent = getOfficialTotal();
+  document.getElementById("coin-count").textContent = state.coins;
+  document.getElementById("shield-count").textContent = state.shields;
+}
+
+function onStudentFieldChange() {
+  const n = document.getElementById("student-name").value.trim();
+  const c = document.getElementById("student-class").value.trim().toUpperCase();
+  const statusEl = document.getElementById("hub-login-status");
+  if (!n || !c) {
+    statusEl.innerHTML = "⚠️ Nhập đầy đủ <b>Họ tên</b> và <b>Lớp</b> trước khi bắt đầu. Mỗi màn tối đa <b>2 lượt chơi</b> (tự động lưu điểm &amp; thời gian thực tế nếu thoát giữa chừng).";
+    return;
+  }
+  state.studentName = n;
+  state.studentClass = c;
+  loadStudentProgress(n, c);
+  document.getElementById("hud-player").textContent = `🧭 ${n} (${c})`;
+  const tot = getOfficialTotal();
+  statusEl.innerHTML = `✅ Đã nhận diện: <b>${escapeHtml(n)} (${escapeHtml(c)})</b> • Tổng điểm hiện tại: <b>${tot}/350 điểm</b>`;
+  renderHub();
+}
+
+function validateAndSyncStudent() {
+  const n = document.getElementById("student-name").value.trim();
+  const c = document.getElementById("student-class").value.trim().toUpperCase();
+  if (!n || !c) {
+    alert("Em vui lòng nhập đầy đủ Họ tên và Lớp trước khi bắt đầu nhé!");
+    document.getElementById("student-name").focus();
+    return false;
+  }
+  if (n !== state.studentName || c !== state.studentClass) {
+    loadStudentProgress(n, c);
+  }
+  state.studentName = n;
+  state.studentClass = c;
+  try {
+    localStorage.setItem(PLAYER_KEY, JSON.stringify({ name: n, className: c }));
+  } catch (e) {}
+  document.getElementById("hud-player").textContent = `🧭 ${state.studentName} (${state.studentClass})`;
+  return true;
+}
+
+function updateTaskHud() {
+  const taskHud = document.getElementById("task-hud");
+  if (state.activeStage === 2) {
+    taskHud.style.display = "block";
+    document.getElementById("task-hud-title").textContent = "🏗️ TIẾN ĐỘ XÂY DỰNG LÂU ĐÀI SA MẠC";
+    document.getElementById("task-hud-pct").textContent = `${state.tasksCompletedCount} / 6 phần`;
+    document.getElementById("task-hp-fill").style.width = `${(state.tasksCompletedCount / 6) * 100}%`;
+  } else if (state.activeStage === 3) {
+    taskHud.style.display = "block";
+    document.getElementById("task-hud-title").textContent = "🌺 TIẾN ĐỘ GIEO TRỒNG VƯỜN HOA PHA LÊ";
+    document.getElementById("task-hud-pct").textContent = `${state.tasksCompletedCount} / 6 khóm hoa`;
+    document.getElementById("task-hp-fill").style.width = `${(state.tasksCompletedCount / 6) * 100}%`;
+  } else {
+    taskHud.style.display = "none";
+  }
+}
+
+function startStage(stageId) {
+  if (!validateAndSyncStudent()) return;
+  if (state.scores[stageId][0] !== null && state.scores[stageId][1] !== null) {
+    alert("Em đã hoàn thành đủ 2 lượt chơi cho màn này rồi!");
+    renderHub();
+    return;
+  }
+  const runIdx = state.scores[stageId][0] === null ? 0 : 1;
+  state.scores[stageId][runIdx] = 0;
+  saveStudentProgress();
+
+  state.activeStage = stageId;
+  state.activeRunIndex = runIdx;
+  state.questions = runIdx === 0 ? QUESTION_BANK[stageId].run1 : QUESTION_BANK[stageId].run2;
+  state.qIndex = 0;
+  state.runScore = 0;
+  state.runElapsedSec = 0;
+  state.runFinalized = false;
+  state.tasksCompletedCount = 0;
+  state.streak = 0;
+  state.playerX = 0;
+  state.playerZ = 0;
+
+  clearInterval(runTimerInterval);
+  document.getElementById("hud-run-timer").textContent = "⏱️ 00:00";
+  updateLiveBackupSnapshot();
+  runTimerInterval = setInterval(() => {
+    if (state.activeStage && state.activeStage !== "secret" && !state.runFinalized) {
+      state.runElapsedSec++;
+      document.getElementById("hud-run-timer").textContent = `⏱️ ${formatDuration(state.runElapsedSec)}`;
+      updateLiveBackupSnapshot();
+    }
+  }, 1000);
+
+  const meta = STAGE_META[stageId - 1];
+  buildEnvironment(meta.theme);
+
+  document.getElementById("hub-overlay").style.display = "none";
+  document.getElementById("hud-stage").textContent = `${meta.name} (Lượt ${runIdx + 1}/2)`;
+  document.getElementById("hud-bottom").style.display = "flex";
+  updateTaskHud();
+  updateBottomHud();
+
+  const stories = {
+    1: {
+      icon: "🦉",
+      title: "Màn 1: Vượt Suối Rừng Thời Gian",
+      desc: "Chú cú phép thuật dẫn đường: 'Hãy vượt qua 6 trạm kiểm tra dọc dòng suối cầu vồng bằng kiến thức Số thập phân vô hạn tuần hoàn để giải cứu Pha lê Tuần Hoàn!'"
+    },
+    2: {
+      icon: "🏗️",
+      title: "Màn 2: Xây Dựng Lâu Đài Sa Mạc",
+      desc: "Chào mừng Kiến trúc sư nhí đến với Sa Mạc Vô Tỉ! Nhiệm vụ của em là đi quanh công trường, giải mã 6 thử thách Căn bậc hai số học để dựng lên từng phần của Lâu đài Hoàng gia!"
+    },
+    3: {
+      icon: "🌺",
+      title: "Màn 3: Gieo Trồng Vườn Hoa Pha Lê",
+      desc: "Khu vườn trung tâm Vương quốc Số Thực đang ngủ yên! Hãy di chuyển qua 6 luống đất quanh đài phun nước, giải các bài toán Tập hợp số thực ℝ để đánh thức 6 khóm hoa pha lê nở rộ!"
+    }
+  };
+
+  document.getElementById("story-icon").textContent = stories[stageId].icon;
+  document.getElementById("story-title").textContent = stories[stageId].title;
+  document.getElementById("story-desc").textContent = stories[stageId].desc;
+  document.getElementById("story-overlay").style.display = "flex";
+  SoundFX.stageStart();
+  SoundFX.startBgm();
+}
+
+function startSecretQuest() {
+  if (!validateAndSyncStudent()) return;
+  state.activeStage = "secret";
+  state.activeRunIndex = 0;
+  state.questions = QUESTION_BANK.secret;
+  state.qIndex = 0;
+  state.runScore = 0;
+  state.runElapsedSec = 0;
+  state.runFinalized = false;
+  state.playerX = 0;
+  state.playerZ = 0;
+
+  buildEnvironment("forest");
+  document.getElementById("hub-overlay").style.display = "none";
+  document.getElementById("hud-stage").textContent = "✨ Cánh Cổng Tri Thức (Bí Mật)";
+  document.getElementById("hud-bottom").style.display = "flex";
+  document.getElementById("task-hud").style.display = "none";
+  updateBottomHud();
+
+  document.getElementById("story-icon").textContent = "🌌";
+  document.getElementById("story-title").textContent = "Nhiệm Vụ Bí Mật: Cánh Cổng Tri Thức";
+  document.getElementById("story-desc").textContent = "Chúc mừng con đã vượt qua cả ba vùng đất! Đây là 3 câu hỏi tổng hợp cuối chương II để giành danh hiệu Huyền Thoại Vương Quốc Số Thực.";
+  document.getElementById("story-overlay").style.display = "flex";
+}
+
+function dismissStory() {
+  SoundFX.click();
+  SoundFX.startBgm();
+  document.getElementById("story-overlay").style.display = "none";
+  moveToNextCheckpoint();
+}
+
+function moveToNextCheckpoint() {
+  const stageKey = state.activeStage === "secret" ? 1 : state.activeStage;
+  const wpList = STAGE_WAYPOINTS[stageKey] || STAGE_WAYPOINTS[1];
+  const wp = wpList[state.qIndex] || { x: 0, z: -(state.qIndex + 1) * 16 };
+  state.targetX = wp.x;
+  state.targetZ = wp.z;
+  state.isMoving = true;
+}
+
+function updateBottomHud() {
+  const totalQ = state.questions.length;
+  document.getElementById("checkpoint-label").textContent = `Trạm ${state.qIndex}/${totalQ}`;
+  document.getElementById("stage-prog-fill").style.width = `${(state.qIndex / totalQ) * 100}%`;
+  document.getElementById("current-run-score").textContent = state.activeStage === "secret" ? "Nhiệm vụ danh dự" : `Lượt này: ${state.runScore} đ`;
+}
+
+function openCurrentQuestion() {
+  const q = state.questions[state.qIndex];
+  state.hintUsedThisQ = false;
+  state.selectedMcq = null;
+  state.tfAnswers = q.type === "tf" ? new Array(q.statements.length).fill(null) : [];
+  state.orderedItems = [];
+
+  const artId = state.activeStage === "secret" ? 3 : state.activeStage;
+  const banner = document.getElementById("q-scene-banner");
+  banner.innerHTML = `
+    ${STAGE_ARTWORKS[artId]}
+    <div class="scene-banner-content">
+      <div style="font-size:11.5px; text-transform:uppercase; color:#fde047; font-weight:800;">Nhiệm Vụ ${state.qIndex + 1}/${state.questions.length}</div>
+      <div style="font-size:16.5px; font-weight:800;">${q.scene}</div>
+    </div>
+    <div class="scene-banner-content" style="background:rgba(15,23,42,0.78); padding:6px 12px; border-radius:12px; border:1px solid #fbbf24; font-weight:800; color:#fde047;">
+      ${q.points > 0 ? "+" + q.points + " điểm" : "Thưởng"}
+    </div>
+  `;
+
+  const typeNames = { mcq: "Trắc nghiệm 4 lựa chọn", tf: "Đúng / Sai (4 ý)", short: "Trả lời ngắn", order: "Sắp xếp trên trục số" };
+  document.getElementById("q-type-badge").textContent = typeNames[q.type];
+  const promptEl = document.getElementById("q-prompt");
+  promptEl.innerHTML = q.prompt;
+
+  const hintBox = document.getElementById("q-hint-box");
+  hintBox.style.display = "none";
+  hintBox.innerHTML = "💡 Gợi ý từ Khiên Bảo Vệ: " + q.hint;
+
+  const shieldBtn = document.getElementById("btn-use-shield");
+  shieldBtn.disabled = state.shields <= 0;
+  shieldBtn.textContent = `🛡️ Dùng Khiên Gợi Ý (${state.shields})`;
+
+  const area = document.getElementById("q-interaction-area");
+  area.innerHTML = "";
+
+  if (q.type === "mcq") {
+    const grid = document.createElement("div");
+    grid.className = "options-grid";
+    const letters = ["A", "B", "C", "D"];
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.innerHTML = `<span style="background:linear-gradient(135deg,#3b82f6,#6366f1); color:#fff; width:28px; height:28px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0;">${letters[idx]}</span> <span>${opt}</span>`;
+      btn.onclick = () => {
+        SoundFX.select();
+        document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedMcq = idx;
+      };
+      grid.appendChild(btn);
+    });
+    area.appendChild(grid);
+  } else if (q.type === "tf") {
+    q.statements.forEach((st, idx) => {
+      const row = document.createElement("div");
+      row.className = "tf-row";
+      row.innerHTML = `
+        <div style="font-weight:700; font-size:14.5px; color:#1e293b;">${st.text}</div>
+        <div class="tf-btns">
+          <button class="tf-choice" id="tf-${idx}-true" onclick="selectTf(${idx}, true)">Đúng</button>
+          <button class="tf-choice" id="tf-${idx}-false" onclick="selectTf(${idx}, false)">Sai</button>
+        </div>
+      `;
+      area.appendChild(row);
+    });
+  } else if (q.type === "short") {
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.id = "short-answer-input";
+    inp.className = "short-input";
+    inp.placeholder = "Nhập đáp án của em (VD: 9 hoặc 1/9 hoặc -0,2)...";
+    area.appendChild(inp);
+  } else if (q.type === "order") {
+    area.innerHTML = `
+      <div style="font-size:13px; color:#475569; font-weight:700; margin-bottom:5px;">Thứ tự đã xếp (từ bé đến lớn — bấm thẻ để bỏ chọn):</div>
+      <div class="sort-slots" id="sort-slots"></div>
+      <div style="font-size:13px; color:#475569; font-weight:700; margin-bottom:5px;">Kho thẻ số (bấm để đưa lên trục số):</div>
+      <div class="sort-pool" id="sort-pool"></div>
+    `;
+    renderOrderChips(q.items);
+  }
+
+  const fb = document.getElementById("q-feedback");
+  fb.style.display = "none";
+  fb.innerHTML = "";
+  document.getElementById("btn-submit-answer").style.display = "inline-flex";
+  document.getElementById("btn-continue-adventure").style.display = "none";
+  const overlay = document.getElementById("question-overlay");
+  overlay.style.display = "flex";
+
+  typesetMath([promptEl, area, hintBox]);
+}
+
+function selectTf(idx, val) {
+  SoundFX.select();
+  state.tfAnswers[idx] = val;
+  document.getElementById(`tf-${idx}-true`).className = `tf-choice ${val === true ? "active-true" : ""}`;
+  document.getElementById(`tf-${idx}-false`).className = `tf-choice ${val === false ? "active-false" : ""}`;
+}
+
+function renderOrderChips(allItems) {
+  const slots = document.getElementById("sort-slots");
+  const pool = document.getElementById("sort-pool");
+  slots.innerHTML = "";
+  pool.innerHTML = "";
+
+  state.orderedItems.forEach((item, idx) => {
+    const chip = document.createElement("div");
+    chip.className = "sort-chip";
+    chip.innerHTML = item;
+    chip.onclick = () => {
+      SoundFX.click();
+      state.orderedItems.splice(idx, 1);
+      renderOrderChips(allItems);
+    };
+    slots.appendChild(chip);
+  });
+
+  allItems.forEach(item => {
+    if (!state.orderedItems.includes(item)) {
+      const chip = document.createElement("div");
+      chip.className = "sort-chip";
+      chip.innerHTML = item;
+      chip.onclick = () => {
+        SoundFX.select();
+        state.orderedItems.push(item);
+        renderOrderChips(allItems);
+      };
+      pool.appendChild(chip);
+    }
+  });
+
+  typesetMath([slots, pool]);
+}
+
+function useShieldHint() {
+  if (state.shields <= 0 || state.hintUsedThisQ) return;
+  SoundFX.shield();
+  state.shields--;
+  state.hintUsedThisQ = true;
+  document.getElementById("shield-count").textContent = state.shields;
+  document.getElementById("btn-use-shield").disabled = true;
+  const hintBox = document.getElementById("q-hint-box");
+  hintBox.style.display = "block";
+  typesetMath([hintBox]);
+}
+
+function submitAnswer() {
+  const q = state.questions[state.qIndex];
+  let isCorrect = false;
+  let earnedPoints = 0;
+
+  if (q.type === "mcq") {
+    if (state.selectedMcq === null) return alert("Em hãy chọn một phương án A, B, C hoặc D!");
+    isCorrect = state.selectedMcq === q.answer;
+    earnedPoints = isCorrect ? q.points : 0;
+  } else if (q.type === "tf") {
+    if (state.tfAnswers.includes(null)) return alert("Em hãy chọn Đúng hoặc Sai cho cả 4 ý!");
+    let rightCount = 0;
+    q.statements.forEach((st, idx) => { if (state.tfAnswers[idx] === st.correct) rightCount++; });
+    isCorrect = rightCount === q.statements.length;
+    earnedPoints = Math.round((rightCount / q.statements.length) * q.points);
+  } else if (q.type === "short") {
+    const val = document.getElementById("short-answer-input").value.trim().replace(/\s+/g, "");
+    if (!val) return alert("Em hãy nhập câu trả lời vào ô trống!");
+    isCorrect = q.acceptable.includes(val);
+    earnedPoints = isCorrect ? q.points : 0;
+  } else if (q.type === "order") {
+    if (state.orderedItems.length < q.items.length) return alert("Em hãy sắp xếp đủ cả 4 thẻ số!");
+    isCorrect = JSON.stringify(state.orderedItems) === JSON.stringify(q.correctOrder);
+    earnedPoints = isCorrect ? q.points : 0;
+  }
+
+  state.runScore += earnedPoints;
+  updateLiveBackupSnapshot();
+
+  if (isCorrect) {
+    state.streak++;
+    state.coins += 20;
+    if (state.streak > 0 && state.streak % 2 === 0) {
+      state.coins += 50;
+      state.shields += 1;
+      showToast("🎁 Rương Kho Báu Bí Mật! +50 Xu & +1 Khiên Gợi Ý!");
+    }
+  } else {
+    state.streak = 0;
+  }
+
+  document.getElementById("coin-count").textContent = state.coins;
+  document.getElementById("shield-count").textContent = state.shields;
+
+  const fb = document.getElementById("q-feedback");
+  fb.style.display = "block";
+  if (isCorrect) {
+    if (state.streak > 0 && state.streak % 2 === 0) {
+      SoundFX.treasure();
+    } else {
+      SoundFX.correct();
+    }
+    fb.className = "feedback-banner fb-ok";
+    fb.innerHTML = `🎉 Chính xác! (+${earnedPoints} điểm) — ${q.explain}`;
+  } else if (earnedPoints > 0) {
+    SoundFX.partial();
+    fb.className = "feedback-banner fb-ok";
+    fb.innerHTML = `👍 Đúng một phần! (+${earnedPoints}/${q.points} điểm) — ${q.explain}`;
+  } else {
+    SoundFX.wrong();
+    fb.className = "feedback-banner fb-err";
+    fb.innerHTML = `❌ Chưa chính xác! — Giải thích: ${q.explain}`;
+  }
+
+  document.getElementById("btn-submit-answer").style.display = "none";
+  document.getElementById("btn-continue-adventure").style.display = "inline-flex";
+  typesetMath([fb]);
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+function continueAdventure() {
+  if (state.activeStage === 1) SoundFX.click();
+  document.getElementById("q-hint-box").style.display = "none";
+  document.getElementById("q-hint-box").innerHTML = "";
+  document.getElementById("q-feedback").style.display = "none";
+  document.getElementById("q-feedback").innerHTML = "";
+  document.getElementById("question-overlay").style.display = "none";
+
+  // Kích hoạt hiệu ứng 3D của vòng hiện tại (Xây thêm 1 phần nhà ở Vòng 2 / Nở thêm 1 khóm hoa ở Vòng 3)
+  if (state.activeStage === 2 || state.activeStage === 3) {
+    triggerStageActionEffect(state.qIndex);
+    state.tasksCompletedCount++;
+    updateTaskHud();
+  }
+
+  state.qIndex++;
+  updateBottomHud();
+
+  if (state.qIndex < state.questions.length) {
+    moveToNextCheckpoint();
+  } else {
+    // Cho người chơi chiêm ngưỡng thành quả lâu đài / vườn hoa 1.1 giây rồi tổng kết
+    setTimeout(() => finishCurrentRun(), (state.activeStage === 2 || state.activeStage === 3) ? 1100 : 150);
+  }
+}
+
+function exitStageEarly() {
+  if (confirm("Nếu thoát về sảnh giữa chừng, lượt chơi này vẫn được tính và lưu điểm & thời gian hiện tại. Em có chắc muốn thoát?")) {
+    finishCurrentRun();
+  }
+}
+
+function handleSafeExitBeforeNavigate() {
+  if (state.activeStage && state.activeStage !== "secret" && !state.runFinalized) {
+    sendSuddenExitRecord();
+  }
+}
+
+async function finishCurrentRun() {
+  clearInterval(runTimerInterval);
+  SoundFX.stopBgm();
+  SoundFX.victory();
+  document.getElementById("hud-bottom").style.display = "none";
+  document.getElementById("task-hud").style.display = "none";
+  document.getElementById("question-overlay").style.display = "none";
+
+  if (state.activeStage === "secret") {
+    state.secretCompleted = true;
+    state.coins += 100;
+    saveStudentProgress();
+    showToast("🏅 Hoàn thành Cánh Cổng Tri Thức! +100 Xu!");
+  } else if (state.activeStage) {
+    state.runFinalized = true;
+    try {
+      localStorage.removeItem(LIVE_BACKUP_KEY);
+    } catch (e) {}
+
+    const prevBest = getBestScore(state.activeStage);
+    state.scores[state.activeStage][state.activeRunIndex] = state.runScore;
+    if (state.runScore > prevBest || state.bestTimes[state.activeStage] === 0) {
+      state.bestTimes[state.activeStage] = state.runElapsedSec;
+    }
+    saveStudentProgress();
+    if (typeof confetti === "function" && state.runScore >= 60) {
+      confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+    }
+    showToast(`💎 Đã lưu Màn ${state.activeStage} (${state.runScore}đ • ${formatDuration(state.runElapsedSec)})!`);
+
+    syncOverallResultToServer();
+  }
+
+  state.activeStage = null;
+  document.getElementById("hud-stage").textContent = "🏰 Sảnh Đảo Bay Số Thực";
+  renderHub();
+  document.getElementById("hub-overlay").style.display = "flex";
+}
+
+function openFinalReport() {
+  if (!validateAndSyncStudent()) return;
+  document.getElementById("report-student-info").textContent = `Nhà Thám Hiểm: ${state.studentName} • Lớp: ${state.studentClass} • Kho báu: ${state.coins} Xu`;
+
+  const tbody = document.getElementById("report-table-body");
+  tbody.innerHTML = "";
+  STAGE_META.forEach(st => {
+    const [r1, r2] = state.scores[st.id];
+    const best = getBestScore(st.id);
+    tbody.innerHTML += `
+      <tr>
+        <td style="text-align:left; font-weight:700;">${st.name}</td>
+        <td>${r1 !== null ? r1 + " / " + st.maxScore : "Chưa thi"}</td>
+        <td>${r2 !== null ? r2 + " / " + st.maxScore : "Chưa thi"}</td>
+        <td style="color:#fde047; font-weight:800;">${best} / ${st.maxScore} điểm</td>
+      </tr>
+    `;
+  });
+
+  const total = getOfficialTotal();
+  document.getElementById("report-grand-total").textContent = total;
+
+  const badges = ["🧭 Nhà Thám Hiểm Số Thực"];
+  if (getBestScore(1) >= 80) badges.push("⏳ Bậc Thầy Vòng Lặp");
+  if (getBestScore(2) >= 80) badges.push("🏗️ Kiến Trúc Sư Lâu Đài Sa Mạc");
+  if (getBestScore(3) >= 120) badges.push("🌺 Nghệ Nhân Vườn Hoa Pha Lê");
+  if (state.secretCompleted) badges.push("🌌 Chinh Phục Cánh Cổng Tri Thức");
+  if (total >= 300) badges.push("👑 Huyền Thoại Vương Quốc Số Thực");
+
+  const badgeContainer = document.getElementById("report-badges");
+  badgeContainer.innerHTML = badges.map(b => `<span class="earned-badge">${b}</span>`).join("");
+
+  document.getElementById("report-overlay").style.display = "flex";
+}
+
+function closeFinalReport() {
+  document.getElementById("report-overlay").style.display = "none";
+}
+
+window.addEventListener("pagehide", () => {
+  if (state.activeStage && state.activeStage !== "secret" && !state.runFinalized) {
+    sendSuddenExitRecord();
+  }
+});
+
+window.addEventListener("beforeunload", (e) => {
+  if (state.activeStage && state.activeStage !== "secret" && !state.runFinalized) {
+    sendSuddenExitRecord();
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
+
+flushUnfinishedBackupIfAny();
+init3D();
+try {
+  const savedPlayer = JSON.parse(localStorage.getItem(PLAYER_KEY) || "null");
+  if (savedPlayer && savedPlayer.name) {
+    document.getElementById("student-name").value = savedPlayer.name;
+    document.getElementById("student-class").value = savedPlayer.className || "";
+    onStudentFieldChange();
+  }
+} catch (e) {}
+renderHub();
+</script>
+</body>
+</html>
