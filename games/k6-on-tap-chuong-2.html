@@ -783,14 +783,77 @@
     font-weight: 800;
   }
 
-  /* Responsive */
+  /* Responsive & Mobile Ergonomics */
   @media (max-width: 768px) {
     .stages-grid, .options-grid, .student-form {
       grid-template-columns: 1fr;
     }
-    .game-title { font-size: 1.55rem; }
-    .card { padding: 18px; }
-    #question-box { padding: 16px; max-height: 68vh; overflow-y: auto; }
+    .game-title { font-size: 1.5rem; }
+    .card { padding: 16px; }
+    .hud-top {
+      padding: 8px 10px;
+      gap: 6px;
+    }
+    .hud-pill {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 11px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+    }
+    #desert-runes, #boss-hud, #summit-hud {
+      top: 98px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+    #travel-banner {
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      margin-bottom: 6px;
+    }
+    /* Đưa thanh Lượt chơi / Ngọc đã thu lên trên khung câu hỏi trên di động, không đè lên đáp án D */
+    .hud-bottom-bar {
+      position: static;
+      width: min(860px, 95vw);
+      align-self: center;
+      margin-bottom: 6px;
+      padding: 0 2px;
+      gap: 6px;
+      justify-content: space-between;
+    }
+    .mini-badge {
+      flex: 1;
+      text-align: center;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 10px;
+    }
+    #question-box {
+      width: 100%;
+      border-radius: 20px 20px 0 0;
+      padding: 14px 14px 20px;
+      max-height: 64vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .q-content {
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      line-height: 1.42;
+    }
+    .option-btn {
+      padding: 10px 12px;
+      font-size: 0.96rem;
+      border-radius: 12px;
+      gap: 10px;
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      font-size: 0.9rem;
+    }
   }
 
   /* Champion Stage 4 Card & HUD */
@@ -983,6 +1046,12 @@
 
     <div id="travel-banner">🏃 Nhà thám hiểm đang tiến bước...</div>
 
+    <!-- Bottom Corner Badges (Luôn nằm trên khung câu hỏi, không che đáp án D) -->
+    <div id="hud-bottom" class="hud-bottom-bar hidden">
+      <div class="mini-badge" id="hud-attempt-badge">🎮 Lượt chơi: 1/2</div>
+      <div class="mini-badge" id="hud-gems-badge">💎 Ngọc đã thu: 0/3</div>
+    </div>
+
     <!-- Question Panel -->
     <div id="question-box" class="interactive hidden-panel">
       <div class="q-header">
@@ -993,12 +1062,6 @@
       <div id="q-interaction-area"></div>
       <div id="q-feedback" class="feedback-box hidden"></div>
     </div>
-  </div>
-
-  <!-- Bottom Corner Badges -->
-  <div id="hud-bottom" class="hud-bottom-bar hidden">
-    <div class="mini-badge" id="hud-attempt-badge">🎮 Lượt chơi: 1/2</div>
-    <div class="mini-badge" id="hud-gems-badge">💎 Ngọc đã thu: 0/3</div>
   </div>
 
   <!-- SCREEN 1: LOGIN & INTRO -->
@@ -2266,7 +2329,7 @@ function buildStageEnvironment(stageId) {
     gemMesh.position.set(0, 2.2, -65);
     worldGroup.add(gemMesh);
 
-  } else if (stageId === 3) {
+  } else {
     scene.background = new THREE.Color(0x1e1b4b);
     scene.fog = new THREE.FogExp2(0x1e1b4b, 0.018);
 
@@ -2799,6 +2862,7 @@ function renderQuestion(q) {
   }
 
   panel.classList.remove('hidden-panel');
+  panel.scrollTop = 0;
 }
 
 function renderOrderChipsUI(allItems, locked = false) {
