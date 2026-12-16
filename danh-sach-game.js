@@ -9,6 +9,17 @@ const DANH_SACH_GAME = [
     icon: "🌲",
     trangThai: "MỚI"
   },
+ //---khối 7 ---
+   {
+    khoi: 7,
+    chuong: "Chương II • Số thực",
+    tenBai: "Cuộc Phiêu Lưu Giải Mã Vương Quốc Số Thực 3D",
+    moTa: "Giải cứu 3 Viên Pha Lê Quyền Năng qua Rừng Thời Gian, Sa Mạc Vô Tỉ và Thành Trì Số Thực.",
+    duongDan: "games/k7-on-tap-chuong-2.html",
+    icon: "🔮",
+    trangThai: "MỚI"
+  },
+
   // --- KHỐI 8 ---
   {
     khoi: 8,
