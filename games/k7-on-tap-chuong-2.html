@@ -432,7 +432,7 @@
     <div id="secret-zone-box" style="background:linear-gradient(135deg, rgba(120,53,15,0.92), rgba(180,83,9,0.88)); border:2px solid #fbbf24; border-radius:16px; padding:13px 16px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; box-shadow:0 8px 24px rgba(245,158,11,0.28);">
       <div>
         <div style="font-weight:800; color:#fef08a; font-size:14.5px;">🏔️ Khu Vực Bí Mật: ĐỈNH NÚI VINH QUANG (Vòng Tìm Nhà Quán Quân)</div>
-        <div style="font-size:12px; color:#fde68a;">3 chặng leo núi nâng cao • <b>60 điểm/câu</b> (gấp đôi vòng 3, tối đa <b>180 điểm</b>) • Điểm hiện tại: <b id="secret-score-badge">0/180 đ</b></div>
+        <div style="font-size:12px; color:#fde68a;">3 chặng leo núi nâng cao • Tối đa <b>2 lượt thi</b> • <b>60 điểm/câu</b> (gấp đôi vòng 3, tối đa <b>180 điểm</b>) • Điểm hiện tại: <b id="secret-score-badge">0/180 đ</b> • <span id="secret-att-badge">Lượt: 0/2</span></div>
       </div>
       <button class="btn btn-warning" id="btn-secret-quest" disabled onclick="startSecretQuest()">🔒 Chưa mở khóa</button>
     </div>
@@ -1247,6 +1247,7 @@ const state = {
   streak: 0,
   scores: { 1: [null, null], 2: [null, null], 3: [null, null] },
   bestTimes: { 1: 0, 2: 0, 3: 0 },
+  secretAttemptsUsed: 0,
   secretBestScore: 0,
   secretBestTimeSec: 0,
   secretCompleted: false,
@@ -1305,16 +1306,18 @@ function loadStudentProgress(name, className) {
         3: Array.isArray(saved.scores[3]) ? saved.scores[3] : [null, null]
       };
       state.bestTimes = saved.bestTimes || { 1: 0, 2: 0, 3: 0 };
+      state.secretAttemptsUsed = Math.min(2, Number(saved.secretAttemptsUsed || (saved.secretCompleted ? 1 : 0)));
       state.secretBestScore = Number(saved.secretBestScore || 0);
       state.secretBestTimeSec = Number(saved.secretBestTimeSec || 0);
       state.coins = Number(saved.coins || 0);
       state.shields = saved.shields !== undefined ? Number(saved.shields) : 2;
-      state.secretCompleted = Boolean(saved.secretCompleted);
+      state.secretCompleted = Boolean(saved.secretCompleted || state.secretAttemptsUsed >= 2);
       return;
     }
   } catch (e) {}
   state.scores = { 1: [null, null], 2: [null, null], 3: [null, null] };
   state.bestTimes = { 1: 0, 2: 0, 3: 0 };
+  state.secretAttemptsUsed = 0;
   state.secretBestScore = 0;
   state.secretBestTimeSec = 0;
   state.coins = 0;
@@ -1331,6 +1334,7 @@ function saveStudentProgress() {
       className: state.studentClass,
       scores: state.scores,
       bestTimes: state.bestTimes,
+      secretAttemptsUsed: state.secretAttemptsUsed,
       secretBestScore: state.secretBestScore,
       secretBestTimeSec: state.secretBestTimeSec,
       coins: state.coins,
@@ -2390,15 +2394,18 @@ function renderHub() {
   });
 
   const allThreePlayed = state.scores[1][0] !== null && state.scores[2][0] !== null && state.scores[3][0] !== null;
+  const secretUsed = Number(state.secretAttemptsUsed || 0);
   const secretBtn = document.getElementById("btn-secret-quest");
   const secretBadge = document.getElementById("secret-score-badge");
+  const secretAttBadge = document.getElementById("secret-att-badge");
   if (secretBadge) secretBadge.textContent = `${state.secretBestScore || 0}/180 đ`;
-  if (state.secretCompleted) {
+  if (secretAttBadge) secretAttBadge.textContent = `Lượt: ${secretUsed}/2`;
+  if (secretUsed >= 2) {
     secretBtn.disabled = true;
-    secretBtn.textContent = "👑 Đã chinh phục Đỉnh Vinh Quang";
+    secretBtn.textContent = "✅ Đã hết 2 lượt Quán Quân";
   } else if (allThreePlayed) {
     secretBtn.disabled = false;
-    secretBtn.textContent = "🏔️ Leo Đỉnh Vinh Quang";
+    secretBtn.textContent = secretUsed === 0 ? "🏔️ Leo Đỉnh Vinh Quang (Lượt 1/2)" : "🔄 Leo Đỉnh Vinh Quang (Lượt 2/2)";
   } else {
     secretBtn.disabled = true;
     secretBtn.textContent = "🔒 Chưa mở khóa";
@@ -2535,12 +2542,17 @@ function startStage(stageId) {
 
 function startSecretQuest() {
   if (!validateAndSyncStudent()) return;
-  if (state.secretCompleted) {
-    alert("Em đã hoàn thành chặng leo Đỉnh Núi Vinh Quang rồi!");
+  const secretUsed = Number(state.secretAttemptsUsed || 0);
+  if (secretUsed >= 2) {
+    alert("Em đã hoàn thành đủ 2 lượt ở Vòng Chung Kết Đỉnh Núi Vinh Quang rồi!");
     return;
   }
+  const nextSecretRun = secretUsed + 1;
+  state.secretAttemptsUsed = nextSecretRun;
+  saveStudentProgress();
+
   state.activeStage = "secret";
-  state.activeRunIndex = 0;
+  state.activeRunIndex = nextSecretRun - 1;
   state.questions = QUESTION_BANK.secret;
   state.qIndex = 0;
   state.runScore = 0;
@@ -2560,7 +2572,7 @@ function startSecretQuest() {
 
   buildEnvironment("summit");
   document.getElementById("hub-overlay").style.display = "none";
-  document.getElementById("hud-stage").textContent = "🏔️ ĐỈNH NÚI VINH QUANG (VÒNG QUÁN QUÂN)";
+  document.getElementById("hud-stage").textContent = `🏔️ ĐỈNH NÚI VINH QUANG (Lượt ${nextSecretRun}/2)`;
   document.getElementById("hud-bottom").style.display = "flex";
   const taskHud = document.getElementById("task-hud");
   taskHud.style.display = "block";
@@ -2877,8 +2889,8 @@ async function finishCurrentRun() {
 
   if (state.activeStage === "secret") {
     state.runFinalized = true;
-    state.secretCompleted = true;
-    if (state.runScore > (state.secretBestScore || 0) || state.secretBestTimeSec === 0) {
+    state.secretCompleted = Number(state.secretAttemptsUsed || 0) >= 2;
+    if (state.runScore > (state.secretBestScore || 0) || (state.runScore === (state.secretBestScore || 0) && (state.secretBestTimeSec === 0 || state.runElapsedSec < state.secretBestTimeSec))) {
       state.secretBestScore = state.runScore;
       state.secretBestTimeSec = state.runElapsedSec;
     }
@@ -2937,8 +2949,8 @@ function openFinalReport() {
   tbody.innerHTML += `
     <tr style="background:rgba(245,158,11,0.14);">
       <td style="text-align:left; font-weight:800; color:#fde047;">🏔️ Đỉnh Núi Vinh Quang (Quán Quân)</td>
-      <td>${state.secretCompleted ? (state.secretBestScore + " / 180") : "Chưa thi"}</td>
-      <td>—</td>
+      <td>${(state.secretAttemptsUsed || 0) >= 1 ? ("Đã thi (" + (state.secretBestScore || 0) + "/180)") : "Chưa thi"}</td>
+      <td>${(state.secretAttemptsUsed || 0) >= 2 ? ("Đã thi (" + (state.secretBestScore || 0) + "/180)") : "Chưa thi"}</td>
       <td style="color:#fde047; font-weight:800;">${state.secretBestScore || 0} / 180 điểm</td>
     </tr>
   `;
