@@ -984,6 +984,10 @@
   #boss-hud{background:linear-gradient(110deg,rgba(38,28,83,.95),rgba(83,38,119,.94));border-color:#c18aff}
   #desert-runes{background:linear-gradient(100deg,rgba(117,65,22,.94),rgba(173,104,31,.92));box-shadow:0 8px 24px rgba(65,35,10,.2)}
 
+  #desert-runes.hidden, #boss-hud.hidden, #summit-hud.hidden { display: none !important; }
+  @media (max-width: 768px) {
+    #desert-runes, #boss-hud, #summit-hud { top: 130px; }
+  }
 </style>
 </head>
 <body>
@@ -2329,7 +2333,7 @@ function buildStageEnvironment(stageId) {
     gemMesh.position.set(0, 2.2, -65);
     worldGroup.add(gemMesh);
 
-  } else {
+  } else if (stageId === 3) {
     scene.background = new THREE.Color(0x1e1b4b);
     scene.fog = new THREE.FogExp2(0x1e1b4b, 0.018);
 
