@@ -17,7 +17,7 @@ const DANH_SACH_GAME = [
     duongDan: "games/dau_truong_3d_ck1_toan6-ready.html",
     icon: "🏟️",
     trangThai: "MỚI"
-  }
+  },
  //---khối 7 ---
    {
     khoi: 7,
