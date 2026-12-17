@@ -14,7 +14,7 @@ const DANH_SACH_GAME = [
     chuong: "Ôn tập cuối học kì I",
     tenBai: "Đấu Trường 3D: Ôn Tập Cuối Kỳ I Toán 6",
     moTa: "Chinh phục 4 chặng thử thách 3D với gợi ý tư duy, tự luận Kéo–Thả xáo trộn và công bố điểm chi tiết cuối bài.",
-    duongDan: "games/dau_truong_3d_ck1_toan6-ready.html",
+    duongDan: "games/k6-ck1-de-1.html",
     icon: "🏟️",
     trangThai: "MỚI"
   },
