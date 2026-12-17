@@ -9,6 +9,15 @@ const DANH_SACH_GAME = [
     icon: "🌲",
     trangThai: "MỚI"
   },
+   {
+    khoi: 6,
+    chuong: "Ôn tập cuối học kì I",
+    tenBai: "Đấu Trường 3D: Ôn Tập Cuối Kỳ I Toán 6",
+    moTa: "Chinh phục 4 chặng thử thách 3D với gợi ý tư duy, tự luận Kéo–Thả xáo trộn và công bố điểm chi tiết cuối bài.",
+    duongDan: "games/dau_truong_3d_ck1_toan6-ready.html",
+    icon: "🏟️",
+    trangThai: "MỚI"
+  }
  //---khối 7 ---
    {
     khoi: 7,
