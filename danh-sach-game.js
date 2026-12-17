@@ -9,7 +9,7 @@ const DANH_SACH_GAME = [
     icon: "🌲",
     trangThai: "MỚI"
   },
-   {
+  {
     khoi: 6,
     chuong: "Ôn tập cuối học kì I",
     tenBai: "Đấu Trường 3D: Ôn Tập Cuối Kỳ I Toán 6",
