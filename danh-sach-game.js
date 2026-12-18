@@ -40,7 +40,8 @@ const DANH_SACH_GAME = [
     trangThai: "Mới" // Có thể để: "Mới", "Hot", hoặc ""
   },
  // --- KHỐI 9 ---
-  {
+ /*
+ {
     khoi: 9,
     chuong: "Chương III • Căn bậc hai và căn bậc ba",
     tenBai: "Đấu Trường Căn Thức (18 câu • 3 vòng thử thách)",
@@ -49,4 +50,5 @@ const DANH_SACH_GAME = [
     icon: "🚀",
     trangThai: "MỚI"
   }
+*/
 ];
