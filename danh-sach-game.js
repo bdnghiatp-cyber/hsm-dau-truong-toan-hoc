@@ -21,10 +21,10 @@ const DANH_SACH_GAME = [
    {
     khoi: 6,
     chuong: "Ôn tập cuối học kì I",
-    tenBai: "Math Treasure: Bí Mật Đảo Kho Báu (Đề 2)",
-    moTa: "Đua xe chinh phục điểm cao tại kiểm tra cuối kì",
+    tenBai: "Đua Xe Tri Thức 3D: Ôn Tập Cuối Kì I Toán 6 (Đề 2)",
+    moTa: "4 vòng đua (Đua xe, Vượt chướng ngại vật, Tăng tốc sa mạc, Về đích) bám sát đề Cánh Diều và tổng kết điểm cá nhân.",
     duongDan: "games/k6-ck1-de-2.html",
-    icon: "🏝️",
+    icon: "🏎️",
     trangThai: "MỚI"
   },
  //---khối 7 ---
