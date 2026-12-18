@@ -18,6 +18,15 @@ const DANH_SACH_GAME = [
     icon: "🏟️",
     trangThai: "MỚI"
   },
+   {
+    khoi: 6,
+    chuong: "Ôn tập cuối học kì I",
+    tenBai: "Math Treasure: Bí Mật Đảo Kho Báu (Đề 2)",
+    moTa: "Đua xe chinh phục điểm cao tại kiểm tra cuối kì",
+    duongDan: "games/k6-ck1-de-2.html",
+    icon: "🏝️",
+    trangThai: "MỚI"
+  },
  //---khối 7 ---
    {
     khoi: 7,
