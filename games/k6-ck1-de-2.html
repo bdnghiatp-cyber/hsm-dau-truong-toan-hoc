@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đua Xe Tri Thức 3D • Ôn Tập Cuối Kì I Toán 6 (Đề 2 - Cánh Diều)</title>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    svg: { fontCache: 'global', scale: 1.05 },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2563eb;
+    --accent: #f59e0b;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --dark: #0b132b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Be Vietnam Pro', sans-serif; }
+  body, html { width: 100%; height: 100%; overflow: hidden; background: #0b132b; color: #0f172a; }
+  mjx-container, mjx-container[jax="SVG"] { display: inline-block !important; vertical-align: middle !important; margin: 0 2px !important; }
+  #canvas-container { position: fixed; inset: 0; z-index: 1; }
+
+  .screen {
+    position: fixed; inset: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(11, 19, 43, 0.72); backdrop-filter: blur(8px);
+    padding: 14px; overflow-y: auto;
+  }
+  .hidden { display: none !important; }
+
+  .card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 24px; padding: 24px 28px;
+    max-width: 1020px; width: 100%; max-height: 93vh; overflow-y: auto;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    animation: popIn 0.3s ease;
+  }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+  .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .home-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+    border-radius: 12px; background: #f1f5f9; border: 1.5px solid #cbd5e1;
+    color: #0f172a; font-weight: 700; font-size: 0.85rem; text-decoration: none;
+  }
+  .badge {
+    display: inline-block; background: #dbeafe; color: #1d4ed8;
+    font-weight: 800; font-size: 0.78rem; padding: 4px 12px; border-radius: 999px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .title {
+    font-size: clamp(1.55rem, 3.2vw, 2.25rem); font-weight: 900;
+    background: linear-gradient(135deg, #0f172a, #2563eb, #d97706);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+
+  .rounds-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .round-chip {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px;
+    padding: 10px 12px; text-align: left;
+  }
+  .round-chip strong { display: block; font-size: 0.88rem; color: #0f172a; }
+  .round-chip span { font-size: 0.76rem; color: #475569; font-weight: 600; }
+
+  .login-grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 12px; margin: 14px 0; }
+  .field label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+  .field input {
+    width: 100%; padding: 11px 14px; border: 2px solid #cbd5e1; border-radius: 12px;
+    font-size: 0.96rem; font-weight: 600; outline: none;
+  }
+  .field input:focus { border-color: var(--primary); }
+  .field input.err { border-color: var(--danger); background: #fef2f2; }
+  .notice {
+    background: #fffbeb; border: 1.5px solid #f59e0b; color: #92400e;
+    border-radius: 12px; padding: 10px 14px; font-size: 0.86rem; font-weight: 700; margin-bottom: 14px;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 13px; border: none; font-weight: 800;
+    font-size: 0.96rem; cursor: pointer; transition: all 0.18s;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.18); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; width: 100%; }
+  .btn-success { background: linear-gradient(135deg, #16a34a, #059669); color: #fff; }
+  .btn-secondary { background: #e2e8f0; color: #0f172a; }
+
+  #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; }
+  .interactive { pointer-events: auto; }
+  .hud-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(11, 19, 43, 0.86); color: #fff; padding: 8px 15px;
+    border-radius: 14px; font-weight: 700; font-size: 0.88rem;
+    border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mini-btn {
+    background: rgba(255,255,255,0.14); color: #fde047; border: 1px solid rgba(253,224,71,0.35);
+    padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+  }
+
+  #q-panel {
+    align-self: center; width: min(1020px, 96vw); max-height: 69vh; overflow-y: auto;
+    background: rgba(255,255,255,0.98); border-radius: 22px 22px 0 0;
+    padding: 18px 24px 22px; box-shadow: 0 -12px 40px rgba(0,0,0,0.4);
+    border-top: 5px solid var(--accent); transition: transform 0.28s ease;
+  }
+  #q-panel.hide-panel { transform: translateY(115%); pointer-events: none; }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .q-tag { background: #fef3c7; color: #92400e; font-weight: 800; font-size: 0.82rem; padding: 4px 12px; border-radius: 8px; }
+  .q-pts { background: #dbeafe; color: #1e40af; font-weight: 800; font-size: 0.82rem; padding: 4px 12px; border-radius: 8px; }
+  .q-text { font-size: 1.06rem; font-weight: 700; line-height: 1.55; margin-bottom: 12px; color: #0f172a; }
+
+  .garden-svg-wrap {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 8px; margin-bottom: 12px; display: flex; justify-content: center;
+  }
+
+  .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt-btn {
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px;
+    font-size: 0.96rem; font-weight: 700; text-align: left; cursor: pointer; line-height: 1.45;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+  .opt-letter { width: 28px; height: 28px; border-radius: 8px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
+  .opt-btn.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .opt-btn.bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+  .tf-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .tf-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 9px 13px; }
+  .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .tf-btn { padding: 6px 13px; border-radius: 8px; border: 2px solid #cbd5e1; background: #fff; font-weight: 800; cursor: pointer; }
+  .tf-btn.t-on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .tf-btn.f-on { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+  .short-row { display: flex; gap: 10px; }
+  .short-inp { flex: 1; padding: 12px 14px; border: 2px solid #94a3b8; border-radius: 12px; font-size: 1rem; font-weight: 700; outline: none; }
+  .short-inp:focus { border-color: var(--primary); }
+
+  .dnd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .dnd-box { background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 14px; padding: 10px; min-height: 170px; display: flex; flex-direction: column; gap: 7px; }
+  .dnd-title { font-size: 0.78rem; font-weight: 900; color: #334155; text-transform: uppercase; }
+  .step-card { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px 11px; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; line-height: 1.45; }
+  .step-card.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .step-card.bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+  .feedback { margin-top: 12px; padding: 12px 14px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.92rem; line-height: 1.5; }
+  .fb-ok { background: #dcfce7; border: 2px solid #22c55e; color: #14532d; }
+  .fb-bad { background: #fef2f2; border: 2px solid #ef4444; color: #7f1d1d; }
+
+  .sum-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .sum-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; text-align: center; }
+  .sum-box b { display: block; font-size: 1.4rem; color: #1d4ed8; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
+  th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; }
+  th { background: #f1f5f9; font-weight: 800; }
+
+  @media (max-width: 768px) {
+    .rounds-strip, .login-grid, .opts-grid, .dnd-grid, .sum-grid { grid-template-columns: 1fr; }
+    .card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div id="canvas-container"></div>
+
+<div id="screen-intro" class="screen">
+  <div class="card">
+    <div class="top-bar">
+      <a href="../index.html" class="home-btn">🏠 Về Trang Chủ</a>
+      <span style="font-size:0.8rem; font-weight:700; color:#475569;">Tự ôn tập cá nhân • Tổng kết điểm cuối bài (không xếp hạng)</span>
+    </div>
+    <span class="badge">Toán 6 • Cánh Diều • Đề Kiểm Tra Cuối Kì I (Đề 2 - MT01M)</span>
+    <h1 class="title">ĐUA XE TRI THỨC 3D: CHINH PHỤC ĐỀ 2</h1>
+    <p style="color:#475569; font-size:0.93rem; line-height:1.5;">
+      Giữ nguyên vẹn toàn bộ câu hỏi &amp; đáp án của <strong>toan 6-de 2.pdf</strong> (10,0 điểm): 12 trắc nghiệm 4 phương án, 2 câu Đúng/Sai (8 ý), 4 câu Trả lời ngắn và 4 bài Tự luận Kéo–Thả.
+    </p>
+
+    <div class="rounds-strip">
+      <div class="round-chip"><strong>🏁 Vòng 1: Đua xe</strong><span>4 phương án • 3,0 đ</span></div>
+      <div class="round-chip"><strong>🚧 Vòng 2: Vượt chướng ngại vật</strong><span>Đúng / Sai • 2,0 đ</span></div>
+      <div class="round-chip"><strong>🏜️ Vòng 3: Tăng tốc sa mạc</strong><span>Trả lời ngắn • 2,0 đ</span></div>
+      <div class="round-chip"><strong>🏆 Vòng 4: Về đích</strong><span>Tự luận Kéo–Thả • 3,0 đ</span></div>
+    </div>
+
+    <div class="login-grid">
+      <div class="field">
+        <label for="inp-name">Họ và tên học sinh *</label>
+        <input id="inp-name" type="text" oninput="clearErr('inp-name')" placeholder="Ví dụ: Trần Minh Khôi">
+      </div>
+      <div class="field">
+        <label for="inp-class">Lớp *</label>
+        <input id="inp-class" type="text" oninput="clearErr('inp-class')" placeholder="Ví dụ: 6A2">
+      </div>
+    </div>
+
+    <div id="login-notice" class="notice">⚠️ Vui lòng nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> trước khi xuất phát.</div>
+    <button class="btn btn-primary" onclick="startGame()">🚀 XUẤT PHÁT ĐUA XE 3D (10,0 ĐIỂM)</button>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="pill" id="hud-round">🏁 Vòng 1: Đua xe</div>
+    <div class="pill" id="hud-prog">Câu 1/22</div>
+    <div class="pill">
+      ⭐ <span id="hud-score">0,00</span> / 10,00
+      <button type="button" class="mini-btn" id="btn-snd" onclick="toggleSound()">🔊</button>
+    </div>
+  </div>
+
+  <div id="q-panel" class="interactive hide-panel">
+    <div class="q-meta">
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span class="q-tag" id="q-tag">Câu 1</span>
+        <span class="q-pts" id="q-pts">0,25 điểm</span>
+      </div>
+      <button type="button" class="mini-btn" style="background:#fef3c7; color:#92400e; border-color:#f59e0b;" onclick="toggleHint()">💡 Gợi ý</button>
+    </div>
+    <div id="q-hint" class="hidden" style="background:#fffbeb; border-left:4px solid #f59e0b; padding:8px 12px; border-radius:8px; font-size:0.86rem; color:#78350f; margin-bottom:10px; font-weight:600;"></div>
+    <div class="q-text" id="q-text"></div>
+    <div id="q-visual"></div>
+    <div id="q-body"></div>
+    <div id="q-fb" class="feedback hidden"></div>
+  </div>
+</div>
+
+<div id="screen-result" class="screen hidden">
+  <div class="card">
+    <div style="text-align:center;">
+      <span class="badge">Tổng Kết Điểm Cá Nhân • Không Xếp Hạng</span>
+      <h2 class="title">🎉 VỀ ĐÍCH THÀNH CÔNG!</h2>
+      <p id="res-student" style="font-weight:700; color:#475569;"></p>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-box"><b id="sum-total">0,00</b><small>Tổng điểm (/10,00)</small></div>
+      <div class="sum-box"><b id="sum-r1">0,00</b><small>Vòng 1 (/3,00)</small></div>
+      <div class="sum-box"><b id="sum-r2">0,00</b><small>Vòng 2 (/2,00)</small></div>
+      <div class="sum-box"><b id="sum-r34">0,00</b><small>Vòng 3+4 (/5,00)</small></div>
+    </div>
+    <div style="max-height:250px; overflow-y:auto;">
+      <table>
+        <thead><tr><th>Câu / Bài</th><th>Vòng</th><th>Điểm</th><th>Nhận xét</th></tr></thead>
+        <tbody id="res-tbody"></tbody>
+      </table>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+      <button class="btn btn-secondary" style="flex:1;" onclick="location.reload()">🔄 Ôn tập lại</button>
+      <a href="../index.html" class="btn btn-success" style="flex:1; text-decoration:none;">🏠 Về Trang Chủ</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const fmt = n => n.toFixed(2).replace('.', ',');
+const $ = id => document.getElementById(id);
+
+const SFX = {
+  ctx: null, enabled: true,
+  init(){ if(!this.ctx){ const AC=window.AudioContext||window.webkitAudioContext; if(AC) this.ctx=new AC(); } if(this.ctx?.state==='suspended') this.ctx.resume().catch(()=>{}); },
+  tone(f,t,d,delay=0){ if(!this.enabled) return; try{ this.init(); const now=this.ctx.currentTime+delay, o=this.ctx.createOscillator(), g=this.ctx.createGain(); o.type=t; o.frequency.setValueAtTime(f,now); g.gain.setValueAtTime(0.11,now); g.gain.exponentialRampToValueAtTime(0.001,now+d); o.connect(g); g.connect(this.ctx.destination); o.start(now); o.stop(now+d+0.02); }catch(e){} },
+  ok(){ this.tone(523.25,'triangle',0.13,0); this.tone(659.25,'triangle',0.13,0.08); this.tone(783.99,'sine',0.22,0.16); },
+  bad(){ this.tone(210,'sawtooth',0.18,0); this.tone(160,'sawtooth',0.24,0.13); },
+  win(){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>this.tone(f,'triangle',0.28,i*0.11)); }
+};
+function toggleSound(){ SFX.enabled=!SFX.enabled; $('btn-snd').textContent=SFX.enabled?'🔊':'🔇'; }
+function clearErr(id){ const el=$(id); if(el.value.trim()) el.classList.remove('err'); }
+
+const GARDEN_SVG = `<div class="garden-svg-wrap"><svg width="260" height="115" viewBox="0 0 260 115">
+  <rect x="20" y="14" width="220" height="86" fill="#ecfdf5" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="120" y="14" width="20" height="86" fill="#fde68a"/>
+  <rect x="20" y="47" width="220" height="20" fill="#fde68a"/>
+  <polygon points="70,30 92,38 70,46 48,38" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <polygon points="190,30 212,38 190,46 168,38" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <polygon points="70,75 92,83 70,91 48,83" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <polygon points="190,75 212,83 190,91 168,83" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="130" y="10" font-size="10" font-weight="bold" text-anchor="middle">18 m</text>
+  <text x="130" y="61" font-size="9" font-weight="bold" text-anchor="middle">Lối đi 2 m</text>
+  <text x="252" y="60" font-size="10" font-weight="bold" transform="rotate(90 252 60)">14 m</text>
+</svg></div>`;
+
+function buildQuestions(){
+  const r1 = [
+    { id:'c1', round:1, type:'MCQ', pts:0.25, label:'Câu 1',
+      text:'Cho tập hợp $A = \\{1; 3; 5; 8\\}$ và tập hợp $B = \\{x \\mid x\\text{ là số tự nhiên chẵn}\\}$. Khẳng định nào sau đây là đúng?',
+      hint:'Tập số tự nhiên chẵn gồm $0; 2; 4; 6; 8; 10; \\ldots$',
+      opts:['Có 2 phần tử thuộc tập hợp $A$ mà không thuộc tập hợp $B$.','Không có phần tử nào thuộc cả hai tập hợp $A$ và $B$.','Tập hợp $B = \\{2; 4; 6; \\ldots\\}$.','Tập hợp $B$ có vô số phần tử.'],
+      ans:3, note:'Đáp án đúng: D. Tập hợp $B$ có vô số phần tử.' },
+    { id:'c2', round:1, type:'MCQ', pts:0.25, label:'Câu 2',
+      text:'Với hai số tự nhiên $m, n$ thì:',
+      hint:'Nhân hai lũy thừa cùng cơ số thì cộng số mũ.',
+      opts:['$a^m + a^n = a^{m \\cdot n}$','$a^m - a^n = a^{m : n}$','$a^m \\cdot a^n = a^{m+n}$','$a^m : a^n = a^{m : n}$'],
+      ans:2, note:'Đáp án đúng: C. $a^m \\cdot a^n = a^{m+n}$.' },
+    { id:'c3', round:1, type:'MCQ', pts:0.25, label:'Câu 3',
+      text:'Trong các giá trị sau của $p$, giá trị nào thỏa mãn $p$, $p + 2$ và $p + 10$ đều là số nguyên tố?',
+      hint:'Thử lần lượt từng giá trị của $p$ để kiểm tra cả 3 số.',
+      opts:['$p = 1$','$p = 2$','$p = 3$','$p = 5$'],
+      ans:2, note:'Đáp án đúng: C. Với $p = 3$, ta có $3; 5; 13$ đều là số nguyên tố.' },
+    { id:'c4', round:1, type:'MCQ', pts:0.25, label:'Câu 4',
+      text:'Để đưa phân số $\\dfrac{a}{b}$ chưa tối giản về phân số tối giản, ta chia cả tử và mẫu cho:',
+      hint:'Dùng ước chung lớn nhất của tử và mẫu.',
+      opts:['$\\text{Ư}(a)$','$\\text{Ư}(b)$','$\\text{ƯC}(a, b)$','$\\text{ƯCLN}(a, b)$'],
+      ans:3, note:'Đáp án đúng: D. $\\text{ƯCLN}(a, b)$.' },
+    { id:'c5', round:1, type:'MCQ', pts:0.25, label:'Câu 5',
+      text:'Tập hợp các ước nguyên của số $5$ là:',
+      hint:'Ước nguyên gồm cả số nguyên dương và số nguyên âm.',
+      opts:['$\\{1; 5\\}$','$\\{-1; -5\\}$','$\\{1; -1; 5; -5\\}$','$\\{0; 1; -1; 5; -5\\}$'],
+      ans:2, note:'Đáp án đúng: C. $\\{1; -1; 5; -5\\}$.' },
+    { id:'c6', round:1, type:'MCQ', pts:0.25, label:'Câu 6',
+      text:'Cho hai số nguyên $m, n$ thỏa mãn $m \\cdot n = 60$. Giá trị của tích $(-m) \\cdot (-n)$ là:',
+      hint:'Tích hai số nguyên âm là một số nguyên dương.',
+      opts:['$60$','$30$','$-60$','$-30$'],
+      ans:0, note:'Đáp án đúng: A. $(-m) \\cdot (-n) = m \\cdot n = 60$.' },
+    { id:'c7', round:1, type:'MCQ', pts:0.25, label:'Câu 7',
+      text:'Công ty A có lợi nhuận ở tháng đầu là $-100$ triệu đồng. Trong hai tháng tiếp theo, mỗi tháng công ty lợi nhuận là $150$ triệu đồng. Sau ba tháng, lợi nhuận của công ty A là:',
+      hint:'Tính $-100 + 2 \\cdot 150$.',
+      opts:['$-200$ triệu đồng','$150$ triệu đồng','$200$ triệu đồng','$400$ triệu đồng'],
+      ans:2, note:'Đáp án đúng: C. $-100 + 2 \\cdot 150 = 200$ triệu đồng.' },
+    { id:'c8', round:1, type:'MCQ', pts:0.25, label:'Câu 8',
+      text:'Trong các khẳng định sau, khẳng định nào sai?',
+      hint:'Kiểm tra tính chất 4 góc của hình thoi.',
+      opts:['Tam giác $MNE$ đều nếu có $MN = 4\\text{ cm}$ thì $ME = 4\\text{ cm}$.','Hình vuông $ABCD$ có $AC = BD$.','Hình thang cân có hai cạnh bên bằng nhau.','Hình thoi có bốn góc bằng nhau.'],
+      ans:3, note:'Đáp án đúng: D. Hình thoi không có bốn góc bằng nhau.' },
+    { id:'c9', round:1, type:'MCQ', pts:0.25, label:'Câu 9',
+      text:'Phát biểu nào sau đây là sai?',
+      hint:'Diện tích hình bình hành bằng đáy nhân chiều cao tương ứng.',
+      opts:['Diện tích hình thoi bằng nửa tích hai đường chéo.','Diện tích hình thang bằng nửa tích của tổng hai đáy với chiều cao.','Diện tích hình bình hành bằng nửa tích một cạnh với chiều cao tương ứng với cạnh đó.','Diện tích hình vuông bằng bình phương của cạnh.'],
+      ans:2, note:'Đáp án đúng: C. Diện tích hình bình hành bằng $a \\cdot h$.' },
+    { id:'c10', round:1, type:'MCQ', pts:0.25, label:'Câu 10',
+      text:'Khẳng định nào sau đây là sai?',
+      hint:'Hình tròn có vô số trục đối xứng.',
+      opts:['Hình vuông có $4$ trục đối xứng.','Hình chữ nhật có $2$ trục đối xứng.','Hình thoi có $2$ trục đối xứng.','Hình tròn không có trục đối xứng.'],
+      ans:3, note:'Đáp án đúng: D. Hình tròn có vô số trục đối xứng.' },
+    { id:'c11', round:1, type:'MCQ', pts:0.25, label:'Câu 11',
+      text:'Khẳng định nào sau đây là sai?',
+      hint:'Hình bình hành không có trục đối xứng.',
+      opts:['Hình thang cân có một trục đối xứng.','Hình bình hành có trục đối xứng là đường chéo.','Hình lục giác đều có sáu trục đối xứng.','Hình thoi có hai trục đối xứng.'],
+      ans:1, note:'Đáp án đúng: B. Hình bình hành không có trục đối xứng.' },
+    { id:'c12', round:1, type:'MCQ', pts:0.25, label:'Câu 12',
+      text:'Khẳng định nào sau đây là đúng?',
+      hint:'Tính đối xứng xuất hiện rộng rãi trong Toán học và thực tiễn.',
+      opts:['Tính đối xứng chỉ thể hiện trong Toán học.','Tính đối xứng không thể hiện trong Sinh học.','Tính đối xứng không thể hiện trong Kiến trúc.','Tính đối xứng thể hiện trong Toán học, Tự nhiên, Kiến trúc, Nghệ thuật, Công nghệ chế tạo,...'],
+      ans:3, note:'Đáp án đúng: D.' }
+  ];
+
+  const r2 = [
+    { id:'c13', round:2, type:'TF', pts:1.0, label:'Câu 13',
+      text:'Cho các số nguyên sau: $-2; -11; 8; -35; 0; 12$. Chọn Đúng hoặc Sai cho mỗi ý a), b), c), d):',
+      hint:'Trong các số đã cho có $3$ số nguyên âm là $-2; -11; -35$ và $2$ số nguyên dương là $8; 12$. Số $0$ không phải số nguyên âm cũng không phải số nguyên dương.',
+      items:[
+        {t:'a) Trong các số trên, có $3$ số nguyên âm.', ans:true},
+        {t:'b) Trong các số trên, có $3$ số nguyên dương.', ans:false},
+        {t:'c) Các số đối của các số nguyên dương có tổng bằng $-20$.', ans:true},
+        {t:'d) Sắp xếp các số đối của các số đã cho theo thứ tự giảm dần là: $35; 11; 2; 0; -12; -8$.', ans:false}
+      ],
+      note:'Đúng: a, c • Sai: b (chỉ có $2$ số nguyên dương là $8; 12$), d (thứ tự giảm dần số đối đúng là $35; 11; 2; 0; -8; -12$).' },
+    { id:'c14', round:2, type:'TF', pts:1.0, label:'Câu 14',
+      text:'Cho một tam giác đều có một cạnh bằng $2\\text{ cm}$. Chọn Đúng hoặc Sai cho mỗi ý a), b), c), d):',
+      hint:'Tam giác đều có $3$ cạnh bằng nhau, mỗi góc $60^\\circ$.',
+      items:[
+        {t:'a) Hai cạnh còn lại của tam giác đều đã cho có độ dài bằng $2\\text{ cm}$.', ans:true},
+        {t:'b) Hình tam giác đều có một góc vuông.', ans:false},
+        {t:'c) Hình tam giác đều có ba góc bằng nhau.', ans:true},
+        {t:'d) Có thể ghép $6$ tam giác đều có cạnh bằng $2\\text{ cm}$ thành một lục giác đều có cạnh bằng $2\\text{ cm}$.', ans:true}
+      ],
+      note:'Đúng: a, c, d • Sai: b.' }
+  ];
+
+  const r3 = [
+    { id:'c15', round:3, type:'SHORT', pts:0.5, label:'Câu 15',
+      text:'Tìm số tự nhiên $x$ biết $(3x - 7)^3 = 2^3 \\cdot 3^2 + 53$.',
+      hint:'Tính $2^3 \\cdot 3^2 + 53 = 8 \\cdot 9 + 53 = 125 = 5^3$.',
+      ans:['4'], note:'$3x - 7 = 5 \\Rightarrow x = 4$.' },
+    { id:'c16', round:3, type:'SHORT', pts:0.5, label:'Câu 16',
+      text:'Cho hai tập hợp $A = \\{1; 2; 3; 4; 5\\}$ và $B = \\{-2; -4; -6\\}$. Viết tập hợp $C$ gồm các phần tử có giá trị $a \\cdot b$ với $a \\in A, b \\in B$. Trong các số đã tìm được, có bao nhiêu số chia hết cho $9$?',
+      hint:'Kiểm tra các tích có bội của $3$ và $3$ (chia hết cho $9$).',
+      ans:['1'], note:'Chỉ có $-18$ chia hết cho $9$ (1 số).' },
+    { id:'c17', round:3, type:'SHORT', pts:0.5, label:'Câu 17',
+      text:'Hình thang có diện tích bằng $32\\text{ cm}^2$ và độ dài đường cao là $8\\text{ cm}$. Biết đáy lớn gấp ba lần đáy nhỏ. Tính độ dài đáy nhỏ của hình thang đó (đơn vị: $\\text{cm}$).',
+      hint:'Tổng hai đáy bằng $2 \\cdot 32 : 8 = 8\\text{ cm}$.',
+      ans:['2'], note:'Đáy nhỏ bằng $8 : (1 + 3) = 2\\text{ cm}$.' },
+    { id:'c18', round:3, type:'SHORT', pts:0.5, label:'Câu 18',
+      text:'Cho các chữ cái sau: A, B, C, D, M, N, Q. Có bao nhiêu chữ cái vừa có tâm đối xứng, vừa có trục đối xứng?',
+      hint:'Kiểm tra từng chữ cái xem có cả tâm đối xứng và trục đối xứng hay không.',
+      ans:['0'], note:'Không có chữ cái nào thỏa mãn (0 chữ).' }
+  ];
+
+  const r4 = [
+    { id:'b1a', round:4, type:'DND', pts:0.5, label:'Bài 1a',
+      text:'Tính hợp lí biểu thức: $(179 + 32 - 25) - (179 - 75 + 32)$. Xếp đúng thứ tự các bước giải:',
+      hint:'Bỏ dấu ngoặc có dấu trừ thì đổi dấu các số hạng bên trong.',
+      steps:[
+        {id:'1', pt:0.25, text:'$= 179 + 32 - 25 - 179 + 75 - 32$'},
+        {id:'2', pt:0.25, text:'$= (179 - 179) + (32 - 32) + (-25 + 75) = 50$'}
+      ], note:'Kết quả: $50$.' },
+    { id:'b1b', round:4, type:'DND', pts:0.5, label:'Bài 1b',
+      text:'Tính hợp lí biểu thức: $-79 \\cdot 51 + 79 \\cdot (-48) - 79$. Xếp đúng thứ tự các bước giải:',
+      hint:'Đặt $79$ làm thừa số chung.',
+      steps:[
+        {id:'1', pt:0.25, text:'$= 79 \\cdot [(-51) + (-48) - 1]$'},
+        {id:'2', pt:0.25, text:'$= 79 \\cdot (-100) = -7\\,900$'}
+      ], note:'Kết quả: $-7\\,900$.' },
+    { id:'b2', round:4, type:'DND', pts:1.0, label:'Bài 2',
+      text:'Một công ty có số công nhân từ $300$ đến $400$ người. Xếp thành $12; 15; 18$ hàng đều thiếu $3$ người. Xếp đúng thứ tự các bước giải:',
+      hint:'$(x + 3)$ là bội chung của $12, 15, 18$.',
+      steps:[
+        {id:'1', pt:0.35, text:'Gọi số công nhân là $x$ ($x \\in \\mathbb{N}^*, 300 \\le x \\le 400$) $\\Rightarrow (x + 3) \\in \\text{BC}(12, 15, 18)$'},
+        {id:'2', pt:0.35, text:'$\\text{BCNN}(12, 15, 18) = 180 \\Rightarrow (x + 3) \\in \\{180; 360; 540; \\ldots\\}$'},
+        {id:'3', pt:0.30, text:'Với $300 \\le x \\le 400 \\Rightarrow x + 3 = 360 \\Rightarrow x = 357$ công nhân'}
+      ], note:'Số công nhân: $357$ người.' },
+    { id:'b3', round:4, type:'DND', pts:1.0, label:'Bài 3',
+      text:'Mảnh đất hình chữ nhật $18\\text{ m} \\times 14\\text{ m}$ chia $4$ ô bằng nhau, lối đi $2\\text{ m}$, bàn tiệc hình thoi có hai đường chéo $4\\text{ m}$ và $3\\text{ m}$. Xếp đúng thứ tự các bước tính diện tích thảm cỏ:',
+      visual:GARDEN_SVG,
+      hint:'Tính kích thước mỗi ô góc rồi trừ diện tích bàn tiệc hình thoi.',
+      steps:[
+        {id:'1', pt:0.35, text:'Mỗi ô góc có chiều dài $(18-2):2 = 8\\text{ m}$, rộng $(14-2):2 = 6\\text{ m} \\Rightarrow S = 48\\text{ m}^2$'},
+        {id:'2', pt:0.35, text:'Diện tích bàn tiệc hình thoi $= \\dfrac{1}{2} \\cdot 4 \\cdot 3 = 6\\text{ m}^2 \\Rightarrow S_{\\text{cỏ 1 ô}} = 42\\text{ m}^2$'},
+        {id:'3', pt:0.30, text:'Tổng diện tích thảm cỏ $4$ ô $= 4 \\cdot 42 = 168\\text{ m}^2$'}
+      ], note:'Diện tích thảm cỏ: $168\\text{ m}^2$.' }
+  ];
+  return [...r1, ...r2, ...r3, ...r4];
+}
+
+let state = { name:'', cls:'', qs:[], idx:0, score:0, rScores:{1:0,2:0,3:0,4:0}, log:[], tf:[], pool:[], placed:[] };
+let scene, camera, renderer, car, trackGroup, targetZ=0, moving=false;
+const clock = new THREE.Clock();
+
+function init3D(){
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0f172a);
+  scene.fog = new THREE.FogExp2(0x0f172a, 0.014);
+  camera = new THREE.PerspectiveCamera(58, innerWidth/innerHeight, 0.1, 220);
+  camera.position.set(0, 6.5, 11);
+  renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setSize(innerWidth, innerHeight);
+  $('canvas-container').appendChild(renderer.domElement);
+
+  scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x1e293b, 1.1));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.1);
+  sun.position.set(14, 24, 16);
+  scene.add(sun);
+
+  trackGroup = new THREE.Group();
+  const road = new THREE.Mesh(new THREE.BoxGeometry(10, 0.3, 180), new THREE.MeshStandardMaterial({color:0x1e293b}));
+  road.position.set(0, -0.15, -75);
+  trackGroup.add(road);
+
+  const lineMat = new THREE.MeshBasicMaterial({color:0xfacc15});
+  for(let i=0;i<28;i++){
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.05, 2.2), lineMat);
+    stripe.position.set(0, 0.04, 8 - i*5.5);
+    trackGroup.add(stripe);
+  }
+  for(let i=0;i<22;i++){
+    const z = -i*6.2;
+    const col = i<12 ? 0x2563eb : (i<14 ? 0xf59e0b : (i<18 ? 0x10b981 : 0x8b5cf6));
+    const gate = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.16, 8, 24, Math.PI), new THREE.MeshStandardMaterial({color:col, emissive:col, emissiveIntensity:0.5}));
+    gate.position.set(0, 0, z);
+    trackGroup.add(gate);
+  }
+  scene.add(trackGroup);
+
+  car = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.65, 2.8), new THREE.MeshStandardMaterial({color:0xef4444, roughness:0.3}));
+  body.position.y = 0.6;
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.5, 1.4), new THREE.MeshStandardMaterial({color:0x38bdf8, roughness:0.2}));
+  cabin.position.set(0, 1.1, -0.15);
+  car.add(body, cabin);
+  scene.add(car);
+
+  window.addEventListener('resize', ()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
+  loop3D();
+}
+
+function loop3D(){
+  requestAnimationFrame(loop3D);
+  const dt = clock.getDelta(), t = clock.getElapsedTime();
+  if(car){
+    const d = targetZ - car.position.z;
+    if(Math.abs(d)>0.08){
+      moving=true;
+      car.position.z += Math.sign(d)*Math.min(Math.abs(d), dt*14);
+      car.position.y = Math.abs(Math.sin(t*18))*0.12;
+    } else {
+      car.position.y = 0;
+      if(moving){ moving=false; showQ(); }
+    }
+    camera.position.z += (car.position.z + 8.5 - camera.position.z)*0.1;
+    camera.position.y += (4.8 - camera.position.y)*0.1;
+    camera.lookAt(0, 1.0, car.position.z - 5);
+  }
+  renderer.render(scene, camera);
+}
+
+function startGame(){
+  const nEl=$('inp-name'), cEl=$('inp-class');
+  const n=nEl.value.trim(), c=cEl.value.trim().toUpperCase();
+  nEl.classList.toggle('err',!n); cEl.classList.toggle('err',!c);
+  if(!n||!c){ $('login-notice').textContent='❌ Vui lòng nhập đầy đủ cả Họ và tên và Lớp trước khi xuất phát!'; (!n?nEl:cEl).focus(); return; }
+  state.name=n; state.cls=c; state.qs=buildQuestions(); state.idx=0; state.score=0; state.rScores={1:0,2:0,3:0,4:0}; state.log=[];
+  $('screen-intro').classList.add('hidden'); $('hud').classList.remove('hidden');
+  showQ();
+}
+
+const ROUND_LABELS = {
+  1:'🏁 Vòng 1: Đua xe (4 phương án)',
+  2:'🚧 Vòng 2: Vượt chướng ngại vật (Đúng/Sai)',
+  3:'🏜️ Vòng 3: Tăng tốc sa mạc (Trả lời ngắn)',
+  4:'🏆 Vòng 4: Về đích (Tự luận Kéo–Thả)'
+};
+
+function typesetMath(els){
+  if(window.MathJax && typeof window.MathJax.typesetPromise === 'function'){
+    window.MathJax.typesetPromise(els).catch(()=>{});
+  }
+}
+
+function showQ(){
+  const q = state.qs[state.idx];
+  if(!q) return finishGame();
+  $('hud-round').textContent = ROUND_LABELS[q.round];
+  $('hud-prog').textContent = `Câu ${state.idx+1}/${state.qs.length}`;
+  $('hud-score').textContent = fmt(state.score);
+  $('q-tag').textContent = q.label;
+  $('q-pts').textContent = `${fmt(q.pts)} điểm`;
+  $('q-hint').textContent = `💡 Gợi ý: ${q.hint}`;
+  $('q-hint').classList.add('hidden');
+  $('q-text').textContent = q.text;
+  $('q-visual').innerHTML = q.visual || '';
+  $('q-fb').classList.add('hidden');
+  const body = $('q-body'); body.innerHTML = '';
+
+  if(q.type==='MCQ'){
+    const g = document.createElement('div'); g.className='opts-grid';
+    ['A','B','C','D'].forEach((L,i)=>{
+      const b=document.createElement('button'); b.className='opt-btn';
+      b.innerHTML=`<span class="opt-letter">${L}</span><span>${q.opts[i]}</span>`;
+      b.onclick=()=>gradeMCQ(i,b); g.appendChild(b);
+    });
+    body.appendChild(g);
+  } else if(q.type==='TF'){
+    state.tf=[null,null,null,null];
+    const list=document.createElement('div'); list.className='tf-list';
+    q.items.forEach((it,i)=>{
+      const row=document.createElement('div'); row.className='tf-row';
+      row.innerHTML=`<span style="font-weight:700">${it.t}</span><div class="tf-btns"><button class="tf-btn" id="tf-${i}-t" onclick="pickTF(${i},true)">Đúng</button><button class="tf-btn" id="tf-${i}-f" onclick="pickTF(${i},false)">Sai</button></div>`;
+      list.appendChild(row);
+    });
+    body.appendChild(list);
+    const btn=document.createElement('button'); btn.className='btn btn-primary'; btn.textContent='🚧 Vượt chướng ngại vật'; btn.onclick=gradeTF; body.appendChild(btn);
+  } else if(q.type==='SHORT'){
+    body.innerHTML=`<div class="short-row"><input id="s-inp" class="short-inp" placeholder="Nhập đáp án..." onkeydown="if(event.key==='Enter')gradeShort()"><button class="btn btn-primary" style="width:auto" onclick="gradeShort()">🏜️ Tăng tốc</button></div>`;
+    setTimeout(()=>$('s-inp')?.focus(),60);
+  } else {
+    state.pool=[...q.steps].sort(()=>Math.random()-0.5);
+    state.placed=[];
+    renderDND(q,false);
+  }
+  $('q-panel').classList.remove('hide-panel');
+  typesetMath([$('q-text'), $('q-body'), $('q-hint')]);
+}
+
+function toggleHint(){ $('q-hint').classList.toggle('hidden'); if(!$('q-hint').classList.contains('hidden')) typesetMath([$('q-hint')]); }
+function pickTF(i,v){ state.tf[i]=v; $(`tf-${i}-t`).className='tf-btn'+(v?' t-on':''); $(`tf-${i}-f`).className='tf-btn'+(!v?' f-on':''); }
+
+function addLog(q, earned, detail){
+  state.score += earned; state.rScores[q.round] += earned;
+  state.log.push({label:q.label, round:ROUND_LABELS[q.round], earned, max:q.pts, detail});
+  $('hud-score').textContent = fmt(state.score);
+}
+
+function showFB(ok, msg){
+  const fb=$('q-fb'); fb.className=`feedback ${ok?'fb-ok':'fb-bad'}`;
+  fb.innerHTML=`<div><strong>${ok?'🎉 Chính xác!':'📋 Đáp án tham khảo:'}</strong> ${msg}</div><button class="btn btn-success" onclick="nextQ()">Tiếp tục ➡️</button>`;
+  fb.classList.remove('hidden');
+  typesetMath([fb]);
+}
+
+function gradeMCQ(i,btn){
+  const q=state.qs[state.idx], btns=[...document.querySelectorAll('.opt-btn')];
+  btns.forEach(b=>b.disabled=true);
+  const ok=i===q.ans; btn.classList.add(ok?'ok':'bad'); if(!ok) btns[q.ans].classList.add('ok');
+  ok?SFX.ok():SFX.bad();
+  addLog(q, ok?q.pts:0, q.note); showFB(ok, q.note);
+}
+
+function gradeTF(){
+  if(state.tf.includes(null)){ alert('Em hãy chọn Đúng/Sai cho đủ cả 4 ý nhé!'); return; }
+  const q=state.qs[state.idx]; document.querySelectorAll('.tf-btn').forEach(b=>b.disabled=true);
+  let right=0; q.items.forEach((it,i)=>{ if(state.tf[i]===it.ans) right++; });
+  const earned = right * 0.25;
+  right>=3?SFX.ok():SFX.bad();
+  addLog(q, earned, `Đúng ${right}/4 ý. ${q.note}`); showFB(right===4, `Đúng ${right}/4 ý (+${fmt(earned)} đ). ${q.note}`);
+}
+
+function gradeShort(){
+  const v=$('s-inp').value.trim().replace(/\s+/g,''); if(!v){ alert('Em hãy nhập đáp án nhé!'); return; }
+  $('s-inp').disabled=true; const q=state.qs[state.idx];
+  const ok=q.ans.some(a=>a.replace(/\s+/g,'').toLowerCase()===v.toLowerCase());
+  ok?SFX.ok():SFX.bad();
+  addLog(q, ok?q.pts:0, q.note); showFB(ok, q.note);
+}
+
+function renderDND(q, checked){
+  const body=$('q-body');
+  body.innerHTML=`<div class="dnd-grid">
+    <div class="dnd-box"><div class="dnd-title">Kho bước giải (nhấn để xếp)</div>${state.pool.map(s=>`<div class="step-card" onclick="${checked?'':`moveStep('${s.id}',1)`}">${s.text}</div>`).join('')}</div>
+    <div class="dnd-box"><div class="dnd-title">Thứ tự bài làm (${state.placed.length}/${q.steps.length})</div>${state.placed.map((s,i)=>{
+      const cls=checked?(s.id===q.steps[i].id?'ok':'bad'):'';
+      return `<div class="step-card ${cls}" onclick="${checked?'':`moveStep('${s.id}',0)`}"><span><b>Bước ${i+1}:</b> ${s.text}</span></div>`;
+    }).join('')}</div>
+  </div>${checked?'':`<button class="btn btn-primary" onclick="gradeDND()">🏆 Nộp bài &amp; Về đích</button>`}`;
+  typesetMath([body]);
+}
+function moveStep(id, toPlaced){
+  const src=toPlaced?state.pool:state.placed, dst=toPlaced?state.placed:state.pool;
+  const i=src.findIndex(x=>x.id===id); if(i!==-1){ dst.push(src.splice(i,1)[0]); renderDND(state.qs[state.idx], false); }
+}
+function gradeDND(){
+  const q=state.qs[state.idx];
+  if(state.placed.length<q.steps.length){ alert('Em hãy xếp đủ các bước giải trước nhé!'); return; }
+  let earned=0, right=0;
+  state.placed.forEach((s,i)=>{ if(s.id===q.steps[i].id){ earned+=s.pt; right++; } });
+  renderDND(q,true); earned===q.pts?SFX.ok():SFX.bad();
+  addLog(q, earned, `Đúng ${right}/${q.steps.length} bước. ${q.note}`); showFB(earned===q.pts, `Đúng ${right}/${q.steps.length} bước (+${fmt(earned)} đ). ${q.note}`);
+}
+
+function nextQ(){
+  $('q-panel').classList.add('hide-panel');
+  state.idx++;
+  if(state.idx>=state.qs.length) finishGame();
+  else targetZ = -state.idx * 6.2;
+}
+
+function finishGame(){
+  SFX.win(); confetti({particleCount:140, spread:85, origin:{y:0.6}});
+  $('hud').classList.add('hidden'); $('screen-result').classList.remove('hidden');
+  $('res-student').textContent = `${state.name} • Lớp ${state.cls}`;
+  $('sum-total').textContent = fmt(state.score);
+  $('sum-r1').textContent = fmt(state.rScores[1]);
+  $('sum-r2').textContent = fmt(state.rScores[2]);
+  $('sum-r34').textContent = fmt(state.rScores[3] + state.rScores[4]);
+  $('res-tbody').innerHTML = state.log.map(r=>`<tr><td><b>${r.label}</b></td><td>${r.round}</td><td><b>${fmt(r.earned)}/${fmt(r.max)}</b></td><td>${r.detail}</td></tr>`).join('');
+  typesetMath([$('screen-result')]);
+}
+
+window.addEventListener('DOMContentLoaded', init3D);
+</script>
+</body>
+</html>
