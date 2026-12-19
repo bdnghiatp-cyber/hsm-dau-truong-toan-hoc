@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sân Cỏ Tri Thức – Ôn Tập Toán 7 CKI (Đề 01)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Inter & Oswald cho bảng tỷ số thể thao -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Thư viện KaTeX để hiển thị công thức toán học LaTeX chuẩn -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #052e16;
+      background-image: radial-gradient(circle at 50% 0%, #14532d 0%, #052e16 70%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .font-sport {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.04em;
+    }
+    /* Sân cỏ sọc đặc trưng */
+    .pitch-bg {
+      background: repeating-linear-gradient(
+        90deg,
+        #15803d,
+        #15803d 48px,
+        #16a34a 48px,
+        #16a34a 96px
+      );
+      position: relative;
+      overflow: hidden;
+      border: 4px solid #ffffff;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(0, 0, 0, 0.25);
+    }
+    /* Bảng tỷ số điện tử */
+    .scoreboard-led {
+      background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+      border: 2px solid #334155;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.2), inset 0 2px 6px rgba(255, 255, 255, 0.08);
+    }
+    /* Animation bóng sút vào lưới */
+    @keyframes ballGoalLeft {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      45% { transform: translate(-80px, -115px) scale(0.75) rotate(360deg); }
+      80% { transform: translate(-115px, -140px) scale(0.55) rotate(720deg); }
+      100% { transform: translate(-105px, -125px) scale(0.55) rotate(780deg); }
+    }
+    @keyframes ballGoalRight {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      45% { transform: translate(80px, -115px) scale(0.75) rotate(-360deg); }
+      80% { transform: translate(115px, -140px) scale(0.55) rotate(-720deg); }
+      100% { transform: translate(105px, -125px) scale(0.55) rotate(-780deg); }
+    }
+    @keyframes ballMissSaved {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      45% { transform: translate(20px, -125px) scale(0.62) rotate(300deg); }
+      100% { transform: translate(170px, -55px) scale(0.45) rotate(560deg); opacity: 0.4; }
+    }
+    @keyframes goalieDiveLeft {
+      0% { transform: translateX(0) rotate(0deg); }
+      40%, 85% { transform: translateX(-85px) translateY(8px) rotate(-35deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+    @keyframes goalieDiveRight {
+      0% { transform: translateX(0) rotate(0deg); }
+      40%, 85% { transform: translateX(85px) translateY(8px) rotate(35deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+    @keyframes goalieCatch {
+      0% { transform: translateX(0) scale(1); }
+      35%, 80% { transform: translateX(16px) translateY(-10px) scale(1.08); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    @keyframes playerKick {
+      0% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-12px) rotate(-14deg); }
+      55% { transform: translateY(-6px) rotate(16deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+    @keyframes bannerPop {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+      25% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+      75% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.25); opacity: 0; }
+    }
+    .anim-ball-goal-left { animation: ballGoalLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-ball-goal-right { animation: ballGoalRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-ball-miss { animation: ballMissSaved 0.9s ease-out forwards; }
+    .anim-goalie-left { animation: goalieDiveLeft 1s ease-out; }
+    .anim-goalie-right { animation: goalieDiveRight 1s ease-out; }
+    .anim-goalie-catch { animation: goalieCatch 0.95s ease-out; }
+    .anim-player-kick { animation: playerKick 0.6s ease-out; }
+    .anim-banner-pop { animation: bannerPop 1.35s ease-out forwards; }
+
+    /* Nút thể thao nổi bật */
+    .btn-sport {
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+    }
+    .btn-sport:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+    }
+    .btn-sport:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+    }
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="pb-12">
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- MODAL ĐĂNG NHẬP HỌC SINH -->
+  <div id="login-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-emerald-500 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <a href="../index.html" class="text-xs font-bold text-yellow-300 hover:underline">🏠 Về Trang Chủ</a>
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-900 text-emerald-300 border border-emerald-500/40">Ôn tập cá nhân</span>
+      </div>
+      <div class="text-center mb-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-green-600 flex items-center justify-center text-3xl shadow-lg border-2 border-white/30 mb-3">⚽</div>
+        <h2 class="font-sport text-2xl sm:text-3xl font-bold text-yellow-400 uppercase">Sân Cỏ Tri Thức</h2>
+        <p class="text-sm text-emerald-300 font-medium mt-1">Ôn tập Cuối Học Kì I • Toán 7 (Đề 01)</p>
+      </div>
+      <div class="space-y-3 mb-4">
+        <div>
+          <label for="inp-student-name" class="block text-xs font-bold text-slate-300 mb-1">Họ và tên học sinh *</label>
+          <input id="inp-student-name" type="text" placeholder="Ví dụ: Nguyễn Minh Anh"
+            class="w-full bg-slate-800 border border-slate-600 rounded-xl px-4 py-2.5 text-white font-semibold focus:outline-none focus:border-yellow-400">
+        </div>
+        <div>
+          <label for="inp-student-class" class="block text-xs font-bold text-slate-300 mb-1">Lớp *</label>
+          <input id="inp-student-class" type="text" placeholder="Ví dụ: 7A1"
+            onkeydown="if(event.key==='Enter') startPractice()"
+            class="w-full bg-slate-800 border border-slate-600 rounded-xl px-4 py-2.5 text-white font-semibold focus:outline-none focus:border-yellow-400">
+        </div>
+      </div>
+      <div id="login-error" class="hidden text-xs font-bold text-rose-300 bg-rose-950/70 border border-rose-500/50 rounded-xl px-3 py-2 mb-3">
+        ❌ Vui lòng nhập đầy đủ cả Họ và tên và Lớp trước khi bắt đầu!
+      </div>
+      <button onclick="startPractice()" class="btn-sport w-full bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold py-3 rounded-xl text-base uppercase">
+        🚀 Bắt Đầu Ôn Tập (10,0 Điểm)
+      </button>
+      <p class="text-[11px] text-slate-400 text-center mt-3">Đề ôn tập cá nhân không xếp thứ hạng, tổng kết điểm ngay sau khi hoàn thành.</p>
+    </div>
+  </div>
+
+  <!-- Container chính -->
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-4">
+    
+    <!-- Thanh điều hướng nhanh về Trang chủ & Thông tin học sinh -->
+    <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-emerald-500/40 text-yellow-300 font-bold text-xs sm:text-sm transition shadow">
+        🏠 Về Trang Chủ
+      </a>
+      <div id="student-badge" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-emerald-200 font-semibold text-xs sm:text-sm">
+        <span>👤</span> <span id="student-display-name">Học sinh</span>
+        <span class="text-slate-500">•</span>
+        <span id="student-display-class" class="text-yellow-300 font-bold">7A</span>
+      </div>
+    </div>
+
+    <!-- Header & Bảng Tỷ Số Điện Tử -->
+    <header class="scoreboard-led rounded-2xl p-4 sm:p-5 mb-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Tên giải đấu -->
+        <div class="flex items-center gap-3 text-center md:text-left">
+          <div class="w-12 h-12 rounded-xl bg-green-600 flex items-center justify-center text-2xl shadow-lg border-2 border-white/30 shrink-0">
+            ⚽
+          </div>
+          <div>
+            <h1 class="font-sport text-xl sm:text-2xl md:text-3xl font-bold text-yellow-400 leading-tight uppercase">
+              Sân Cỏ Tri Thức – Toán 7 CKI (Đề 01)
+            </h1>
+            <p class="text-xs sm:text-sm text-green-300 font-medium">
+              Đề ôn tập cá nhân • Cơ cấu 10,0 điểm (Không xếp thứ hạng)
+            </p>
+          </div>
+        </div>
+
+        <!-- Bảng điểm & điều khiển âm thanh -->
+        <div class="flex items-center gap-3 flex-wrap justify-center">
+          <div class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-center min-w-[115px]">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">TỔNG ĐIỂM</div>
+            <div class="font-sport text-2xl sm:text-3xl font-bold text-emerald-400">
+              <span id="total-score-display">0,00</span><span class="text-slate-500 text-lg">/10</span>
+            </div>
+          </div>
+          <div class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-center min-w-[90px]">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">BÀN THẮNG</div>
+            <div class="font-sport text-2xl sm:text-3xl font-bold text-amber-400" id="goals-display">0</div>
+          </div>
+          <button id="toggle-sound-btn" onclick="toggleSound()" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xl transition" title="Bật/Tắt âm thanh">
+            🔊
+          </button>
+        </div>
+      </div>
+
+      <!-- Điểm chi tiết 4 hiệp -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 pt-3 border-t border-slate-800 text-xs sm:text-sm">
+        <div class="bg-slate-900/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-800">
+          <span class="text-slate-300">Hiệp 1 (P.I):</span>
+          <span class="font-sport font-bold text-emerald-400"><span id="score-p1">0,00</span>/3,0</span>
+        </div>
+        <div class="bg-slate-900/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-800">
+          <span class="text-slate-300">Hiệp 2 (P.II):</span>
+          <span class="font-sport font-bold text-sky-400"><span id="score-p2">0,00</span>/2,0</span>
+        </div>
+        <div class="bg-slate-900/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-800">
+          <span class="text-slate-300">Hiệp 3 (P.III):</span>
+          <span class="font-sport font-bold text-amber-400"><span id="score-p3">0,00</span>/2,0</span>
+        </div>
+        <div class="bg-slate-900/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-800">
+          <span class="text-slate-300">Hiệp 4 (P.IV):</span>
+          <span class="font-sport font-bold text-pink-400"><span id="score-p4">0,00</span>/3,0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Khu vực Sân Bóng Hoạt Ảnh (Animation Arena) -->
+    <section class="pitch-bg rounded-2xl h-56 sm:h-64 mb-5 relative select-none">
+      <!-- Vạch kẻ sân SVG -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 260" preserveAspectRatio="none">
+        <!-- Vòng cấm địa -->
+        <rect x="200" y="0" width="400" height="125" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+        <rect x="285" y="0" width="230" height="55" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+        <path d="M 330 125 A 70 45 0 0 0 470 125" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+        <!-- Chấm penalty -->
+        <circle cx="400" cy="182" r="5" fill="#ffffff"/>
+        <!-- Khung thành có lưới -->
+        <rect x="260" y="4" width="280" height="58" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="5"/>
+        <path d="M260 18 H540 M260 32 H540 M260 46 H540 M288 4 V62 M316 4 V62 M344 4 V62 M372 4 V62 M400 4 V62 M428 4 V62 M456 4 V62 M484 4 V62 M512 4 V62" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+      </svg>
+
+      <!-- Thủ môn -->
+      <div id="goalie" class="absolute top-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center transition-transform">
+        <svg width="56" height="56" viewBox="0 0 64 64">
+          <circle cx="32" cy="14" r="9" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+          <path d="M23 11 Q32 4 41 11" fill="#1e293b"/>
+          <rect x="20" y="23" width="24" height="22" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+          <line x1="20" y1="28" x2="6" y2="20" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>
+          <line x1="44" y1="28" x2="58" y2="20" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="6" cy="20" r="4.5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="58" cy="20" r="4.5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+          <rect x="22" y="45" width="9" height="14" rx="3" fill="#0f172a"/>
+          <rect x="33" y="45" width="9" height="14" rx="3" fill="#0f172a"/>
+        </svg>
+      </div>
+
+      <!-- Quả bóng -->
+      <div id="soccer-ball" class="absolute bottom-14 left-1/2 -translate-x-1/2 z-20 text-3xl sm:text-4xl drop-shadow-xl">
+        ⚽
+      </div>
+
+      <!-- Cầu thủ sút bóng -->
+      <div id="player" class="absolute bottom-2 left-1/2 -translate-x-10 z-10">
+        <svg width="54" height="54" viewBox="0 0 64 64">
+          <circle cx="32" cy="14" r="8.5" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+          <rect x="22" y="22" width="20" height="22" rx="5" fill="#2563eb" stroke="#0f172a" stroke-width="2"/>
+          <text x="32" y="37" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">7</text>
+          <rect x="23" y="44" width="8" height="15" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="33" y="44" width="8" height="15" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <!-- Banner thông báo GHI BÀN / CẢN PHÁ -->
+      <div id="shot-banner" class="hidden absolute top-1/2 left-1/2 z-30 pointer-events-none">
+        <div id="shot-banner-text" class="font-sport text-4xl sm:text-6xl font-extrabold uppercase tracking-wider px-6 py-2 rounded-2xl shadow-2xl border-4 border-white whitespace-nowrap">
+          GOAL!
+        </div>
+      </div>
+
+      <!-- Góc thông báo trạng thái hiệp đấu -->
+      <div class="absolute bottom-2 right-3 bg-black/55 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold px-3 py-1 rounded-full border border-white/20">
+        <span id="pitch-status">Sẵn sàng sút bóng! Chọn đáp án bên dưới</span>
+      </div>
+    </section>
+
+    <!-- Thanh điều hướng 4 Hiệp Đấu -->
+    <nav class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5">
+      <button onclick="switchPhase(1)" id="tab-1" class="btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-yellow-400 text-slate-900 border-2 border-white">
+        HIỆP 1: TRẮC NGHIỆM<br><span class="text-[11px] font-semibold opacity-80">12 câu • 3,0đ</span>
+      </button>
+      <button onclick="switchPhase(2)" id="tab-2" class="btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-800 hover:bg-emerald-700 text-white border border-emerald-500">
+        HIỆP 2: ĐÚNG / SAI<br><span class="text-[11px] font-semibold opacity-80">2 câu • 2,0đ</span>
+      </button>
+      <button onclick="switchPhase(3)" id="tab-3" class="btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-800 hover:bg-emerald-700 text-white border border-emerald-500">
+        HIỆP 3: TRẢ LỜI NGẮN<br><span class="text-[11px] font-semibold opacity-80">4 câu • 2,0đ</span>
+      </button>
+      <button onclick="switchPhase(4)" id="tab-4" class="btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-800 hover:bg-emerald-700 text-white border border-emerald-500">
+        HIỆP 4: TỰ LUẬN<br><span class="text-[11px] font-semibold opacity-80">4 câu • 3,0đ</span>
+      </button>
+      <button onclick="showSummary()" id="tab-summary" class="btn-sport col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 hover:bg-rose-500 text-white border border-rose-300">
+        🏆 KẾT QUẢ<br><span class="text-[11px] font-semibold opacity-90">Tổng kết trận</span>
+      </button>
+    </nav>
+
+    <!-- NỘI DUNG CÁC HIỆP ĐẤU -->
+    <main id="game-content" class="space-y-4">
+      <!-- Render động bằng JavaScript -->
+    </main>
+
+  </div>
+
+  <!-- MODAL KẾT QUẢ & HƯỚNG DẪN CHẤM -->
+  <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-emerald-500 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="text-center mb-5">
+        <div id="summary-trophy" class="text-6xl mb-2">🏆</div>
+        <h2 class="font-sport text-3xl font-bold text-yellow-400 uppercase">Bảng Tổng Kết Trận Đấu</h2>
+        <p id="summary-student" class="text-sm font-semibold text-slate-300 mt-1"></p>
+        <p id="summary-rank" class="text-lg font-bold text-emerald-300 mt-1">Hoàn thành xuất sắc</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+        <div class="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+          <div class="text-xs text-slate-400">Phần I (TN)</div>
+          <div class="font-sport text-2xl font-bold text-emerald-400"><span id="sum-p1">0,00</span><span class="text-sm text-slate-500">/3,0</span></div>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+          <div class="text-xs text-slate-400">Phần II (Đ/S)</div>
+          <div class="font-sport text-2xl font-bold text-sky-400"><span id="sum-p2">0,00</span><span class="text-sm text-slate-500">/2,0</span></div>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+          <div class="text-xs text-slate-400">Phần III (Ngắn)</div>
+          <div class="font-sport text-2xl font-bold text-amber-400"><span id="sum-p3">0,00</span><span class="text-sm text-slate-500">/2,0</span></div>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+          <div class="text-xs text-slate-400">Phần IV (TL)</div>
+          <div class="font-sport text-2xl font-bold text-pink-400"><span id="sum-p4">0,00</span><span class="text-sm text-slate-500">/3,0</span></div>
+        </div>
+      </div>
+
+      <div class="bg-emerald-950/70 border border-emerald-500/50 rounded-xl p-4 text-center mb-5">
+        <div class="text-sm text-emerald-200 uppercase tracking-wider font-semibold">Tổng Điểm Chính Thức</div>
+        <div class="font-sport text-5xl font-bold text-yellow-400 my-1">
+          <span id="sum-total">0,00</span> <span class="text-2xl text-emerald-400">/ 10,0 điểm</span>
+        </div>
+        <div class="text-xs text-slate-300 mt-1">Đây là bài ôn tập cá nhân — không xếp thứ hạng. Mỗi ý đúng ở Phần I &amp; II được 0,25 điểm.</div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 justify-center">
+        <button onclick="resetGame()" class="btn-sport bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl">
+          🔄 Đá lại trận mới
+        </button>
+        <button onclick="closeSummary(); switchPhase(4);" class="btn-sport bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-6 py-3 rounded-xl">
+          📖 Xem lại hướng dẫn chấm
+        </button>
+        <button onclick="closeSummary()" class="btn-sport bg-slate-700 hover:bg-slate-600 text-white font-bold px-6 py-3 rounded-xl">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ÂM THANH WEB AUDIO API
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('toggle-sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === 'goal') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.1);
+        osc.frequency.setValueAtTime(783.99, now + 0.2);
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.55);
+        osc.start(now);
+        osc.stop(now + 0.55);
+      } else {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.3);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+        osc.start(now);
+        osc.stop(now + 0.32);
+      }
+    }
+
+    // =========================================================================
+    // 2. HIỆU ỨNG SÚT BÓNG & PHÁO GIẤY (CONFETTI)
+    // =========================================================================
+    function triggerShotAnimation(isGoal, bannerMsg) {
+      const ball = document.getElementById('soccer-ball');
+      const goalie = document.getElementById('goalie');
+      const player = document.getElementById('player');
+      const banner = document.getElementById('shot-banner');
+      const bannerText = document.getElementById('shot-banner-text');
+      const pitchStatus = document.getElementById('pitch-status');
+
+      if (!ball || !goalie || !player) return;
+
+      ball.className = 'absolute bottom-14 left-1/2 -translate-x-1/2 z-20 text-3xl sm:text-4xl drop-shadow-xl';
+      goalie.className = 'absolute top-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center transition-transform';
+      player.className = 'absolute bottom-2 left-1/2 -translate-x-10 z-10';
+      banner.classList.add('hidden');
+      banner.classList.remove('anim-banner-pop');
+
+      void ball.offsetWidth; // trigger reflow
+
+      player.classList.add('anim-player-kick');
+      if (isGoal) {
+        const goLeft = Math.random() > 0.5;
+        ball.classList.add(goLeft ? 'anim-ball-goal-left' : 'anim-ball-goal-right');
+        goalie.classList.add(goLeft ? 'anim-goalie-right' : 'anim-goalie-left');
+        bannerText.className = 'font-sport text-3xl sm:text-5xl font-extrabold uppercase tracking-wider px-6 py-2 rounded-2xl shadow-2xl border-4 border-white whitespace-nowrap bg-emerald-600 text-yellow-300';
+        playSound('goal');
+        fireConfetti();
+      } else {
+        ball.classList.add('anim-ball-miss');
+        goalie.classList.add('anim-goalie-catch');
+        bannerText.className = 'font-sport text-3xl sm:text-5xl font-extrabold uppercase tracking-wider px-6 py-2 rounded-2xl shadow-2xl border-4 border-white whitespace-nowrap bg-rose-600 text-white';
+        playSound('miss');
+      }
+
+      bannerText.textContent = bannerMsg || (isGoal ? '⚽ GOAL!' : '❌ CẢN PHÁ!');
+      if (pitchStatus) pitchStatus.textContent = bannerMsg || '';
+      banner.classList.remove('hidden');
+      banner.classList.add('anim-banner-pop');
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#facc15', '#22c55e', '#38bdf8', '#f43f5e', '#ffffff'];
+      const pieces = Array.from({ length: 65 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        r: Math.random() * 6 + 3,
+        dx: (Math.random() - 0.5) * 14,
+        dy: (Math.random() - 0.7) * 14,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 60 + Math.random() * 30
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.dx;
+          p.y += p.dy;
+          p.dy += 0.35;
+          p.life -= 1;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        });
+        frame++;
+        if (frame < 75) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 3. HÌNH VẼ SVG MINH HỌA CHO CÁC CÂU HỎI
+    // =========================================================================
+    const SVGs = {
+      cau5: `
+        <svg viewBox="0 0 320 140" class="w-full max-w-xs mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+          <line x1="20" y1="70" x2="300" y2="70" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="90" y1="125" x2="230" y2="15" stroke="#0f172a" stroke-width="2.5"/>
+          <path d="M195 70 A35 35 0 0 0 185 48" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="200" y="57" fill="#2563eb" font-size="13" font-weight="bold">45°</text>
+          <circle cx="160" cy="70" r="3.5" fill="#0f172a"/>
+          <text x="154" y="88" fill="#0f172a" font-size="13" font-weight="bold">O</text>
+          <text x="12" y="74" fill="#0f172a" font-size="13" font-style="italic" font-weight="bold">x</text>
+          <text x="303" y="74" fill="#0f172a" font-size="13" font-style="italic" font-weight="bold">y</text>
+          <text x="234" y="16" fill="#0f172a" font-size="13" font-style="italic" font-weight="bold">n</text>
+          <text x="76" y="130" fill="#0f172a" font-size="13" font-style="italic" font-weight="bold">m</text>
+        </svg>`,
+      cau7: `
+        <svg viewBox="0 0 340 160" class="w-full max-w-sm mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+          <line x1="20" y1="50" x2="320" y2="50" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="20" y1="120" x2="320" y2="120" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="125" y1="145" x2="235" y2="15" stroke="#0f172a" stroke-width="2.5"/>
+          <path d="M225 50 A26 26 0 0 0 218 33" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="232" y="42" fill="#dc2626" font-size="13" font-weight="bold">55°</text>
+          <path d="M120 120 A28 28 0 0 1 162 98" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="108" y="99" fill="#2563eb" font-size="14" font-style="italic" font-weight="bold">x</text>
+          <text x="180" y="40" fill="#0f172a" font-size="13" font-weight="bold">A</text>
+          <text x="128" y="113" fill="#0f172a" font-size="13" font-weight="bold">B</text>
+          <text x="10" y="54" fill="#0f172a" font-size="13" font-style="italic" font-weight="bold">a</text>
+          <text x="10" y="124" fill="#0f172a" font-size="13" font-style="italic" font-weight="bold">b</text>
+          <text x="238" y="18" fill="#0f172a" font-size="13" font-style="italic" font-weight="bold">c</text>
+        </svg>`,
+      cau11: `
+        <svg viewBox="0 0 380 185" class="w-full max-w-md mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+          <text x="190" y="18" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">Số học sinh tham gia CLB STEM qua các năm</text>
+          <line x1="45" y1="30" x2="45" y2="150" stroke="#334155" stroke-width="2"/>
+          <line x1="45" y1="150" x2="360" y2="150" stroke="#334155" stroke-width="2"/>
+          <line x1="45" y1="35" x2="355" y2="35" stroke="#e2e8f0" stroke-dasharray="3"/>
+          <line x1="45" y1="63.75" x2="355" y2="63.75" stroke="#e2e8f0" stroke-dasharray="3"/>
+          <line x1="45" y1="92.5" x2="355" y2="92.5" stroke="#e2e8f0" stroke-dasharray="3"/>
+          <line x1="45" y1="121.25" x2="355" y2="121.25" stroke="#e2e8f0" stroke-dasharray="3"/>
+          <text x="38" y="39" text-anchor="end" fill="#475569" font-size="10">100</text>
+          <text x="38" y="67" text-anchor="end" fill="#475569" font-size="10">80</text>
+          <text x="38" y="96" text-anchor="end" fill="#475569" font-size="10">60</text>
+          <text x="38" y="125" text-anchor="end" fill="#475569" font-size="10">40</text>
+          <text x="38" y="153" text-anchor="end" fill="#475569" font-size="10">20</text>
+          <polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="70,121.25 125,104 180,109.75 235,85.3 290,66.6 345,46.5"/>
+          <circle cx="70" cy="121.25" r="4" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70" y="113" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">40</text>
+          <circle cx="125" cy="104" r="4" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="125" y="96" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">52</text>
+          <circle cx="180" cy="109.75" r="4" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="180" y="102" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">48</text>
+          <circle cx="235" cy="85.3" r="4" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="235" y="77" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">65</text>
+          <circle cx="290" cy="66.6" r="4" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="290" y="59" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">78</text>
+          <circle cx="345" cy="46.5" r="4" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="345" y="39" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">92</text>
+          <text x="70" y="166" text-anchor="middle" fill="#334155" font-size="10">2021</text>
+          <text x="125" y="166" text-anchor="middle" fill="#334155" font-size="10">2022</text>
+          <text x="180" y="166" text-anchor="middle" fill="#334155" font-size="10">2023</text>
+          <text x="235" y="166" text-anchor="middle" fill="#334155" font-size="10">2024</text>
+          <text x="290" y="166" text-anchor="middle" fill="#334155" font-size="10">2025</text>
+          <text x="345" y="166" text-anchor="middle" fill="#334155" font-size="10">2026</text>
+        </svg>`,
+      cau14: `
+        <svg viewBox="0 0 280 155" class="w-full max-w-xs mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+          <polygon points="140,20 45,130 235,130" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="140" y1="20" x2="140" y2="130" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="140" y="14" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="bold">A</text>
+          <text x="34" y="135" fill="#0f172a" font-size="13" font-weight="bold">B</text>
+          <text x="240" y="135" fill="#0f172a" font-size="13" font-weight="bold">C</text>
+          <text x="140" y="146" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">D</text>
+          <text x="140" y="54" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">70°</text>
+        </svg>`,
+      cau17: `
+        <svg viewBox="0 0 320 150" class="w-full max-w-xs mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+          <line x1="20" y1="25" x2="300" y2="25" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="20" y1="125" x2="300" y2="125" stroke="#0f172a" stroke-width="2.5"/>
+          <polyline points="120,25 210,75 130,125" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="115" y="17" fill="#0f172a" font-size="12" font-weight="bold">A</text>
+          <text x="125" y="142" fill="#0f172a" font-size="12" font-weight="bold">B</text>
+          <text x="218" y="79" fill="#2563eb" font-size="13" font-weight="bold">M</text>
+          <text x="165" y="42" fill="#dc2626" font-size="11" font-weight="bold">38°</text>
+          <text x="172" y="116" fill="#dc2626" font-size="11" font-weight="bold">42°</text>
+          <text x="10" y="29" fill="#0f172a" font-size="12" font-style="italic">x</text>
+          <text x="304" y="29" fill="#0f172a" font-size="12" font-style="italic">y</text>
+          <text x="10" y="129" fill="#0f172a" font-size="12" font-style="italic">z</text>
+          <text x="304" y="129" fill="#0f172a" font-size="12" font-style="italic">t</text>
+        </svg>`,
+      cau21: `
+        <svg viewBox="0 0 320 175" class="w-full max-w-xs mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+          <circle cx="115" cy="90" r="65" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+          <path d="M115,90 L115,25 A65,65 0 0,1 167.6,51.8 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2"/>
+          <path d="M115,90 L167.6,51.8 A65,65 0 0,1 167.6,128.2 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+          <path d="M115,90 L167.6,128.2 A65,65 0 0,1 76.8,142.6 Z" fill="#60a5fa" stroke="#0f172a" stroke-width="1.2"/>
+          <path d="M115,90 L76.8,142.6 A65,65 0 0,1 115,25 Z" fill="#2563eb" stroke="#0f172a" stroke-width="1.2"/>
+          <text x="135" y="48" fill="#0f172a" font-size="10" font-weight="bold">15%</text>
+          <text x="148" y="94" fill="#0f172a" font-size="10" font-weight="bold">20%</text>
+          <text x="112" y="138" fill="#0f172a" font-size="10" font-weight="bold">25%</text>
+          <text x="68" y="88" fill="#ffffff" font-size="11" font-weight="bold">40%</text>
+          <g font-size="10" fill="#0f172a" font-weight="600">
+            <rect x="200" y="45" width="12" height="12" fill="#2563eb"/><text x="218" y="55">Xe đạp (40%)</text>
+            <rect x="200" y="70" width="12" height="12" fill="#60a5fa"/><text x="218" y="80">Đi bộ (25%)</text>
+            <rect x="200" y="95" width="12" height="12" fill="#94a3b8"/><text x="218" y="105">Xe máy điện (20%)</text>
+            <rect x="200" y="120" width="12" height="12" fill="#f1f5f9" stroke="#334155"/><text x="218" y="130">Khác (15%)</text>
+          </g>
+        </svg>`,
+      cau22: `
+        <svg viewBox="0 0 280 155" class="w-full max-w-xs mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+          <polygon points="140,18 40,132 240,132" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="140" y1="18" x2="140" y2="132" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <line x1="140" y1="132" x2="82" y2="84" stroke="#dc2626" stroke-width="2"/>
+          <line x1="140" y1="132" x2="198" y2="84" stroke="#dc2626" stroke-width="2"/>
+          <line x1="82" y1="84" x2="198" y2="84" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="3,2"/>
+          <text x="140" y="13" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">A</text>
+          <text x="28" y="136" fill="#0f172a" font-size="12" font-weight="bold">B</text>
+          <text x="245" y="136" fill="#0f172a" font-size="12" font-weight="bold">C</text>
+          <text x="140" y="147" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">M</text>
+          <text x="68" y="83" fill="#dc2626" font-size="12" font-weight="bold">H</text>
+          <text x="204" y="83" fill="#dc2626" font-size="12" font-weight="bold">K</text>
+        </svg>`
+    };
+
+    // =========================================================================
+    // 4. DỮ LIỆU ĐỀ THI TOÁN 7 CKI (ĐỀ 01) - CHUẨN HÓA 100% LaTeX
+    // =========================================================================
+    function renderMath(el) {
+      if (!el) return;
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {
+          console.warn('Lỗi render KaTeX:', e);
+        }
+      } else {
+        setTimeout(() => renderMath(el), 150);
+      }
+    }
+
+    const part1Questions = [
+      { id: 1, q: "Căn bậc hai số học của $81$ là:", opts: ["A. $-9$", "B. $9$", "C. $9$ và $-9$", "D. $81$"], ans: 1, exp: "Vì $9 \\ge 0$ và $9^2 = 81$ nên căn bậc hai số học của $81$ là $9$." },
+      { id: 2, q: "Trong các số sau đây, số nào là số vô tỉ?", opts: ["A. $\\frac{-7}{12}$", "B. $0,(36)$", "C. $\\sqrt{15}$", "D. $-2,25$"], ans: 2, exp: "Vì $15$ không phải là số chính phương nên $\\sqrt{15}$ là số vô tỉ." },
+      { id: 3, q: "Số đối của số thực $1 - \\sqrt{5}$ là:", opts: ["A. $1 + \\sqrt{5}$", "B. $-1 - \\sqrt{5}$", "C. $\\sqrt{5} - 1$", "D. $-\\sqrt{5}$"], ans: 2, exp: "Ta có $-(1 - \\sqrt{5}) = -1 + \\sqrt{5} = \\sqrt{5} - 1$." },
+      { id: 4, q: "Giá trị tuyệt đối của số thực $-2,(5)$ là:", opts: ["A. $2,(5)$", "B. $-2,(5)$", "C. $\\frac{5}{2}$", "D. $2,5$"], ans: 0, exp: "Ta có $|-2,(5)| = 2,(5)$." },
+      { id: 5, q: "Quan sát hình vẽ bên dưới (hai đường thẳng $xy$ và $mn$ cắt nhau tại $O$, biết $\\widehat{yOn} = 45^\\circ$). Cặp góc đối đỉnh với $\\widehat{yOn}$ là:", svg: SVGs.cau5, opts: ["A. $\\widehat{xOn}$", "B. $\\widehat{xOm}$", "C. $\\widehat{yOm}$", "D. $\\widehat{xOy}$"], ans: 1, exp: "Hai tia $Ox, Om$ lần lượt là tia đối của hai tia $Oy, On$ nên $\\widehat{xOm}$ đối đỉnh với $\\widehat{yOn}$." },
+      { id: 6, q: "Theo Tiên đề Euclid về đường thẳng song song, qua một điểm $M$ nằm ngoài đường thẳng $d$, có bao nhiêu đường thẳng đi qua $M$ và song song với $d$?", opts: ["A. Không có đường thẳng nào", "B. Có duy nhất một đường thẳng", "C. Có đúng hai đường thẳng", "D. Có vô số đường thẳng"], ans: 1, exp: "Tiên đề Euclid: Qua một điểm nằm ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó." },
+      { id: 7, q: "Trong hình vẽ bên dưới, biết hai đường thẳng $a$ và $b$ song song với nhau ($a \\parallel b$), đường thẳng $c$ cắt $a$ tại $A$ và cắt $b$ tại $B$. Số đo của góc $x$ là:", svg: SVGs.cau7, opts: ["A. $55^\\circ$", "B. $115^\\circ$", "C. $125^\\circ$", "D. $135^\\circ$"], ans: 2, exp: "Vì $a \\parallel b$, góc đồng vị với $55^\\circ$ tại $B$ bằng $55^\\circ$ và kề bù với góc $x$ nên $x = 180^\\circ - 55^\\circ = 125^\\circ$." },
+      { id: 8, q: "Cho hai tam giác bằng nhau là $\\Delta ABC = \\Delta MNP$. Khẳng định nào sau đây là đúng?", opts: ["A. $AB = NP$", "B. $BC = MP$", "C. $\\widehat{A} = \\widehat{N}$", "D. $\\widehat{B} = \\widehat{N}$"], ans: 3, exp: "Đỉnh $B$ tương ứng với đỉnh $N$ nên $\\widehat{B} = \\widehat{N}$." },
+      { id: 9, q: "Để khảo sát mức độ yêu thích môn Toán của học sinh khối 7 trường THCS Nguyễn Đình Thụ, bạn An dự định chọn $30$ bạn trong đội tuyển HSG Toán để phát phiếu. Nhận xét nào hợp lí nhất?", opts: ["A. Dữ liệu đại diện cho toàn khối 7", "B. Dữ liệu không có tính đại diện vì chỉ khảo sát nhóm HSG Toán", "C. Là số liệu nên luôn chính xác", "D. $30$ bạn là đủ đại diện cho mọi khối lớp"], ans: 1, exp: "Nhóm học sinh giỏi Toán thường yêu thích môn Toán hơn mặt bằng chung nên không mang tính đại diện." },
+      { id: 10, q: "Trong các dữ liệu thu thập sau đây về kết quả học tập học kỳ I của lớp 7A, dữ liệu nào là dữ liệu định tính (không phải là số)?", opts: ["A. Điểm kiểm tra cuối kỳ môn Toán", "B. Chiều cao (tính bằng cm) của các bạn", "C. Mức đánh giá kết quả học tập (Tốt, Khá, Đạt, Chưa đạt)", "D. Số ngày nghỉ học có phép trong tháng 12"], ans: 2, exp: "Mức đánh giá (Tốt, Khá, Đạt, Chưa đạt) không phải là số nên là dữ liệu định tính." },
+      { id: 11, q: "Quan sát biểu đồ đoạn thẳng về số học sinh tham gia CLB STEM qua các năm. Năm nào có số học sinh tham gia nhiều nhất?", svg: SVGs.cau11, opts: ["A. Năm 2024", "B. Năm 2025", "C. Năm 2026", "D. Năm 2022"], ans: 2, exp: "Năm 2026 có $92$ học sinh tham gia (cao nhất trong biểu đồ)." },
+      { id: 12, q: "Dựa vào biểu đồ đoạn thẳng ở trên, nhận định nào mô tả đúng xu hướng tham gia CLB STEM trong giai đoạn 2023–2026?", svg: SVGs.cau11, opts: ["A. Giảm dần đều qua các năm", "B. Tăng liên tục qua từng năm", "C. Không thay đổi giữa năm 2024 và 2025", "D. Năm 2026 tăng gấp đôi năm 2024"], ans: 1, exp: "Từ 2023 ($48$) $\\rightarrow$ 2024 ($65$) $\\rightarrow$ 2025 ($78$) $\\rightarrow$ 2026 ($92$): tăng liên tục qua từng năm." }
+    ];
+
+    const part2Questions = [
+      {
+        id: 13,
+        title: "Câu 13. Xét tính đúng, sai của các khẳng định sau về số thực:",
+        items: [
+          { key: "a", text: "Phân số $\\frac{7}{25}$ viết được dưới dạng số thập phân hữu hạn.", ans: true, exp: "$\\frac{7}{25} = 0,28$ (mẫu số $25 = 5^2$ chỉ có ước nguyên tố là $5$)." },
+          { key: "b", text: "Mọi số vô tỉ đều là số thực, nhưng không phải mọi số thực đều là số vô tỉ.", ans: true, exp: "Vì tập số thực $\\mathbb{R}$ gồm cả số hữu tỉ $\\mathbb{Q}$ và số vô tỉ $\\mathbb{I}$." },
+          { key: "c", text: "Trên trục số thực, hai điểm biểu diễn số $-\\sqrt{3}$ và $\\sqrt{3}$ nằm về hai phía của gốc $0$ và cách đều gốc $0$.", ans: true, exp: "Đây là hai số đối nhau nên cách đều gốc $0$." },
+          { key: "d", text: "Số thực $x$ thỏa mãn $|x| = -4$ là $x = 4$ hoặc $x = -4$.", ans: false, exp: "Sai vì $|x| \\ge 0$ với mọi $x \\in \\mathbb{R}$, do đó không có giá trị $x$ nào thỏa mãn $|x| = -4$." }
+        ]
+      },
+      {
+        id: 14,
+        title: "Câu 14. Cho tam giác $ABC$ cân tại $A$ có $\\widehat{BAC} = 70^\\circ$. Kẻ tia phân giác $AD$ của $\\widehat{BAC}$ ($D \\in BC$).",
+        svg: SVGs.cau14,
+        items: [
+          { key: "a", text: "Số đo góc đáy $\\widehat{ABC}$ bằng $55^\\circ$.", ans: true, exp: "$\\widehat{ABC} = \\frac{180^\\circ - 70^\\circ}{2} = 55^\\circ$." },
+          { key: "b", text: "$\\Delta ABD = \\Delta ACD$ theo trường hợp cạnh – góc – cạnh (c.g.c).", ans: true, exp: "Có $AB = AC$, $\\widehat{BAD} = \\widehat{CAD}$, $AD$ là cạnh chung." },
+          { key: "c", text: "Điểm $D$ không phải là trung điểm của đoạn thẳng $BC$.", ans: false, exp: "Sai vì $\\Delta ABD = \\Delta ACD \\Rightarrow BD = CD$ nên $D$ là trung điểm của $BC$." },
+          { key: "d", text: "$\\widehat{ADB} = 90^\\circ$ (tức là $AD \\perp BC$).", ans: true, exp: "Hai góc $\\widehat{ADB}$ và $\\widehat{ADC}$ bằng nhau và kề bù nên $\\widehat{ADB} = \\widehat{ADC} = 90^\\circ$." }
+        ]
+      }
+    ];
+
+    const part3Questions = [
+      { id: 15, q: "Một mảnh vườn hình vuông có diện tích bằng $144\\text{ m}^2$. Tính độ dài cạnh (theo đơn vị mét) của mảnh vườn đó.", ans: "12", unit: "m", exp: "Độ dài cạnh mảnh vườn là $\\sqrt{144} = 12\\text{ (m)}$." },
+      { id: 16, q: "Tính giá trị của biểu thức: $P = |-3,5| + \\sqrt{25} - 1,5$.", ans: "7", unit: "", exp: "$P = 3,5 + 5 - 1,5 = 7$." },
+      { id: 17, q: "Quan sát hình vẽ bên dưới, biết $xy \\parallel zt$, $\\widehat{yAM} = 38^\\circ$ và $\\widehat{tBM} = 42^\\circ$. Tính số đo góc $\\widehat{AMB}$ (theo đơn vị độ).", svg: SVGs.cau17, ans: "80", unit: "°", exp: "Kẻ tia $Mn \\parallel xy \\parallel zt$, suy ra $\\widehat{AMB} = 38^\\circ + 42^\\circ = 80^\\circ$." },
+      { id: 18, q: "Lớp 7A ghi lại số sách quyên góp của $4$ tổ lần lượt là: Tổ 1: $18$ cuốn; Tổ 2: $24$ cuốn; Tổ 3: $21$ cuốn; Tổ 4: $25$ cuốn. Hỏi tổng số sách quyên góp được của cả lớp 7A là bao nhiêu cuốn?", ans: "88", unit: "cuốn", exp: "$18 + 24 + 21 + 25 = 88$ (cuốn)." }
+    ];
+
+    const part4Questions = [
+      {
+        id: 19,
+        totalPts: 0.5,
+        title: "Câu 19 (0,5 điểm). Tính giá trị của biểu thức sau một cách hợp lí: $$A = \\frac{5}{9}\\cdot\\left(-\\frac{7}{11}\\right) + \\frac{5}{9}\\cdot\\left(-\\frac{4}{11}\\right) + 1\\frac{4}{9}$$",
+        steps: [
+          { key: "19a", label: "Đổi hỗn số $1\\frac{4}{9} = \\frac{13}{9}$ và nhóm hai hạng tử đầu có chung $\\frac{5}{9}$." },
+          { key: "19b", label: "Đặt nhân tử chung: $A = \\frac{5}{9}\\cdot\\left(-\\frac{7}{11} - \\frac{4}{11}\\right) + \\frac{13}{9}$." },
+          { key: "19c", label: "Tính trong ngoặc: $-\\frac{7}{11} - \\frac{4}{11} = -\\frac{11}{11} = -1$, nên $A = \\frac{5}{9}\\cdot(-1) + \\frac{13}{9}$." },
+          { key: "19d", label: "Thu gọn kết quả: $A = \\frac{-5 + 13}{9} = \\frac{8}{9}$." }
+        ]
+      },
+      {
+        id: 20,
+        totalPts: 0.5,
+        title: "Câu 20 (0,5 điểm). Một cửa hàng bán hộp bút giá niêm yết $80\\,000$ đồng/hộp, giảm $15\\%$ cho tất cả khách; mua từ $3$ hộp trở lên được giảm thêm $5\\%$ trên số tiền đã giảm ở lần 1. Bạn Nam mua $4$ hộp bút. Hỏi bạn Nam phải trả bao nhiêu tiền?",
+        steps: [
+          { key: "20a", label: "Giá $1$ hộp bút sau khi giảm lần 1 ($15\\%$): $80\\,000 \\cdot (1 - 0,15) = 68\\,000$ (đồng)." },
+          { key: "20b", label: "Tổng số tiền $4$ hộp bút sau lần giảm 1: $68\\,000 \\cdot 4 = 272\\,000$ (đồng)." },
+          { key: "20c", label: "Vì bạn Nam mua $4$ hộp ($\\ge 3$ hộp) nên được giảm thêm $5\\%$ trên số tiền đã giảm." },
+          { key: "20d", label: "Số tiền bạn Nam phải trả: $272\\,000 \\cdot (1 - 0,05) = 258\\,400$ (đồng)." }
+        ]
+      },
+      {
+        id: 21,
+        totalPts: 0.5,
+        title: "Câu 21 (0,5 điểm). Biểu đồ hình quạt tròn biểu diễn tỉ lệ phương tiện đến trường của $200$ học sinh khối 7 tại một trường THCS.",
+        prompt: "a) Tính số học sinh đến trường bằng xe đạp và số học sinh đi bộ.<br>b) Nhà trường muốn khuyến khích học sinh giảm sử dụng xe máy điện để tăng cường an toàn giao thông. Biết rằng sang học kỳ II, có $10$ học sinh chuyển từ đi xe máy điện sang đi xe đạp. Hỏi khi đó tỉ lệ phần trăm học sinh đi xe đạp là bao nhiêu?",
+        svg: SVGs.cau21,
+        steps: [
+          { key: "21a", label: "a) Số học sinh đi xe đạp là: $200 \\cdot 40\\% = 80$ (học sinh)." },
+          { key: "21b", label: "a) Số học sinh đi bộ là: $200 \\cdot 25\\% = 50$ (học sinh)." },
+          { key: "21c", label: "b) Sang học kỳ II có $10$ HS chuyển từ xe máy điện sang xe đạp $\\Rightarrow 80 + 10 = 90$ (học sinh)." },
+          { key: "21d", label: "b) Tỉ lệ phần trăm học sinh đi xe đạp lúc này: $\\frac{90}{200} \\cdot 100\\% = 45\\%$." }
+        ]
+      },
+      {
+        id: 22,
+        totalPts: 1.5,
+        title: "Câu 22 (1,5 điểm). Cho $\\Delta ABC$ cân tại $A$ ($AB = AC$). Gọi $M$ là trung điểm của cạnh $BC$. Từ $M$ kẻ $MH \\perp AB$ ($H \\in AB$) và $MK \\perp AC$ ($K \\in AC$).",
+        prompt: "a) Chứng minh rằng $\\Delta ABM = \\Delta ACM$.<br>b) Chứng minh rằng $MH = MK$.<br>c) Chứng minh rằng $HK \\parallel BC$.",
+        svg: SVGs.cau22,
+        steps: [
+          { key: "22a", label: "a) Xét $\\Delta ABM$ và $\\Delta ACM$ có: $AB = AC$ (giả thiết), $MB = MC$ ($M$ là trung điểm $BC$), $AM$ chung." },
+          { key: "22b", label: "a) Suy ra $\\Delta ABM = \\Delta ACM$ (c.c.c)." },
+          { key: "22c", label: "b) Từ $\\Delta ABM = \\Delta ACM$ suy ra $\\widehat{B} = \\widehat{C}$ (hai góc tương ứng)." },
+          { key: "22d", label: "b) Xét $\\Delta BHM$ và $\\Delta CKM$ vuông tại $H, K$ có $MB = MC$, $\\widehat{B} = \\widehat{C}$ $\\Rightarrow \\Delta BHM = \\Delta CKM$ (ch–gn) $\\Rightarrow MH = MK$." },
+          { key: "22e", label: "c) Từ $\\Delta BHM = \\Delta CKM$ suy ra $BH = CK$, mà $AB = AC$ nên $AH = AB - BH = AC - CK = AK$." },
+          { key: "22f", label: "c) Do đó $\\Delta AHK$ cân tại $A$ $\\Rightarrow \\widehat{AHK} = \\frac{180^\\circ - \\widehat{A}}{2} = \\widehat{ABC}$. Hai góc ở vị trí đồng vị nên $HK \\parallel BC$." }
+        ]
+      }
+    ];
+
+    // Hàm xáo trộn mảng (Fisher-Yates) để đảo thứ tự các ý Tự luận
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Lưu thứ tự kéo thả hiện tại & trạng thái đã chấm của Phần IV
+    let p4Order = {};
+    let p4Graded = {};
+    let p4DragState = { qId: null, fromIdx: null };
+
+    function initPart4Order() {
+      p4Order = {};
+      p4Graded = {};
+      part4Questions.forEach(q => {
+        let shuffled = shuffleArray(q.steps.map(s => s.key));
+        // Đảm bảo không trùng khít 100% thứ tự gốc ngay từ đầu
+        if (shuffled.every((k, i) => k === q.steps[i].key) && shuffled.length > 1) {
+          [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+        }
+        p4Order[q.id] = shuffled;
+      });
+    }
+    initPart4Order();
+
+    // =========================================================================
+    // 5. TRẠNG THÁI TRÒ CHƠI & TÍNH ĐIỂM
+    // =========================================================================
+    let currentPhase = 1;
+    let p1Answers = {};
+    let p2Answers = {};
+    let p2Checked = {};
+    let p3Answers = {};
+    let p4Checked = {};
+    let goalsCount = 0;
+
+    function fmtScore(num) {
+      return num.toFixed(2).replace('.', ',');
+    }
+
+    function calcScores() {
+      // Phần I: 0,25đ / câu
+      let s1 = 0;
+      part1Questions.forEach(q => {
+        if (p1Answers[q.id] === q.ans) s1 += 0.25;
+      });
+
+      // Phần II: Mỗi ý đúng được 0,25 điểm
+      let s2 = 0;
+      part2Questions.forEach(q => {
+        if (!p2Checked[q.id]) return;
+        let correctCount = 0;
+        q.items.forEach(item => {
+          if (p2Answers[`${q.id}-${item.key}`] === item.ans) correctCount++;
+        });
+        s2 += correctCount * 0.25;
+      });
+
+      // Phần III: 0,5đ / câu
+      let s3 = 0;
+      part3Questions.forEach(q => {
+        if (p3Answers[q.id]?.correct) s3 += 0.5;
+      });
+
+      // Phần IV: Chấm theo đúng vị trí học sinh đã kéo thả sắp xếp
+      let s4 = 0;
+      part4Questions.forEach(q => {
+        if (!p4Graded[q.id]) return;
+        const order = p4Order[q.id] || [];
+        let correctPos = 0;
+        q.steps.forEach((st, idx) => {
+          if (order[idx] === st.key) correctPos++;
+        });
+        s4 += (correctPos / q.steps.length) * q.totalPts;
+      });
+
+      const total = s1 + s2 + s3 + s4;
+
+      // Cập nhật bảng tỷ số LED
+      document.getElementById('score-p1').textContent = fmtScore(s1);
+      document.getElementById('score-p2').textContent = fmtScore(s2);
+      document.getElementById('score-p3').textContent = fmtScore(s3);
+      document.getElementById('score-p4').textContent = fmtScore(s4);
+      document.getElementById('total-score-display').textContent = fmtScore(total);
+      document.getElementById('goals-display').textContent = goalsCount;
+
+      return { s1, s2, s3, s4, total };
+    }
+
+    // =========================================================================
+    // 6. ĐIỀU HƯỚNG HIỆP ĐẤU & RENDER GIAO DIỆN
+    // =========================================================================
+    function switchPhase(phase) {
+      currentPhase = phase;
+      [1, 2, 3, 4].forEach(n => {
+        const tab = document.getElementById(`tab-${n}`);
+        if (!tab) return;
+        if (n === phase) {
+          tab.className = 'btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-yellow-400 text-slate-900 border-2 border-white';
+        } else {
+          tab.className = 'btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-800 hover:bg-emerald-700 text-white border border-emerald-500';
+        }
+      });
+      renderCurrentPhase();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentPhase() {
+      const container = document.getElementById('game-content');
+      if (!container) return;
+      if (currentPhase === 1) renderPart1(container);
+      else if (currentPhase === 2) renderPart2(container);
+      else if (currentPhase === 3) renderPart3(container);
+      else if (currentPhase === 4) renderPart4(container);
+      renderMath(container);
+    }
+
+    // --- RENDER HIỆP 1 ---
+    function renderPart1(container) {
+      let html = `
+        <div class="bg-slate-900/90 border border-emerald-500/40 rounded-2xl p-4 sm:p-5">
+          <div class="mb-4 pb-3 border-b border-slate-700">
+            <h2 class="font-sport text-xl sm:text-2xl text-emerald-400 font-bold uppercase">Hiệp 1: Trắc Nghiệm Nhiều Lựa Chọn (3,0 điểm)</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Chọn 1 đáp án đúng duy nhất để sút bóng (Mỗi câu đúng được <strong>0,25 điểm</strong>).
+            </p>
+          </div>
+          <div class="space-y-4">
+      `;
+
+      part1Questions.forEach(q => {
+        const picked = p1Answers[q.id];
+        const isAnswered = picked !== undefined;
+        const isRight = isAnswered && picked === q.ans;
+
+        html += `
+          <div class="bg-slate-800/90 rounded-xl p-4 border ${!isAnswered ? 'border-slate-700' : (isRight ? 'border-emerald-500' : 'border-rose-500')}">
+            <div class="font-semibold text-sm sm:text-base text-white mb-3">
+              <span class="inline-block bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mr-2">Câu ${q.id}</span>
+              ${q.q}
+            </div>
+            ${q.svg ? `<div class="my-3">${q.svg}</div>` : ''}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+              ${q.opts.map((opt, idx) => {
+                let cls = 'bg-slate-900/80 border-slate-600 text-slate-100 hover:border-yellow-400 hover:bg-slate-700';
+                if (isAnswered) {
+                  if (idx === q.ans) cls = 'bg-emerald-700/80 border-emerald-400 text-white font-bold';
+                  else if (idx === picked && idx !== q.ans) cls = 'bg-rose-700/80 border-rose-400 text-white font-bold';
+                  else cls = 'bg-slate-900/40 border-slate-700 text-slate-400';
+                }
+                return `
+                  <button ${isAnswered ? 'disabled' : ''} onclick="pickPart1(${q.id}, ${idx})"
+                    class="text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${isAnswered ? `
+              <div class="mt-3 text-xs sm:text-sm px-3 py-2 rounded-lg ${isRight ? 'bg-emerald-950 text-emerald-300 border border-emerald-700' : 'bg-rose-950 text-rose-200 border border-rose-700'}">
+                <strong>${isRight ? '⚽ Chính xác (+0,25đ)!' : '❌ Chưa đúng!'}</strong> ${q.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+          <div class="mt-5 flex justify-end">
+            <button onclick="switchPhase(2)" class="btn-sport bg-sky-500 hover:bg-sky-400 text-slate-900 font-bold px-6 py-3 rounded-xl">Sang Hiệp 2: Đúng / Sai ➡</button>
+          </div>
+        </div>
+      `;
+      container.innerHTML = html;
+    }
+
+    function pickPart1(qId, optIdx) {
+      if (p1Answers[qId] !== undefined) return;
+      p1Answers[qId] = optIdx;
+      const q = part1Questions.find(item => item.id === qId);
+      const isRight = optIdx === q.ans;
+      if (isRight) goalsCount++;
+      triggerShotAnimation(isRight, isRight ? '⚽ GOAL! +0,25đ' : '❌ THỦ MÔN CẢN PHÁ!');
+      calcScores();
+      renderCurrentPhase();
+    }
+
+    // --- RENDER HIỆP 4 (KÉO THẢ SẮP XẾP CÁC Ý TỰ LUẬN) ---
+    function renderPart4(container) {
+      let html = `
+        <div class="bg-slate-900/90 border border-pink-500/40 rounded-2xl p-4 sm:p-5">
+          <div class="mb-4 pb-3 border-b border-slate-700">
+            <h2 class="font-sport text-xl sm:text-2xl text-pink-400 font-bold uppercase">Hiệp 4: Tự Luận – Kéo Thả Sắp Xếp (3,0 điểm)</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Đọc kỹ từng ý đã bị xáo trộn, <strong>kéo thả</strong> (hoặc bấm nút <strong>↑ / ↓</strong> trên điện thoại) để sắp xếp đúng trình tự giải bài rồi bấm <strong>Chấm điểm</strong>.
+            </p>
+          </div>
+          <div class="space-y-5">
+      `;
+
+      part4Questions.forEach(q => {
+        const currentOrder = p4Order[q.id] || q.steps.map(s => s.key);
+        const isGraded = !!p4Graded[q.id];
+        let correctCount = 0;
+        if (isGraded) {
+          q.steps.forEach((st, idx) => {
+            if (currentOrder[idx] === st.key) correctCount++;
+          });
+        }
+        const earnedPts = isGraded ? (correctCount / q.steps.length) * q.totalPts : 0;
+
+        html += `
+          <div class="bg-slate-800/90 rounded-xl p-4 border ${isGraded ? (correctCount === q.steps.length ? 'border-emerald-500' : 'border-amber-500') : 'border-slate-700'}">
+            <div class="font-semibold text-sm sm:text-base text-white mb-2">${q.title}</div>
+            ${q.svg ? `<div class="my-3">${q.svg}</div>` : ''}
+            ${q.prompt ? `
+              <div class="bg-slate-900/90 border border-pink-500/40 rounded-xl p-3 my-3 text-xs sm:text-sm text-pink-100 leading-relaxed">
+                <div class="text-[11px] uppercase tracking-wider font-bold text-pink-400 mb-1">❓ Yêu cầu câu hỏi:</div>
+                ${q.prompt}
+              </div>
+            ` : ''}
+            <div class="text-xs font-semibold text-slate-300 mb-2">
+              ↕️ Kéo thả (hoặc bấm ↑ / ↓) để sắp xếp các bước giải theo đúng thứ tự:
+            </div>
+            <div class="space-y-2" id="p4-list-${q.id}">
+              ${currentOrder.map((key, idx) => {
+                const stepObj = q.steps.find(s => s.key === key);
+                const isRightPos = isGraded && key === q.steps[idx].key;
+                const borderCls = !isGraded
+                  ? 'border-slate-600 bg-slate-900/80 hover:border-pink-400 cursor-grab active:cursor-grabbing'
+                  : (isRightPos ? 'border-emerald-500 bg-emerald-950/60' : 'border-rose-500 bg-rose-950/50');
+                return `
+                  <div
+                    draggable="${!isGraded}"
+                    ondragstart="onP4DragStart(event, ${q.id}, ${idx})"
+                    ondragover="onP4DragOver(event)"
+                    ondrop="onP4Drop(event, ${q.id}, ${idx})"
+                    class="flex items-start gap-2.5 p-3 rounded-xl border transition ${borderCls}">
+                    <div class="flex flex-col items-center shrink-0 pt-0.5 select-none">
+                      <span class="w-6 h-6 rounded-full bg-slate-700 text-yellow-300 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                      ${!isGraded ? `<span class="text-slate-400 text-[10px] mt-0.5">⋮⋮</span>` : ''}
+                    </div>
+                    <div class="flex-1 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                      ${stepObj.label}
+                      ${isGraded ? `
+                        <div class="text-[11px] font-bold mt-1 ${isRightPos ? 'text-emerald-400' : 'text-rose-300'}">
+                          ${isRightPos ? '✔ Đúng vị trí!' : `✘ Chưa đúng (ý này thuộc vị trí số ${q.steps.findIndex(s => s.key === key) + 1})`}
+                        </div>
+                      ` : ''}
+                    </div>
+                    ${!isGraded ? `
+                      <div class="flex flex-col gap-1 shrink-0">
+                        <button onclick="moveP4Step(${q.id}, ${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 disabled:opacity-30 text-xs text-white font-bold" title="Đưa lên">↑</button>
+                        <button onclick="moveP4Step(${q.id}, ${idx}, 1)" ${idx === currentOrder.length - 1 ? 'disabled' : ''} class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 disabled:opacity-30 text-xs text-white font-bold" title="Đưa xuống">↓</button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="mt-4 flex items-center justify-between flex-wrap gap-2">
+              ${!isGraded
+                ? `<button onclick="gradePart4(${q.id})" class="btn-sport bg-pink-500 hover:bg-pink-400 text-white font-bold px-5 py-2 rounded-xl text-sm">⚽ Chấm điểm câu ${q.id}</button>`
+                : `
+                  <div class="text-sm font-bold ${correctCount === q.steps.length ? 'text-emerald-400' : 'text-amber-300'}">
+                    Đúng ${correctCount}/${q.steps.length} ý — Đạt ${fmtScore(earnedPts)}/${fmtScore(q.totalPts)} điểm
+                  </div>
+                  <button onclick="retryPart4(${q.id})" class="btn-sport bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-4 py-1.5 rounded-lg">🔄 Xếp lại câu ${q.id}</button>
+                `
+              }
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+          <div class="mt-5 flex justify-between flex-wrap gap-2">
+            <button onclick="switchPhase(3)" class="btn-sport bg-slate-700 hover:bg-slate-600 text-white font-bold px-5 py-3 rounded-xl">⬅ Hiệp 3</button>
+            <button onclick="showSummary()" class="btn-sport bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-6 py-3 rounded-xl">🏆 Kết Thúc & Xem Bảng Điểm</button>
+          </div>
+        </div>
+      `;
+      container.innerHTML = html;
+    }
+
+    function onP4DragStart(e, qId, idx) {
+      p4DragState = { qId, fromIdx: idx };
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', `${qId}-${idx}`);
+      }
+    }
+
+    function onP4DragOver(e) {
+      e.preventDefault();
+    }
+
+    function onP4Drop(e, qId, toIdx) {
+      e.preventDefault();
+      if (p4Graded[qId]) return;
+      if (p4DragState.qId !== qId || p4DragState.fromIdx === null || p4DragState.fromIdx === toIdx) return;
+      const arr = p4Order[qId];
+      const [moved] = arr.splice(p4DragState.fromIdx, 1);
+      arr.splice(toIdx, 0, moved);
+      p4DragState = { qId: null, fromIdx: null };
+      renderCurrentPhase();
+    }
+
+    function moveP4Step(qId, idx, dir) {
+      if (p4Graded[qId]) return;
+      const target = idx + dir;
+      const arr = p4Order[qId];
+      if (target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      renderCurrentPhase();
+    }
+
+    function gradePart4(qId) {
+      const q = part4Questions.find(item => item.id === qId);
+      p4Graded[qId] = true;
+      let correctCount = 0;
+      q.steps.forEach((st, idx) => {
+        if (p4Order[qId][idx] === st.key) correctCount++;
+      });
+      const earned = (correctCount / q.steps.length) * q.totalPts;
+      if (correctCount === q.steps.length) {
+        goalsCount++;
+        triggerShotAnimation(true, `⚽ XUẤT SẮC! +${fmtScore(earned)}đ`);
+      } else {
+        triggerShotAnimation(false, `+${fmtScore(earned)}đ (${correctCount}/${q.steps.length} ý)`);
+      }
+      calcScores();
+      renderCurrentPhase();
+    }
+
+    function retryPart4(qId) {
+      const q = part4Questions.find(item => item.id === qId);
+      p4Graded[qId] = false;
+      p4Order[qId] = shuffleArray(q.steps.map(s => s.key));
+      calcScores();
+      renderCurrentPhase();
+    }
+
+    // --- RENDER HIỆP 2 ---
+    function renderPart2(container) {
+      let html = `
+        <div class="bg-slate-900/90 border border-sky-500/40 rounded-2xl p-4 sm:p-5">
+          <div class="mb-4 pb-3 border-b border-slate-700">
+            <h2 class="font-sport text-xl sm:text-2xl text-sky-400 font-bold uppercase">Hiệp 2: Trắc Nghiệm Đúng – Sai (2,0 điểm)</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Mỗi ý trả lời đúng được <strong>0,25 điểm</strong> (tối đa <strong>1,0 điểm/câu</strong>, tổng Phần II: <strong>2,0 điểm</strong>).
+            </p>
+          </div>
+          <div class="space-y-5">
+      `;
+
+      part2Questions.forEach(q => {
+        const checked = !!p2Checked[q.id];
+        html += `
+          <div class="bg-slate-800/90 rounded-xl p-4 border border-slate-700">
+            <div class="font-semibold text-sm sm:text-base text-white mb-3">${q.title}</div>
+            ${q.svg ? `<div class="my-3">${q.svg}</div>` : ''}
+            <div class="space-y-2.5">
+              ${q.items.map(it => {
+                const val = p2Answers[`${q.id}-${it.key}`];
+                const isRight = checked && val === it.ans;
+                return `
+                  <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="text-sm text-slate-100 flex-1">
+                      <strong class="text-yellow-400">${it.key})</strong> ${it.text}
+                      ${checked ? `<div class="text-xs mt-1 ${isRight ? 'text-emerald-400' : 'text-rose-400'}">${isRight ? '✔ Đúng' : '✘ Sai'} — ${it.exp}</div>` : ''}
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                      <button ${checked ? 'disabled' : ''} onclick="pickPart2(${q.id}, '${it.key}', true)" class="px-4 py-1.5 rounded-lg text-xs font-bold border transition ${val === true ? 'bg-emerald-600 border-white text-white' : 'bg-slate-700 border-slate-600 text-slate-200 hover:bg-slate-600'}">Đúng</button>
+                      <button ${checked ? 'disabled' : ''} onclick="pickPart2(${q.id}, '${it.key}', false)" class="px-4 py-1.5 rounded-lg text-xs font-bold border transition ${val === false ? 'bg-rose-600 border-white text-white' : 'bg-slate-700 border-slate-600 text-slate-200 hover:bg-slate-600'}">Sai</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="mt-4 flex items-center justify-between flex-wrap gap-2">
+              ${!checked
+                ? `<button onclick="checkPart2(${q.id})" class="btn-sport bg-sky-500 hover:bg-sky-400 text-slate-900 font-bold px-5 py-2 rounded-xl text-sm">⚽ Chốt đáp án & Sút bóng</button>`
+                : `<div class="text-sm font-bold text-yellow-400">Đã chấm điểm câu ${q.id} (0,25đ / ý đúng)!</div>`
+              }
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+          <div class="mt-5 flex justify-between">
+            <button onclick="switchPhase(1)" class="btn-sport bg-slate-700 hover:bg-slate-600 text-white font-bold px-5 py-3 rounded-xl">⬅ Hiệp 1</button>
+            <button onclick="switchPhase(3)" class="btn-sport bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-6 py-3 rounded-xl">Sang Hiệp 3: Trả Lời Ngắn ➡</button>
+          </div>
+        </div>
+      `;
+      container.innerHTML = html;
+    }
+
+    function pickPart2(qId, key, val) {
+      if (p2Checked[qId]) return;
+      p2Answers[`${qId}-${key}`] = val;
+      renderCurrentPhase();
+    }
+
+    function checkPart2(qId) {
+      const q = part2Questions.find(item => item.id === qId);
+      const allPicked = q.items.every(it => p2Answers[`${qId}-${it.key}`] !== undefined);
+      if (!allPicked) {
+        triggerShotAnimation(false, 'Chọn đủ 4 ý a,b,c,d!');
+        return;
+      }
+      p2Checked[qId] = true;
+      let correctCount = 0;
+      q.items.forEach(it => {
+        if (p2Answers[`${qId}-${it.key}`] === it.ans) correctCount++;
+      });
+      const pts = correctCount * 0.25;
+      if (correctCount >= 3) {
+        goalsCount++;
+        triggerShotAnimation(true, `⚽ +${fmtScore(pts)}đ (${correctCount}/4 ý)`);
+      } else {
+        triggerShotAnimation(false, `+${fmtScore(pts)}đ (${correctCount}/4 ý)`);
+      }
+      calcScores();
+      renderCurrentPhase();
+    }
+
+    // --- RENDER HIỆP 3 ---
+    function renderPart3(container) {
+      let html = `
+        <div class="bg-slate-900/90 border border-amber-500/40 rounded-2xl p-4 sm:p-5">
+          <div class="mb-4 pb-3 border-b border-slate-700">
+            <h2 class="font-sport text-xl sm:text-2xl text-amber-400 font-bold uppercase">Hiệp 3: Trắc Nghiệm Trả Lời Ngắn (2,0 điểm)</h2>
+            <p class="text-xs sm:text-sm text-slate-300">Nhập kết quả số rồi bấm <strong>Sút bóng!</strong> (Mỗi câu đúng được <strong>0,5 điểm</strong>).</p>
+          </div>
+          <div class="space-y-4">
+      `;
+
+      part3Questions.forEach(q => {
+        const res = p3Answers[q.id];
+        html += `
+          <div class="bg-slate-800/90 rounded-xl p-4 border ${res ? (res.correct ? 'border-emerald-500' : 'border-rose-500') : 'border-slate-700'}">
+            <div class="font-semibold text-sm sm:text-base text-white mb-3">
+              <span class="inline-block bg-amber-500 text-slate-900 text-xs font-bold px-2.5 py-0.5 rounded-full mr-2">Câu ${q.id}</span>
+              ${q.q}
+            </div>
+            ${q.svg ? `<div class="my-3">${q.svg}</div>` : ''}
+            <div class="flex flex-wrap items-center gap-2 mt-3">
+              <input id="input-p3-${q.id}" type="text" placeholder="Nhập đáp số..." ${res ? 'disabled' : ''} value="${res ? res.val : ''}"
+                class="bg-slate-900 border border-slate-600 rounded-xl px-4 py-2.5 text-white font-bold w-44 focus:outline-none focus:border-yellow-400"/>
+              ${q.unit ? `<span class="text-slate-300 font-semibold">${q.unit}</span>` : ''}
+              ${!res ? `<button onclick="checkPart3(${q.id})" class="btn-sport bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-sm">⚽ Sút bóng!</button>` : ''}
+            </div>
+            ${res ? `
+              <div class="mt-3 text-xs sm:text-sm px-3 py-2 rounded-lg ${res.correct ? 'bg-emerald-950 text-emerald-300 border border-emerald-700' : 'bg-rose-950 text-rose-200 border border-rose-700'}">
+                <strong>${res.correct ? '⚽ Tuyệt vời (+0,5đ)!' : `❌ Chưa đúng! Đáp án: ${q.ans}${q.unit}`}</strong> — ${q.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+          <div class="mt-5 flex justify-between">
+            <button onclick="switchPhase(2)" class="btn-sport bg-slate-700 hover:bg-slate-600 text-white font-bold px-5 py-3 rounded-xl">⬅ Hiệp 2</button>
+            <button onclick="switchPhase(4)" class="btn-sport bg-pink-500 hover:bg-pink-400 text-white font-bold px-6 py-3 rounded-xl">Sang Hiệp 4: Tự Luận ➡</button>
+          </div>
+        </div>
+      `;
+      container.innerHTML = html;
+    }
+
+    function checkPart3(qId) {
+      const q = part3Questions.find(item => item.id === qId);
+      const val = (document.getElementById(`input-p3-${qId}`).value || '').trim().replace(',', '.');
+      if (!val) return;
+      const correct = val === q.ans;
+      p3Answers[qId] = { val, correct };
+      if (correct) goalsCount++;
+      triggerShotAnimation(correct, correct ? '⚽ GOAL! +0,5đ' : '❌ TRÚNG CỘT DỌC!');
+      calcScores();
+      renderCurrentPhase();
+    }
+
+    // --- TỔNG KẾT & RESET ---
+    function showSummary() {
+      const { s1, s2, s3, s4, total } = calcScores();
+      document.getElementById('sum-p1').textContent = fmtScore(s1);
+      document.getElementById('sum-p2').textContent = fmtScore(s2);
+      document.getElementById('sum-p3').textContent = fmtScore(s3);
+      document.getElementById('sum-p4').textContent = fmtScore(s4);
+      document.getElementById('sum-total').textContent = fmtScore(total);
+
+      let rank = 'Đang tập luyện thêm 💪';
+      let trophy = '⚽';
+      if (total >= 9.0) { rank = 'Siêu sao Quả Bóng Vàng – Xuất sắc!'; trophy = '🏆'; fireConfetti(); }
+      else if (total >= 8.0) { rank = 'Cầu thủ xuất sắc nhất trận (Giỏi)'; trophy = '🥇'; }
+      else if (total >= 6.5) { rank = 'Tiền đạo săn bàn (Khá)'; trophy = '🥈'; }
+      else if (total >= 5.0) { rank = 'Cầu thủ triển vọng (Đạt)'; trophy = '🥉'; }
+
+      document.getElementById('summary-student').textContent = studentName ? `${studentName} • Lớp ${studentClass}` : '';
+      document.getElementById('summary-rank').textContent = rank;
+      document.getElementById('summary-trophy').textContent = trophy;
+      const modal = document.getElementById('summary-modal');
+      modal.classList.remove('hidden');
+      renderMath(modal);
+    }
+
+    function closeSummary() {
+      document.getElementById('summary-modal').classList.add('hidden');
+    }
+
+    function resetGame() {
+      p1Answers = {};
+      p2Answers = {};
+      p2Checked = {};
+      p3Answers = {};
+      p4Checked = {};
+      goalsCount = 0;
+      initPart4Order();
+      closeSummary();
+      calcScores();
+      switchPhase(1);
+    }
+
+    let studentName = '';
+    let studentClass = '';
+
+    function startPractice() {
+      const nameEl = document.getElementById('inp-student-name');
+      const classEl = document.getElementById('inp-student-class');
+      const errEl = document.getElementById('login-error');
+      const n = (nameEl.value || '').trim();
+      const c = (classEl.value || '').trim().toUpperCase();
+      if (!n || !c) {
+        errEl.classList.remove('hidden');
+        (!n ? nameEl : classEl).focus();
+        return;
+      }
+      errEl.classList.add('hidden');
+      studentName = n;
+      studentClass = c;
+      document.getElementById('student-display-name').textContent = n;
+      document.getElementById('student-display-class').textContent = 'Lớp ' + c;
+      document.getElementById('student-badge').classList.remove('hidden');
+      document.getElementById('login-modal').classList.add('hidden');
+      calcScores();
+      switchPhase(1);
+    }
+
+    // Khởi chạy
+    window.onload = function () {
+      calcScores();
+      switchPhase(1);
+      setTimeout(() => document.getElementById('inp-student-name')?.focus(), 100);
+    };
+  </script>
+</body>
+</html>
