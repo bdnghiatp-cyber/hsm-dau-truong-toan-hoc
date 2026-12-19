@@ -37,7 +37,15 @@ const DANH_SACH_GAME = [
     icon: "🔮",
     trangThai: "MỚI"
   },
-
+   {
+    khoi: 7,
+    chuong: "Ôn tập cuối học kì I",
+    tenBai: "Sân Cỏ Tri Thức: Ôn Tập Toán 7 CKI (Đề 01)",
+    moTa: "Đá phạt đền qua 4 hiệp (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận kéo–thả) để tự ôn tập và tổng kết điểm cá nhân.",
+    duongDan: "games/k7-ck1-de-1.html",
+    icon: "⚽",
+    trangThai: "MỚI"
+  },
   // --- KHỐI 8 ---
   {
     khoi: 8,
