@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đường Bơi Toán Học – Ôn Tập Toán 9 CKI (Đề 06)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Inter & Oswald cho phong cách Olympic -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Thư viện KaTeX để hiển thị công thức toán học LaTeX chuẩn -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #082f49;
+      background-image: radial-gradient(circle at 50% 0%, #0369a1 0%, #082f49 70%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .font-sport {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.04em;
+    }
+    /* Hồ bơi Olympic */
+    .pool-bg {
+      background: linear-gradient(180deg, #0284c7 0%, #0ea5e9 50%, #0284c7 100%);
+      position: relative;
+      overflow: hidden;
+      border-top: 6px solid #e0f2fe;
+      border-bottom: 6px solid #e0f2fe;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.6), inset 0 0 35px rgba(2, 132, 199, 0.85);
+    }
+    .lane-rope {
+      background: repeating-linear-gradient(
+        90deg,
+        #ef4444,
+        #ef4444 18px,
+        #ffffff 18px,
+        #ffffff 36px,
+        #3b82f6 36px,
+        #3b82f6 54px
+      );
+      height: 6px;
+      border-radius: 999px;
+      opacity: 0.9;
+    }
+    .pool-line {
+      background: rgba(12, 74, 110, 0.55);
+      height: 12px;
+      border-radius: 2px;
+    }
+    /* Bảng điểm điện tử */
+    .board-led {
+      background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+      border: 2px solid #0284c7;
+      box-shadow: 0 0 24px rgba(14, 165, 233, 0.25), inset 0 2px 6px rgba(255, 255, 255, 0.06);
+    }
+    @keyframes bannerPop {
+      0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0; }
+      22% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+      75% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0; }
+    }
+    @keyframes swimStroke {
+      0% { transform: translateY(-50%) scale(1) rotate(0deg); filter: drop-shadow(0 0 0px #bae6fd); }
+      35% { transform: translateY(-58%) scale(1.12) rotate(-8deg); filter: drop-shadow(-14px 4px 12px #e0f2fe); }
+      70% { transform: translateY(-44%) scale(1.06) rotate(6deg); }
+      100% { transform: translateY(-50%) scale(1) rotate(0deg); filter: drop-shadow(0 0 0px #bae6fd); }
+    }
+    .anim-banner-pop { animation: bannerPop 1.3s ease-out forwards; }
+    .anim-swim-stroke { animation: swimStroke 0.7s ease-out; }
+    .btn-sport {
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+    }
+    .btn-sport:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
+    }
+    .btn-sport:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+    }
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="pb-12">
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- MODAL ĐĂNG NHẬP HỌC SINH -->
+  <div id="login-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-sky-400 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <a href="../index.html" class="text-xs font-bold text-yellow-300 hover:underline">🏠 Về Trang Chủ</a>
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-900 text-sky-300 border border-sky-500/40">Tự ôn tập</span>
+      </div>
+      <div class="text-center mb-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center text-3xl shadow-lg border-2 border-white/40 mb-3">🏊‍♂️</div>
+        <h2 class="font-sport text-2xl sm:text-3xl font-bold text-sky-300 uppercase">Đường Bơi Toán Học</h2>
+        <p class="text-sm text-cyan-100/80 font-medium mt-1">Ôn tập Cuối Học Kì I • Toán 9 (Đề 06)</p>
+      </div>
+      <div class="space-y-3 mb-4">
+        <div>
+          <label for="inp-student-name" class="block text-xs font-bold text-slate-300 mb-1">Họ và tên học sinh *</label>
+          <input id="inp-student-name" type="text" placeholder="Ví dụ: Nguyễn Minh Anh"
+            class="w-full bg-slate-800 border border-slate-600 rounded-xl px-4 py-2.5 text-white font-semibold focus:outline-none focus:border-sky-400">
+        </div>
+        <div>
+          <label for="inp-student-class" class="block text-xs font-bold text-slate-300 mb-1">Lớp *</label>
+          <input id="inp-student-class" type="text" placeholder="Ví dụ: 9A1"
+            onkeydown="if(event.key==='Enter') startPractice()"
+            class="w-full bg-slate-800 border border-slate-600 rounded-xl px-4 py-2.5 text-white font-semibold focus:outline-none focus:border-sky-400">
+        </div>
+      </div>
+      <div id="login-error" class="hidden text-xs font-bold text-rose-300 bg-rose-950/70 border border-rose-500/50 rounded-xl px-3 py-2 mb-3">
+        ❌ Vui lòng nhập đầy đủ cả Họ và tên và Lớp trước khi bắt đầu!
+      </div>
+      <button onclick="startPractice()" class="btn-sport w-full bg-sky-400 hover:bg-sky-300 text-slate-900 font-bold py-3 rounded-xl text-base uppercase">
+        🚀 Bắt Đầu Ôn Tập (10,0 Điểm)
+      </button>
+      <p class="text-[11px] text-slate-400 text-center mt-3">Bài tự ôn tập cá nhân — không tính vị thứ, tổng kết điểm ngay sau khi hoàn thành.</p>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-4">
+    <!-- Thanh điều hướng nhanh về Trang chủ & Thông tin học sinh -->
+    <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-sky-500/40 text-yellow-300 font-bold text-xs sm:text-sm transition shadow">
+        🏠 Về Trang Chủ
+      </a>
+      <div id="student-badge" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-950/90 border border-sky-500/40 text-sky-200 font-semibold text-xs sm:text-sm">
+        <span>👤</span> <span id="student-display-name">Học sinh</span>
+        <span class="text-slate-500">•</span>
+        <span id="student-display-class" class="text-yellow-300 font-bold">9A</span>
+      </div>
+    </div>
+
+    <!-- Header & Bảng Điểm Điện Tử -->
+    <header class="board-led rounded-2xl p-4 sm:p-5 mb-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3 text-center md:text-left">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center text-2xl shadow-lg border-2 border-white/40 shrink-0">
+            🏊‍♂️
+          </div>
+          <div>
+            <h1 class="font-sport text-xl sm:text-2xl md:text-3xl font-bold text-sky-300 leading-tight uppercase">
+              Đường Bơi Toán Học – Toán 9 CKI (Đề 06)
+            </h1>
+            <p class="text-xs sm:text-sm text-cyan-100/80 font-medium">
+              Đề tự ôn tập cá nhân • Cơ cấu 10,0 điểm (Không tính vị thứ)
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 flex-wrap justify-center">
+          <div class="bg-slate-900 border border-sky-700 rounded-xl px-4 py-2 text-center min-w-[115px]">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">TỔNG ĐIỂM</div>
+            <div class="font-sport text-2xl sm:text-3xl font-bold text-emerald-400">
+              <span id="total-score-display">0,00</span><span class="text-slate-500 text-lg">/10</span>
+            </div>
+          </div>
+          <div class="bg-slate-900 border border-sky-700 rounded-xl px-4 py-2 text-center min-w-[95px]">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">CỰ LY</div>
+            <div class="font-sport text-2xl sm:text-3xl font-bold text-amber-400"><span id="distance-display">0</span><span class="text-xs text-slate-400"> m</span></div>
+          </div>
+          <button id="toggle-sound-btn" onclick="toggleSound()" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xl transition" title="Bật/Tắt âm thanh">
+            🔊
+          </button>
+        </div>
+      </div>
+
+      <!-- Điểm chi tiết 4 lượt bơi -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 pt-3 border-t border-slate-800 text-xs sm:text-sm">
+        <div class="bg-slate-900/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-800">
+          <span class="text-slate-300">Lượt 1 (P.I):</span>
+          <span class="font-sport font-bold text-emerald-400"><span id="score-p1">0,00</span>/3,0</span>
+        </div>
+        <div class="bg-slate-900/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-800">
+          <span class="text-slate-300">Lượt 2 (P.II):</span>
+          <span class="font-sport font-bold text-sky-400"><span id="score-p2">0,00</span>/2,0</span>
+        </div>
+        <div class="bg-slate-900/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-800">
+          <span class="text-slate-300">Lượt 3 (P.III):</span>
+          <span class="font-sport font-bold text-amber-400"><span id="score-p3">0,00</span>/2,0</span>
+        </div>
+        <div class="bg-slate-900/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-800">
+          <span class="text-slate-300">Lượt 4 (P.IV):</span>
+          <span class="font-sport font-bold text-pink-400"><span id="score-p4">0,00</span>/3,0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hồ Bơi Trực Quan (Swimming Pool Arena) -->
+    <section class="pool-bg rounded-2xl h-36 sm:h-40 mb-5 select-none">
+      <!-- Dây phao chia làn trên & dưới -->
+      <div class="absolute inset-x-0 top-3 lane-rope"></div>
+      <div class="absolute inset-x-0 bottom-3 lane-rope"></div>
+      <!-- Vạch đen dưới đáy bể -->
+      <div class="absolute inset-x-10 top-1/2 -translate-y-1/2 pool-line"></div>
+      <!-- Vạch chạm đích bên phải -->
+      <div class="absolute right-4 inset-y-0 w-4 bg-gradient-to-b from-yellow-300 via-amber-400 to-yellow-300 border-l-2 border-white"></div>
+      <div class="absolute right-10 top-5 text-[10px] font-sport uppercase tracking-widest text-yellow-200 bg-sky-950/75 px-2 py-0.5 rounded">CHẠM ĐÍCH 100m</div>
+
+      <!-- Kình ngư -->
+      <div id="swimmer" class="absolute top-1/2 -translate-y-1/2 left-[4%] z-20 transition-all duration-700 ease-out flex items-center gap-1" style="left: 4%;">
+        <div class="text-4xl sm:text-5xl drop-shadow-2xl -scale-x-100">🏊‍♂️</div>
+      </div>
+
+      <!-- Banner thông báo -->
+      <div id="pool-banner" class="hidden absolute top-1/2 left-1/2 z-30 pointer-events-none">
+        <div id="pool-banner-text" class="font-sport text-3xl sm:text-5xl font-extrabold uppercase tracking-wider px-6 py-2 rounded-2xl shadow-2xl border-4 border-white whitespace-nowrap">
+          BỨT TỐC!
+        </div>
+      </div>
+
+      <!-- Thanh trạng thái -->
+      <div class="absolute bottom-5 left-3 bg-sky-950/70 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold px-3 py-1 rounded-full border border-white/25">
+        <span id="pool-status">Xuất phát! Trả lời đúng để rẽ sóng về đích 100m</span>
+      </div>
+    </section>
+
+    <!-- Thanh điều hướng 4 Lượt Bơi -->
+    <nav class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5">
+      <button onclick="switchPhase(1)" id="tab-1" class="btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-sky-300 text-slate-900 border-2 border-white">
+        LƯỢT 1: TRẮC NGHIỆM<br><span class="text-[11px] font-semibold opacity-80">12 câu • 3,0đ</span>
+      </button>
+      <button onclick="switchPhase(2)" id="tab-2" class="btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-white border border-slate-600">
+        LƯỢT 2: ĐÚNG / SAI<br><span class="text-[11px] font-semibold opacity-80">2 câu • 2,0đ</span>
+      </button>
+      <button onclick="switchPhase(3)" id="tab-3" class="btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-white border border-slate-600">
+        LƯỢT 3: TRẢ LỜI NGẮN<br><span class="text-[11px] font-semibold opacity-80">4 câu • 2,0đ</span>
+      </button>
+      <button onclick="switchPhase(4)" id="tab-4" class="btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-white border border-slate-600">
+        LƯỢT 4: TỰ LUẬN<br><span class="text-[11px] font-semibold opacity-80">3 câu • 3,0đ</span>
+      </button>
+      <button onclick="showSummary()" id="tab-summary" class="btn-sport col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 hover:bg-rose-500 text-white border border-rose-300">
+        🏅 TỔNG KẾT<br><span class="text-[11px] font-semibold opacity-90">Bảng thành tích</span>
+      </button>
+    </nav>
+
+    <!-- NỘI DUNG CÁC LƯỢT BƠI -->
+    <main id="game-content" class="space-y-4"></main>
+  </div>
+
+  <!-- MODAL TỔNG KẾT -->
+  <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-sky-400 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="text-center mb-5">
+        <div id="summary-trophy" class="text-6xl mb-2">🥇</div>
+        <h2 class="font-sport text-3xl font-bold text-yellow-400 uppercase">Bảng Tổng Kết Đường Bơi</h2>
+        <p id="summary-student" class="text-sm font-semibold text-slate-300 mt-1"></p>
+        <p id="summary-rank" class="text-lg font-bold text-sky-300 mt-1">Hoàn thành xuất sắc</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+        <div class="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+          <div class="text-xs text-slate-400">Phần I (TN)</div>
+          <div class="font-sport text-2xl font-bold text-emerald-400"><span id="sum-p1">0,00</span><span class="text-sm text-slate-500">/3,0</span></div>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+          <div class="text-xs text-slate-400">Phần II (Đ/S)</div>
+          <div class="font-sport text-2xl font-bold text-sky-400"><span id="sum-p2">0,00</span><span class="text-sm text-slate-500">/2,0</span></div>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+          <div class="text-xs text-slate-400">Phần III (Ngắn)</div>
+          <div class="font-sport text-2xl font-bold text-amber-400"><span id="sum-p3">0,00</span><span class="text-sm text-slate-500">/2,0</span></div>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+          <div class="text-xs text-slate-400">Phần IV (TL)</div>
+          <div class="font-sport text-2xl font-bold text-pink-400"><span id="sum-p4">0,00</span><span class="text-sm text-slate-500">/3,0</span></div>
+        </div>
+      </div>
+
+      <div class="bg-sky-950/70 border border-sky-400/40 rounded-xl p-4 text-center mb-5">
+        <div class="text-sm text-sky-200 uppercase tracking-wider font-semibold">Tổng Điểm Chính Thức</div>
+        <div class="font-sport text-5xl font-bold text-yellow-400 my-1">
+          <span id="sum-total">0,00</span> <span class="text-2xl text-emerald-400">/ 10,0 điểm</span>
+        </div>
+        <div class="text-xs text-slate-300 mt-1">Bài tự ôn tập cá nhân — không tính vị thứ. Mỗi ý đúng ở Phần I &amp; II được 0,25 điểm.</div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 justify-center">
+        <button onclick="resetGame()" class="btn-sport bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl">🔄 Bơi lại lượt mới</button>
+        <button onclick="closeSummary(); switchPhase(4);" class="btn-sport bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-6 py-3 rounded-xl">📖 Xem lại phần Tự luận</button>
+        <button onclick="closeSummary()" class="btn-sport bg-slate-700 hover:bg-slate-600 text-white font-bold px-6 py-3 rounded-xl">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ÂM THANH & HIỆU ỨNG BƠI LỘI
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('toggle-sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === 'splash') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.22);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.42);
+        osc.start(now);
+        osc.stop(now + 0.42);
+      } else {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(90, now + 0.26);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      }
+    }
+
+    function triggerSwimEffect(isGood, msg) {
+      const swimmer = document.getElementById('swimmer');
+      const banner = document.getElementById('pool-banner');
+      const text = document.getElementById('pool-banner-text');
+      const status = document.getElementById('pool-status');
+
+      if (status) status.textContent = msg;
+      if (banner && text) {
+        banner.classList.add('hidden');
+        banner.classList.remove('anim-banner-pop');
+        void banner.offsetWidth;
+        text.textContent = msg;
+        text.className = isGood
+          ? 'font-sport text-2xl sm:text-4xl font-extrabold uppercase tracking-wider px-6 py-2 rounded-2xl shadow-2xl border-4 border-white whitespace-nowrap bg-emerald-600 text-yellow-300'
+          : 'font-sport text-2xl sm:text-4xl font-extrabold uppercase tracking-wider px-6 py-2 rounded-2xl shadow-2xl border-4 border-white whitespace-nowrap bg-rose-600 text-white';
+        banner.classList.remove('hidden');
+        banner.classList.add('anim-banner-pop');
+      }
+      if (isGood) {
+        if (swimmer) {
+          swimmer.classList.remove('anim-swim-stroke');
+          void swimmer.offsetWidth;
+          swimmer.classList.add('anim-swim-stroke');
+        }
+        playSound('splash');
+        fireConfetti();
+      } else {
+        playSound('miss');
+      }
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#38bdf8', '#facc15', '#22c55e', '#f43f5e', '#ffffff'];
+      const pieces = Array.from({ length: 55 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        r: Math.random() * 6 + 3,
+        dx: (Math.random() - 0.5) * 13,
+        dy: (Math.random() - 0.7) * 13,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let f = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.dx; p.y += p.dy; p.dy += 0.32;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        });
+        if (++f < 65) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    function renderMath(el) {
+      if (!el) return;
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      } else {
+        setTimeout(() => renderMath(el), 150);
+      }
+    }
+
+    // =========================================================================
+    // 2. HÌNH VẼ SVG MINH HỌA CHO ĐỀ 06 TOÁN 9
+    // =========================================================================
+    const SVGs = {
+      cau9: `<svg viewBox="0 0 260 155" class="w-full max-w-[240px] mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+        <polygon points="35,125 220,125 220,25" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+        <rect x="205" y="110" width="15" height="15" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="20" y="132" fill="#0f172a" font-size="13" font-style="italic" font-weight="bold">H</text>
+        <text x="225" y="132" fill="#0f172a" font-size="13" font-style="italic" font-weight="bold">I</text>
+        <text x="222" y="20" fill="#0f172a" font-size="13" font-style="italic" font-weight="bold">K</text>
+      </svg>`,
+      cau11: `<svg viewBox="0 0 420 115" class="w-full max-w-lg mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+        <!-- Hình 1: Cắt nhau -->
+        <circle cx="42" cy="48" r="24" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <circle cx="68" cy="48" r="16" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <text x="53" y="98" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Hình 1</text>
+        <!-- Hình 2: Tiếp xúc ngoài -->
+        <circle cx="135" cy="48" r="22" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <circle cx="172" cy="48" r="15" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <text x="152" y="98" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Hình 2</text>
+        <!-- Hình 3: Ngoài nhau -->
+        <circle cx="235" cy="48" r="20" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <circle cx="282" cy="48" r="14" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <text x="256" y="98" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Hình 3</text>
+        <!-- Hình 4: Tiếp xúc trong -->
+        <circle cx="355" cy="48" r="28" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <circle cx="368" cy="48" r="15" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <text x="355" y="98" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Hình 4</text>
+      </svg>`,
+      cau14: `<svg viewBox="0 0 240 200" class="w-full max-w-[230px] mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+        <circle cx="120" cy="100" r="76" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+        <path d="M120,100 L82,165.8 A76,76 0 0,0 158,165.8 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
+        <line x1="120" y1="100" x2="120" y2="176" stroke="#dc2626" stroke-width="2"/>
+        <line x1="82" y1="165.8" x2="158" y2="165.8" stroke="#0f172a" stroke-width="2"/>
+        <rect x="120" y="155" width="10" height="10.8" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+        <circle cx="120" cy="100" r="3" fill="#dc2626"/>
+        <circle cx="82" cy="165.8" r="3" fill="#dc2626"/>
+        <circle cx="158" cy="165.8" r="3" fill="#dc2626"/>
+        <text x="115" y="90" fill="#0f172a" font-size="12" font-style="italic" font-weight="bold">O</text>
+        <text x="64" y="172" fill="#0f172a" font-size="12" font-style="italic" font-weight="bold">A</text>
+        <text x="164" y="172" fill="#0f172a" font-size="12" font-style="italic" font-weight="bold">B</text>
+        <text x="120" y="191" text-anchor="middle" fill="#0f172a" font-size="11" font-style="italic" font-weight="bold">C</text>
+        <text x="106" y="160" fill="#0f172a" font-size="10" font-style="italic" font-weight="bold">H</text>
+        <text x="68" y="135" fill="#1e3a8a" font-size="10" font-weight="bold">6 cm</text>
+        <text x="148" y="135" fill="#1e3a8a" font-size="10" font-weight="bold">6 cm</text>
+      </svg>`,
+      cau18: `<svg viewBox="0 0 300 155" class="w-full max-w-xs mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+        <polygon points="30,130 250,130 250,25" fill="#ecfdf5" stroke="#166534" stroke-width="2.5"/>
+        <line x1="250" y1="25" x2="250" y2="130" stroke="#1e3a8a" stroke-width="2.5" stroke-dasharray="5,4"/>
+        <rect x="236" y="116" width="14" height="14" fill="none" stroke="#1e3a8a" stroke-width="1.5"/>
+        <path d="M72 130 A42 42 0 0 0 66 112" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <text x="76" y="122" fill="#dc2626" font-size="11" font-weight="bold">30°</text>
+        <text x="118" y="64" fill="#166534" font-size="12" font-weight="bold">200 m</text>
+        <text x="262" y="82" fill="#dc2626" font-size="14" font-weight="bold">?</text>
+        <text x="16" y="138" fill="#0f172a" font-size="12" font-style="italic" font-weight="bold">B</text>
+        <text x="252" y="142" fill="#0f172a" font-size="12" font-style="italic" font-weight="bold">A</text>
+        <text x="250" y="19" fill="#0f172a" font-size="12" font-style="italic" font-weight="bold">C</text>
+      </svg>`,
+      cau21a: `<svg viewBox="0 0 300 185" class="w-full max-w-xs mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+        <line x1="40" y1="155" x2="260" y2="155" stroke="#1e3a8a" stroke-width="2.5"/>
+        <line x1="40" y1="155" x2="40" y2="18" stroke="#1e3a8a" stroke-width="2.5"/>
+        <line x1="260" y1="155" x2="260" y2="18" stroke="#1e3a8a" stroke-width="2.5"/>
+        <path d="M40,155 A110,110 0 0,1 260,155" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+        <line x1="40" y1="112" x2="260" y2="42" stroke="#dc2626" stroke-width="2.5"/>
+        <line x1="150" y1="155" x2="108" y2="90" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <line x1="150" y1="155" x2="40" y2="112" stroke="#166534" stroke-width="1.8"/>
+        <line x1="150" y1="155" x2="260" y2="42" stroke="#166534" stroke-width="1.8"/>
+        <circle cx="150" cy="155" r="3" fill="#dc2626"/>
+        <circle cx="108" cy="90" r="3" fill="#dc2626"/>
+        <circle cx="40" cy="112" r="3" fill="#dc2626"/>
+        <circle cx="260" cy="42" r="3" fill="#dc2626"/>
+        <text x="34" y="170" fill="#0f172a" font-size="11" font-weight="bold">A</text>
+        <text x="148" y="172" fill="#0f172a" font-size="11" font-weight="bold">O</text>
+        <text x="256" y="170" fill="#0f172a" font-size="11" font-weight="bold">B</text>
+        <text x="22" y="114" fill="#dc2626" font-size="11" font-weight="bold">C</text>
+        <text x="266" y="45" fill="#dc2626" font-size="11" font-weight="bold">D</text>
+        <text x="102" y="80" fill="#dc2626" font-size="11" font-weight="bold">M</text>
+        <text x="26" y="24" fill="#1e3a8a" font-size="11" font-style="italic">x</text>
+        <text x="268" y="24" fill="#1e3a8a" font-size="11" font-style="italic">y</text>
+      </svg>`,
+      cau21b: `<svg viewBox="0 0 240 200" class="w-full max-w-[210px] mx-auto bg-white rounded-xl p-2 shadow border border-slate-300">
+        <circle cx="120" cy="100" r="82" fill="#fdba74" stroke="#9a3412" stroke-width="2"/>
+        <circle cx="120" cy="100" r="54" fill="#bae6fd" stroke="#0c4a6e" stroke-width="2"/>
+        <circle cx="120" cy="100" r="2.5" fill="#0f172a"/>
+        <line x1="120" y1="100" x2="162" y2="66" stroke="#0c4a6e" stroke-width="1.8"/>
+        <line x1="170" y1="120" x2="196" y2="132" stroke="#9a3412" stroke-width="2"/>
+        <text x="120" y="34" text-anchor="middle" fill="#7c2d12" font-size="10" font-weight="bold">Lối đi lát gạch</text>
+        <text x="120" y="122" text-anchor="middle" fill="#0c4a6e" font-size="10" font-weight="bold">Đài phun nước</text>
+        <text x="112" y="112" fill="#0f172a" font-size="10" font-style="italic" font-weight="bold">O</text>
+        <text x="128" y="76" fill="#0c4a6e" font-size="9" font-weight="bold">r = 6 m</text>
+        <text x="176" y="118" fill="#7c2d12" font-size="9" font-weight="bold">x (m)</text>
+      </svg>`
+    };
+
+    // =========================================================================
+    // 3. DỮ LIỆU ĐỀ 06 TOÁN 9 CKI (CHUẨN LaTeX + HƯỚNG DẪN CHẤM)
+    // =========================================================================
+    const part1Questions = [
+      { id: 1, q: "Cặp số $(1; -2)$ là nghiệm của phương trình bậc nhất hai ẩn nào sau đây?", opts: ["A. $2x + y = 4$", "B. $x - 3y = 7$", "C. $3x + 2y = 1$", "D. $x + y = 3$"], ans: 1, exp: "Thay $x = 1, y = -2$ vào $x - 3y$: $1 - 3(-2) = 7$ (đúng)." },
+      { id: 2, q: "Nghiệm của hệ phương trình $\\begin{cases}x + y = 6\\\\2x - y = 3\\end{cases}$ là:", opts: ["A. $(3; 3)$", "B. $(2; 4)$", "C. $(4; 2)$", "D. $(1; 5)$"], ans: 0, exp: "Cộng hai phương trình: $3x = 9 \\Rightarrow x = 3 \\Rightarrow y = 3$." },
+      { id: 3, q: "Cho hai số thực $x, y$ thỏa mãn $x \\le y$. Khẳng định nào sau đây là đúng?", opts: ["A. $-2x + 1 \\le -2y + 1$", "B. $3x - 4 \\ge 3y - 4$", "C. $-x + 5 \\ge -y + 5$", "D. $x - 2 > y - 2$"], ans: 2, exp: "Nhân cả hai vế với $-1 < 0$ đổi chiều bất đẳng thức: $-x \\ge -y \\Rightarrow -x + 5 \\ge -y + 5$." },
+      { id: 4, q: "Nghiệm của bất phương trình $-2x + 6 > 0$ là:", opts: ["A. $x > 3$", "B. $x < 3$", "C. $x \\le 3$", "D. $x > -3$"], ans: 1, exp: "$-2x > -6 \\Leftrightarrow x < 3$." },
+      { id: 5, q: "Biểu thức $\\sqrt[3]{216}$ có giá trị bằng:", opts: ["A. $6$", "B. $-6$", "C. $36$", "D. $72$"], ans: 0, exp: "Vì $6^3 = 216$ nên $\\sqrt[3]{216} = 6$." },
+      { id: 6, q: "Số nào sau đây không có căn bậc hai thực?", opts: ["A. $0$", "B. $16$", "C. $2,25$", "D. $-9$"], ans: 3, exp: "Số âm không có căn bậc hai thực." },
+      { id: 7, q: "Điều kiện xác định của biểu thức $\\sqrt{3x + 12}$ là:", opts: ["A. $x > -4$", "B. $x \\le -4$", "C. $x \\ge -4$", "D. $x \\ge 4$"], ans: 2, exp: "$3x + 12 \\ge 0 \\Leftrightarrow x \\ge -4$." },
+      { id: 8, q: "Rút gọn biểu thức $\\sqrt[3]{-8a^3}$ ta được:", opts: ["A. $2a$", "B. $-2a$", "C. $|2a|$", "D. $-4a$"], ans: 1, exp: "$\\sqrt[3]{(-2a)^3} = -2a$." },
+      { id: 9, q: "Cho $\\triangle HIK$ vuông tại $I$ (như hình vẽ bên). Khẳng định nào sau đây là đúng?", svg: SVGs.cau9, opts: ["A. $\\sin K = \\frac{IK}{HK}$", "B. $\\cos K = \\frac{HI}{HK}$", "C. $\\tan K = \\frac{HI}{IK}$", "D. $\\cot K = \\frac{HI}{IK}$"], ans: 2, exp: "Cạnh đối của góc $K$ là $HI$, cạnh kề là $IK$ nên $\\tan K = \\frac{HI}{IK}$." },
+      { id: 10, q: "Giá trị của biểu thức $M = \\tan 25^\\circ \\cdot \\tan 65^\\circ$ bằng:", opts: ["A. $0$", "B. $2$", "C. $\\frac{1}{2}$", "D. $1$"], ans: 3, exp: "Vì $25^\\circ + 65^\\circ = 90^\\circ$ nên $\\tan 65^\\circ = \\cot 25^\\circ \\Rightarrow M = \\tan 25^\\circ \\cdot \\cot 25^\\circ = 1$." },
+      { id: 11, q: "Hình nào dưới đây biểu diễn hai đường tròn $(O)$ và $(O')$ tiếp xúc trong?", svg: SVGs.cau11, opts: ["A. Hình 1", "B. Hình 2", "C. Hình 3", "D. Hình 4"], ans: 3, exp: "Hình 4 là hai đường tròn nằm trong nhau và có đúng $1$ điểm chung (tiếp xúc trong)." },
+      { id: 12, q: "Cho đường tròn $(O; 5\\text{ cm})$ và đường thẳng $d$. Biết khoảng cách từ tâm $O$ đến đường thẳng $d$ bằng $3\\text{ cm}$. Khi đó đường thẳng $d$ và đường tròn $(O)$:", opts: ["A. cắt nhau", "B. tiếp xúc nhau", "C. không giao nhau", "D. trùng nhau"], ans: 0, exp: "Vì $d = 3\\text{ cm} < R = 5\\text{ cm}$ nên đường thẳng $d$ cắt đường tròn $(O)$." }
+    ];
+
+    const part2Questions = [
+      {
+        id: 13,
+        title: "Câu 13. Xét các khẳng định sau về hệ phương trình và bất phương trình bậc nhất một ẩn:",
+        items: [
+          { key: "a", text: "Hệ phương trình $\\begin{cases}x - y = 2\\\\2x + y = 7\\end{cases}$ có nghiệm duy nhất là $(3; 1)$.", ans: true, exp: "Đúng: cộng hai phương trình được $3x = 9 \\Rightarrow x = 3, y = 1$." },
+          { key: "b", text: "Nếu $a > b$ thì $3a - 7 < 3b - 7$.", ans: false, exp: "Sai: nhân với $3 > 0$ không đổi chiều, phải là $3a - 7 > 3b - 7$." },
+          { key: "c", text: "Bất phương trình $-3x + 12 \\le 0$ có nghiệm là $x \\ge 4$.", ans: true, exp: "Đúng: $-3x \\le -12 \\Leftrightarrow x \\ge 4$." },
+          { key: "d", text: "Số nguyên lớn nhất thỏa mãn bất phương trình $2x - 5 < 4$ là $x = 4$.", ans: true, exp: "Đúng: $2x < 9 \\Leftrightarrow x < 4,5 \\Rightarrow$ số nguyên lớn nhất là $4$." }
+        ]
+      },
+      {
+        id: 14,
+        title: "Câu 14. Cho đường tròn $(O; 6\\text{ cm})$ và dây cung $AB = 6\\text{ cm}$. Kẻ $OH \\perp AB$ tại $H$, tia $OH$ cắt $(O)$ tại $C$ (hình vẽ).",
+        svg: SVGs.cau14,
+        items: [
+          { key: "a", text: "$H$ là trung điểm của đoạn thẳng $AB$ và $HA = 3\\text{ cm}$.", ans: true, exp: "Đúng: $OH \\perp AB \\Rightarrow HA = HB = \\frac{AB}{2} = 3\\text{ cm}$." },
+          { key: "b", text: "Số đo cung nhỏ $AB$ bằng $60^\\circ$.", ans: true, exp: "Đúng: $\\triangle OAB$ đều ($OA=OB=AB=6$) $\\Rightarrow \\widehat{AOB} = 60^\\circ$." },
+          { key: "c", text: "Độ dài đoạn thẳng $OH$ bằng $4\\text{ cm}$.", ans: false, exp: "Sai: $OH = \\sqrt{6^2 - 3^2} = 3\\sqrt{3}\\text{ cm} \\ne 4\\text{ cm}$." },
+          { key: "d", text: "Diện tích hình quạt tròn giới hạn bởi cung nhỏ $AB$ và hai bán kính $OA, OB$ bằng $6\\pi\\text{ cm}^2$.", ans: true, exp: "Đúng: $S = \\frac{\\pi \\cdot 6^2 \\cdot 60}{360} = 6\\pi\\text{ cm}^2$." }
+        ]
+      }
+    ];
+
+    const part3Questions = [
+      { id: 15, q: "Tính giá trị của biểu thức $A = (\\sqrt{20} - \\sqrt{5})\\cdot\\sqrt{5} + \\sqrt[3]{64}$.", ans: "9", unit: "", exp: "$A = (2\\sqrt{5} - \\sqrt{5})\\cdot\\sqrt{5} + 4 = 5 + 4 = 9$." },
+      { id: 16, q: "Tính giá trị của biểu thức $B = \\sqrt{(\\sqrt{3} - 2)^2} + \\sqrt{3} + \\sqrt[3]{125}$.", ans: "7", unit: "", exp: "$B = |\\sqrt{3} - 2| + \\sqrt{3} + 5 = (2 - \\sqrt{3}) + \\sqrt{3} + 5 = 7$." },
+      { id: 17, q: "Cho tam giác $ABC$ vuông tại $A$ có $AC = 12\\text{ cm}$ và $\\sin B = 0,6$. Tính độ dài cạnh huyền $BC$ (đơn vị: cm).", ans: "20", unit: "cm", exp: "$BC = \\frac{AC}{\\sin B} = \\frac{12}{0,6} = 20\\text{ cm}$." },
+      { id: 18, q: "Một đoạn đường dốc thẳng $BC$ lên đồi dài $200\\text{ m}$ tạo với phương nằm ngang $AB$ một góc nghiêng $\\alpha = 30^\\circ$ (hình vẽ). Tính độ cao $AC$ mà người đi xe máy đạt được khi đi hết đoạn dốc đó (đơn vị: m).", svg: SVGs.cau18, ans: "100", unit: "m", exp: "$AC = BC \\cdot \\sin 30^\\circ = 200 \\cdot 0,5 = 100\\text{ m}$." }
+    ];
+
+    const part4Questions = [
+      {
+        id: 19,
+        totalPts: 1.0,
+        title: "Câu 19 (1,0 điểm). Giải phương trình và bất phương trình sau:",
+        prompt: "a) (0,5đ) $x^2 - 9 - 2(x - 3) = 0$<br>b) (0,5đ) $\\frac{x - 3}{2} - \\frac{2x + 1}{5} < 1$",
+        steps: [
+          { key: "19a1", label: "a) $(x-3)(x+3) - 2(x-3) = 0 \\Leftrightarrow (x-3)(x+1) = 0$." },
+          { key: "19a2", label: "a) Suy ra $x = 3$ hoặc $x = -1$. Vậy nghiệm của phương trình là $x = 3; x = -1$." },
+          { key: "19b1", label: "b) Nhân hai vế với $10 > 0$: $5(x - 3) - 2(2x + 1) < 10 \\Leftrightarrow 5x - 15 - 4x - 2 < 10$." },
+          { key: "19b2", label: "b) Thu gọn: $x - 17 < 10 \\Leftrightarrow x < 27$. Vậy nghiệm của BPT là $x < 27$." }
+        ]
+      },
+      {
+        id: 20,
+        totalPts: 0.5,
+        title: "Câu 20 (0,5 điểm). Rút gọn biểu thức với $x \\ge 0$ và $x \\ne 4$:",
+        prompt: "$$Q = \\left(\\frac{\\sqrt{x}}{\\sqrt{x} + 2} + \\frac{4\\sqrt{x}}{x - 4}\\right) \\cdot \\frac{\\sqrt{x} - 2}{2}$$",
+        steps: [
+          { key: "20a", label: "Quy đồng trong ngoặc: $Q = \\frac{\\sqrt{x}(\\sqrt{x}-2) + 4\\sqrt{x}}{(\\sqrt{x}+2)(\\sqrt{x}-2)} \\cdot \\frac{\\sqrt{x}-2}{2}$." },
+          { key: "20b", label: "Rút gọn: $Q = \\frac{\\sqrt{x}(\\sqrt{x}+2)}{(\\sqrt{x}+2)(\\sqrt{x}-2)} \\cdot \\frac{\\sqrt{x}-2}{2} = \\frac{\\sqrt{x}}{2}$." }
+        ]
+      },
+      {
+        id: 21,
+        totalPts: 1.5,
+        title: "Câu 21 (1,5 điểm). Hình học đường tròn & Bài toán thực tế Gia Lai:",
+        prompt: "a) (1,0đ) Cho nửa đường tròn $(O; R)$, đường kính $AB = 2R$. Kẻ hai tiếp tuyến $Ax, By$. Tiếp tuyến tại $M$ bất kì cắt $Ax, By$ tại $C, D$. Chứng minh:<br>1) $CD = AC + BD$ &nbsp;&nbsp; 2) $\\widehat{COD} = 90^\\circ$.<br>b) (0,5đ) Đài phun nước tròn bán kính $r = 6\\text{ m}$ có lối đi lát gạch hình vành khuyên rộng $x\\text{ (m)}$ với diện tích bằng $125\\%$ diện tích đài phun nước. Tính $x$.",
+        svg: SVGs.cau21a + SVGs.cau21b,
+        steps: [
+          { key: "21a1", label: "a.1) Theo tính chất hai tiếp tuyến cắt nhau: $CA = CM$ và $DB = DM$." },
+          { key: "21a2", label: "a.1) Vì $M$ nằm giữa $C, D$ nên $CD = CM + MD = AC + BD$." },
+          { key: "21a3", label: "a.2) $OC, OD$ lần lượt là phân giác $\\widehat{AOM}, \\widehat{BOM} \\Rightarrow \\widehat{COD} = \\frac{1}{2}(\\widehat{AOM} + \\widehat{BOM}) = \\frac{1}{2}\\cdot 180^\\circ = 90^\\circ$." },
+          { key: "21b1", label: "b) Diện tích đài phun nước $S_1 = \\pi \\cdot 6^2 = 36\\pi\\text{ (m}^2)$; diện tích lối đi $S_2 = 125\\% \\cdot 36\\pi = 45\\pi\\text{ (m}^2)$." },
+          { key: "21b2", label: "b) Phương trình diện tích đường tròn lớn: $\\pi(6+x)^2 = 36\\pi + 45\\pi = 81\\pi \\Leftrightarrow (6+x)^2 = 81$." },
+          { key: "21b3", label: "b) Vì $x > 0$ nên $6 + x = 9 \\Leftrightarrow x = 3$. Vậy bề rộng lối đi là $3\\text{ m}$." }
+        ]
+      }
+    ];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let p4Order = {};
+    let p4Graded = {};
+    let p4DragState = { qId: null, fromIdx: null };
+
+    function initPart4Order() {
+      p4Order = {};
+      p4Graded = {};
+      part4Questions.forEach(q => {
+        let s = shuffleArray(q.steps.map(st => st.key));
+        if (s.every((k, i) => k === q.steps[i].key) && s.length > 1) [s[0], s[1]] = [s[1], s[0]];
+        p4Order[q.id] = s;
+      });
+    }
+    initPart4Order();
+
+    // =========================================================================
+    // 4. TRẠNG THÁI TRÒ CHƠI & TÍNH ĐIỂM (CHUẨN HƯỚNG DẪN CHẤM)
+    // =========================================================================
+    let currentPhase = 1;
+    let p1Answers = {};
+    let p2Answers = {};
+    let p2Checked = {};
+    let p3Answers = {};
+
+    function fmtScore(n) { return n.toFixed(2).replace('.', ','); }
+
+    // Barem Phần II: mỗi ý đúng được 0,25 điểm (tối đa 1,0đ/câu)
+    function part2Points(correctCount) {
+      return correctCount * 0.25;
+    }
+
+    function calcScores() {
+      let s1 = 0;
+      part1Questions.forEach(q => { if (p1Answers[q.id] === q.ans) s1 += 0.25; });
+
+      let s2 = 0;
+      part2Questions.forEach(q => {
+        if (!p2Checked[q.id]) return;
+        let ok = 0;
+        q.items.forEach(it => { if (p2Answers[`${q.id}-${it.key}`] === it.ans) ok++; });
+        s2 += part2Points(ok);
+      });
+
+      let s3 = 0;
+      part3Questions.forEach(q => { if (p3Answers[q.id]?.correct) s3 += 0.5; });
+
+      let s4 = 0;
+      part4Questions.forEach(q => {
+        if (!p4Graded[q.id]) return;
+        const order = p4Order[q.id] || [];
+        let ok = 0;
+        q.steps.forEach((st, idx) => { if (order[idx] === st.key) ok++; });
+        s4 += (ok / q.steps.length) * q.totalPts;
+      });
+
+      const total = s1 + s2 + s3 + s4;
+      document.getElementById('score-p1').textContent = fmtScore(s1);
+      document.getElementById('score-p2').textContent = fmtScore(s2);
+      document.getElementById('score-p3').textContent = fmtScore(s3);
+      document.getElementById('score-p4').textContent = fmtScore(s4);
+      document.getElementById('total-score-display').textContent = fmtScore(total);
+
+      const pct = Math.min(86, 4 + (total / 10) * 82);
+      const swimmer = document.getElementById('swimmer');
+      if (swimmer) swimmer.style.left = `${pct}%`;
+      const dist = document.getElementById('distance-display');
+      if (dist) dist.textContent = Math.round(total * 10);
+
+      return { s1, s2, s3, s4, total };
+    }
+
+    // =========================================================================
+    // 5. ĐIỀU HƯỚNG & RENDER
+    // =========================================================================
+    function switchPhase(phase) {
+      currentPhase = phase;
+      [1, 2, 3, 4].forEach(n => {
+        const tab = document.getElementById(`tab-${n}`);
+        if (!tab) return;
+        tab.className = n === phase
+          ? 'btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-sky-300 text-slate-900 border-2 border-white'
+          : 'btn-sport py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-white border border-slate-600';
+      });
+      renderCurrentPhase();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentPhase() {
+      const container = document.getElementById('game-content');
+      if (!container) return;
+      if (currentPhase === 1) renderPart1(container);
+      else if (currentPhase === 2) renderPart2(container);
+      else if (currentPhase === 3) renderPart3(container);
+      else if (currentPhase === 4) renderPart4(container);
+      renderMath(container);
+    }
+
+    function renderPart1(container) {
+      let html = `<div class="bg-slate-900/90 border border-sky-500/40 rounded-2xl p-4 sm:p-5">
+        <div class="mb-4 pb-3 border-b border-slate-700">
+          <h2 class="font-sport text-xl sm:text-2xl text-sky-300 font-bold uppercase">Lượt 1: Trắc Nghiệm Nhiều Lựa Chọn (3,0 điểm)</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Chọn 1 đáp án đúng nhất để rẽ sóng (<strong>0,25 điểm/câu</strong>).</p>
+        </div><div class="space-y-4">`;
+
+      part1Questions.forEach(q => {
+        const picked = p1Answers[q.id];
+        const done = picked !== undefined;
+        const right = done && picked === q.ans;
+        html += `<div class="bg-slate-800/90 rounded-xl p-4 border ${!done ? 'border-slate-700' : (right ? 'border-emerald-500' : 'border-rose-500')}">
+          <div class="font-semibold text-sm sm:text-base text-white mb-3">
+            <span class="inline-block bg-sky-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mr-2">Câu ${q.id}</span>${q.q}
+          </div>
+          ${q.svg ? `<div class="my-3">${q.svg}</div>` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+            ${q.opts.map((opt, idx) => {
+              let cls = 'bg-slate-900/80 border-slate-600 text-slate-100 hover:border-sky-400 hover:bg-slate-700';
+              if (done) {
+                if (idx === q.ans) cls = 'bg-emerald-700/80 border-emerald-400 text-white font-bold';
+                else if (idx === picked) cls = 'bg-rose-700/80 border-rose-400 text-white font-bold';
+                else cls = 'bg-slate-900/40 border-slate-700 text-slate-400';
+              }
+              return `<button ${done ? 'disabled' : ''} onclick="pickPart1(${q.id}, ${idx})" class="text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">${opt}</button>`;
+            }).join('')}
+          </div>
+          ${done ? `<div class="mt-3 text-xs sm:text-sm px-3 py-2 rounded-lg ${right ? 'bg-emerald-950 text-emerald-300 border border-emerald-700' : 'bg-rose-950 text-rose-200 border border-rose-700'}">
+            <strong>${right ? '🏊‍♂️ Chuẩn xác (+0,25đ)!' : '🌊 Chưa đúng!'}</strong> ${q.exp}</div>` : ''}
+        </div>`;
+      });
+
+      html += `</div><div class="mt-5 flex justify-end"><button onclick="switchPhase(2)" class="btn-sport bg-sky-400 hover:bg-sky-300 text-slate-900 font-bold px-6 py-3 rounded-xl">Sang Lượt 2: Đúng / Sai ➡</button></div></div>`;
+      container.innerHTML = html;
+    }
+
+    function pickPart1(qId, optIdx) {
+      if (p1Answers[qId] !== undefined) return;
+      p1Answers[qId] = optIdx;
+      const q = part1Questions.find(i => i.id === qId);
+      const ok = optIdx === q.ans;
+      triggerSwimEffect(ok, ok ? '🏊‍♂️ BỨT TỐC! +0,25đ' : '🌊 HỤT HƠI RỒI!');
+      calcScores();
+      renderCurrentPhase();
+    }
+
+    function renderPart2(container) {
+      let html = `<div class="bg-slate-900/90 border border-sky-500/40 rounded-2xl p-4 sm:p-5">
+        <div class="mb-4 pb-3 border-b border-slate-700">
+          <h2 class="font-sport text-xl sm:text-2xl text-sky-400 font-bold uppercase">Lượt 2: Trắc Nghiệm Đúng – Sai (2,0 điểm)</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Mỗi ý đúng được <strong>0,25 điểm</strong> (4 ý = <strong>1,0 điểm/câu</strong>, tổng Phần II = <strong>2,0 điểm</strong>).</p>
+        </div><div class="space-y-5">`;
+
+      part2Questions.forEach(q => {
+        const checked = !!p2Checked[q.id];
+        let okCount = 0;
+        if (checked) q.items.forEach(it => { if (p2Answers[`${q.id}-${it.key}`] === it.ans) okCount++; });
+        html += `<div class="bg-slate-800/90 rounded-xl p-4 border border-slate-700">
+          <div class="font-semibold text-sm sm:text-base text-white mb-3">${q.title}</div>
+          ${q.svg ? `<div class="my-3">${q.svg}</div>` : ''}
+          <div class="space-y-2.5">
+            ${q.items.map(it => {
+              const val = p2Answers[`${q.id}-${it.key}`];
+              const ok = checked && val === it.ans;
+              return `<div class="bg-slate-900/70 rounded-xl p-3 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="text-sm text-slate-100 flex-1"><strong class="text-yellow-400">${it.key})</strong> ${it.text}
+                  ${checked ? `<div class="text-xs mt-1 ${ok ? 'text-emerald-400' : 'text-rose-400'}">${ok ? '✔ Đúng' : '✘ Sai'} — ${it.exp}</div>` : ''}
+                </div>
+                <div class="flex gap-2 shrink-0">
+                  <button ${checked ? 'disabled' : ''} onclick="pickPart2(${q.id}, '${it.key}', true)" class="px-4 py-1.5 rounded-lg text-xs font-bold border transition ${val === true ? 'bg-emerald-600 border-white text-white' : 'bg-slate-700 border-slate-600 text-slate-200 hover:bg-slate-600'}">Đúng</button>
+                  <button ${checked ? 'disabled' : ''} onclick="pickPart2(${q.id}, '${it.key}', false)" class="px-4 py-1.5 rounded-lg text-xs font-bold border transition ${val === false ? 'bg-rose-600 border-white text-white' : 'bg-slate-700 border-slate-600 text-slate-200 hover:bg-slate-600'}">Sai</button>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            ${!checked ? `<button onclick="checkPart2(${q.id})" class="btn-sport bg-sky-400 hover:bg-sky-300 text-slate-900 font-bold px-5 py-2 rounded-xl text-sm">🏊‍♂️ Chốt đáp án & Bứt tốc</button>` : `<div class="text-sm font-bold text-yellow-400">Đúng ${okCount}/4 ý — Đạt ${fmtScore(part2Points(okCount))} điểm!</div>`}
+          </div>
+        </div>`;
+      });
+
+      html += `</div><div class="mt-5 flex justify-between">
+        <button onclick="switchPhase(1)" class="btn-sport bg-slate-700 hover:bg-slate-600 text-white font-bold px-5 py-3 rounded-xl">⬅ Lượt 1</button>
+        <button onclick="switchPhase(3)" class="btn-sport bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-6 py-3 rounded-xl">Sang Lượt 3: Trả Lời Ngắn ➡</button>
+      </div></div>`;
+      container.innerHTML = html;
+    }
+
+    function pickPart2(qId, key, val) {
+      if (p2Checked[qId]) return;
+      p2Answers[`${qId}-${key}`] = val;
+      renderCurrentPhase();
+    }
+
+    function checkPart2(qId) {
+      const q = part2Questions.find(i => i.id === qId);
+      if (!q.items.every(it => p2Answers[`${qId}-${it.key}`] !== undefined)) {
+        triggerSwimEffect(false, 'Chọn đủ 4 ý a,b,c,d!');
+        return;
+      }
+      p2Checked[qId] = true;
+      let ok = 0;
+      q.items.forEach(it => { if (p2Answers[`${qId}-${it.key}`] === it.ans) ok++; });
+      const pts = part2Points(ok);
+      triggerSwimEffect(ok >= 3, `🏊‍♂️ +${fmtScore(pts)}đ (${ok}/4 ý)`);
+      calcScores();
+      renderCurrentPhase();
+    }
+
+    function renderPart3(container) {
+      let html = `<div class="bg-slate-900/90 border border-amber-500/40 rounded-2xl p-4 sm:p-5">
+        <div class="mb-4 pb-3 border-b border-slate-700">
+          <h2 class="font-sport text-xl sm:text-2xl text-amber-400 font-bold uppercase">Lượt 3: Trắc Nghiệm Trả Lời Ngắn (2,0 điểm)</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Nhập kết quả số rồi bấm <strong>Rẽ sóng!</strong> (<strong>0,5 điểm/câu</strong>).</p>
+        </div><div class="space-y-4">`;
+
+      part3Questions.forEach(q => {
+        const res = p3Answers[q.id];
+        html += `<div class="bg-slate-800/90 rounded-xl p-4 border ${res ? (res.correct ? 'border-emerald-500' : 'border-rose-500') : 'border-slate-700'}">
+          <div class="font-semibold text-sm sm:text-base text-white mb-3">
+            <span class="inline-block bg-amber-500 text-slate-900 text-xs font-bold px-2.5 py-0.5 rounded-full mr-2">Câu ${q.id}</span>${q.q}
+          </div>
+          ${q.svg ? `<div class="my-3">${q.svg}</div>` : ''}
+          <div class="flex flex-wrap items-center gap-2 mt-3">
+            <input id="input-p3-${q.id}" type="text" placeholder="Nhập đáp số..." ${res ? 'disabled' : ''} value="${res ? res.val : ''}"
+              class="bg-slate-900 border border-slate-600 rounded-xl px-4 py-2.5 text-white font-bold w-44 focus:outline-none focus:border-sky-400"/>
+            ${q.unit ? `<span class="text-slate-300 font-semibold">${q.unit}</span>` : ''}
+            ${!res ? `<button onclick="checkPart3(${q.id})" class="btn-sport bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-sm">🏊‍♂️ Rẽ sóng!</button>` : ''}
+          </div>
+          ${res ? `<div class="mt-3 text-xs sm:text-sm px-3 py-2 rounded-lg ${res.correct ? 'bg-emerald-950 text-emerald-300 border border-emerald-700' : 'bg-rose-950 text-rose-200 border border-rose-700'}">
+            <strong>${res.correct ? '🏊‍♂️ Chuẩn xác (+0,5đ)!' : `🌊 Chưa đúng! Đáp án: ${q.ans}${q.unit}`}</strong> — ${q.exp}</div>` : ''}
+        </div>`;
+      });
+
+      html += `</div><div class="mt-5 flex justify-between">
+        <button onclick="switchPhase(2)" class="btn-sport bg-slate-700 hover:bg-slate-600 text-white font-bold px-5 py-3 rounded-xl">⬅ Lượt 2</button>
+        <button onclick="switchPhase(4)" class="btn-sport bg-pink-500 hover:bg-pink-400 text-white font-bold px-6 py-3 rounded-xl">Sang Lượt 4: Tự Luận ➡</button>
+      </div></div>`;
+      container.innerHTML = html;
+    }
+
+    function checkPart3(qId) {
+      const q = part3Questions.find(i => i.id === qId);
+      const val = (document.getElementById(`input-p3-${qId}`).value || '').trim().replace(',', '.');
+      if (!val) return;
+      const correct = val === q.ans;
+      p3Answers[qId] = { val, correct };
+      triggerSwimEffect(correct, correct ? '🏊‍♂️ TUYỆT VỜI! +0,5đ' : '🌊 CHƯA CHÍNH XÁC!');
+      calcScores();
+      renderCurrentPhase();
+    }
+
+    function renderPart4(container) {
+      let html = `<div class="bg-slate-900/90 border border-pink-500/40 rounded-2xl p-4 sm:p-5">
+        <div class="mb-4 pb-3 border-b border-slate-700">
+          <h2 class="font-sport text-xl sm:text-2xl text-pink-400 font-bold uppercase">Lượt 4: Tự Luận – Kéo Thả Sắp Xếp (3,0 điểm)</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Đọc kỹ đề bài & yêu cầu câu hỏi, sau đó <strong>kéo thả</strong> (hoặc bấm <strong>↑ / ↓</strong>) để sắp xếp đúng thứ tự lời giải rồi bấm <strong>Chấm điểm</strong>.</p>
+        </div><div class="space-y-5">`;
+
+      part4Questions.forEach(q => {
+        const order = p4Order[q.id] || q.steps.map(s => s.key);
+        const graded = !!p4Graded[q.id];
+        let ok = 0;
+        if (graded) q.steps.forEach((st, idx) => { if (order[idx] === st.key) ok++; });
+        const pts = graded ? (ok / q.steps.length) * q.totalPts : 0;
+
+        html += `<div class="bg-slate-800/90 rounded-xl p-4 border ${graded ? (ok === q.steps.length ? 'border-emerald-500' : 'border-amber-500') : 'border-slate-700'}">
+          <div class="font-semibold text-sm sm:text-base text-white mb-2">${q.title}</div>
+          ${q.svg ? `<div class="my-3 flex flex-wrap justify-center gap-3">${q.svg}</div>` : ''}
+          ${q.prompt ? `<div class="bg-slate-900/90 border border-pink-500/40 rounded-xl p-3 my-3 text-xs sm:text-sm text-pink-100 leading-relaxed">
+            <div class="text-[11px] uppercase tracking-wider font-bold text-pink-400 mb-1">❓ Yêu cầu câu hỏi:</div>${q.prompt}</div>` : ''}
+          <div class="text-xs font-semibold text-slate-300 mb-2">↕️ Kéo thả (hoặc bấm ↑ / ↓) để sắp xếp các ý giải theo đúng thứ tự:</div>
+          <div class="space-y-2">
+            ${order.map((key, idx) => {
+              const step = q.steps.find(s => s.key === key);
+              const rightPos = graded && key === q.steps[idx].key;
+              const cls = !graded
+                ? 'border-slate-600 bg-slate-900/80 hover:border-pink-400 cursor-grab active:cursor-grabbing'
+                : (rightPos ? 'border-emerald-500 bg-emerald-950/60' : 'border-rose-500 bg-rose-950/50');
+              return `<div draggable="${!graded}" ondragstart="onP4DragStart(event, ${q.id}, ${idx})" ondragover="onP4DragOver(event)" ondrop="onP4Drop(event, ${q.id}, ${idx})"
+                class="flex items-start gap-2.5 p-3 rounded-xl border transition ${cls}">
+                <div class="flex flex-col items-center shrink-0 pt-0.5 select-none">
+                  <span class="w-6 h-6 rounded-full bg-slate-700 text-yellow-300 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                  ${!graded ? `<span class="text-slate-400 text-[10px] mt-0.5">⋮⋮</span>` : ''}
+                </div>
+                <div class="flex-1 text-xs sm:text-sm text-slate-100 leading-relaxed">${step.label}
+                  ${graded ? `<div class="text-[11px] font-bold mt-1 ${rightPos ? 'text-emerald-400' : 'text-rose-300'}">${rightPos ? '✔ Đúng vị trí!' : `✘ Chưa đúng (ý này thuộc vị trí số ${q.steps.findIndex(s => s.key === key) + 1})`}</div>` : ''}
+                </div>
+                ${!graded ? `<div class="flex flex-col gap-1 shrink-0">
+                  <button onclick="moveP4Step(${q.id}, ${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 disabled:opacity-30 text-xs text-white font-bold">↑</button>
+                  <button onclick="moveP4Step(${q.id}, ${idx}, 1)" ${idx === order.length - 1 ? 'disabled' : ''} class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 disabled:opacity-30 text-xs text-white font-bold">↓</button>
+                </div>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="mt-4 flex items-center justify-between flex-wrap gap-2">
+            ${!graded ? `<button onclick="gradePart4(${q.id})" class="btn-sport bg-pink-500 hover:bg-pink-400 text-white font-bold px-5 py-2 rounded-xl text-sm">🏊‍♂️ Chấm điểm câu ${q.id}</button>`
+            : `<div class="text-sm font-bold ${ok === q.steps.length ? 'text-emerald-400' : 'text-amber-300'}">Đúng ${ok}/${q.steps.length} ý — Đạt ${fmtScore(pts)}/${fmtScore(q.totalPts)} điểm</div>
+               <button onclick="retryPart4(${q.id})" class="btn-sport bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-4 py-1.5 rounded-lg">🔄 Xếp lại câu ${q.id}</button>`}
+          </div>
+        </div>`;
+      });
+
+      html += `</div><div class="mt-5 flex justify-between flex-wrap gap-2">
+        <button onclick="switchPhase(3)" class="btn-sport bg-slate-700 hover:bg-slate-600 text-white font-bold px-5 py-3 rounded-xl">⬅ Lượt 3</button>
+        <button onclick="showSummary()" class="btn-sport bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-6 py-3 rounded-xl">🏅 Chạm Đích & Xem Điểm</button>
+      </div></div>`;
+      container.innerHTML = html;
+    }
+
+    function onP4DragStart(e, qId, idx) { p4DragState = { qId, fromIdx: idx }; }
+    function onP4DragOver(e) { e.preventDefault(); }
+    function onP4Drop(e, qId, toIdx) {
+      e.preventDefault();
+      if (p4Graded[qId] || p4DragState.qId !== qId || p4DragState.fromIdx === null || p4DragState.fromIdx === toIdx) return;
+      const arr = p4Order[qId];
+      const [moved] = arr.splice(p4DragState.fromIdx, 1);
+      arr.splice(toIdx, 0, moved);
+      p4DragState = { qId: null, fromIdx: null };
+      renderCurrentPhase();
+    }
+    function moveP4Step(qId, idx, dir) {
+      if (p4Graded[qId]) return;
+      const t = idx + dir, arr = p4Order[qId];
+      if (t < 0 || t >= arr.length) return;
+      [arr[idx], arr[t]] = [arr[t], arr[idx]];
+      renderCurrentPhase();
+    }
+    function gradePart4(qId) {
+      const q = part4Questions.find(i => i.id === qId);
+      p4Graded[qId] = true;
+      let ok = 0;
+      q.steps.forEach((st, idx) => { if (p4Order[qId][idx] === st.key) ok++; });
+      const pts = (ok / q.steps.length) * q.totalPts;
+      triggerSwimEffect(ok === q.steps.length, `🏅 +${fmtScore(pts)}đ (${ok}/${q.steps.length} ý)`);
+      calcScores();
+      renderCurrentPhase();
+    }
+    function retryPart4(qId) {
+      const q = part4Questions.find(i => i.id === qId);
+      p4Graded[qId] = false;
+      p4Order[qId] = shuffleArray(q.steps.map(s => s.key));
+      calcScores();
+      renderCurrentPhase();
+    }
+
+    function showSummary() {
+      const { s1, s2, s3, s4, total } = calcScores();
+      document.getElementById('sum-p1').textContent = fmtScore(s1);
+      document.getElementById('sum-p2').textContent = fmtScore(s2);
+      document.getElementById('sum-p3').textContent = fmtScore(s3);
+      document.getElementById('sum-p4').textContent = fmtScore(s4);
+      document.getElementById('sum-total').textContent = fmtScore(total);
+
+      let rank = 'Đang luyện tập thêm 💪', trophy = '🏊‍♂️';
+      if (total >= 9) { rank = 'Kình ngư Huy chương Vàng Olympic – Xuất sắc!'; trophy = '🏆'; fireConfetti(); }
+      else if (total >= 8) { rank = 'Vận động viên xuất sắc (Giỏi)'; trophy = '🥇'; }
+      else if (total >= 6.5) { rank = 'Tay bơi tốc độ (Khá)'; trophy = '🥈'; }
+      else if (total >= 5) { rank = 'Kình ngư triển vọng (Đạt)'; trophy = '🥉'; }
+
+      document.getElementById('summary-student').textContent = studentName ? `${studentName} • Lớp ${studentClass}` : '';
+      document.getElementById('summary-rank').textContent = rank;
+      document.getElementById('summary-trophy').textContent = trophy;
+      document.getElementById('summary-modal').classList.remove('hidden');
+      renderMath(document.getElementById('summary-modal'));
+    }
+
+    function closeSummary() { document.getElementById('summary-modal').classList.add('hidden'); }
+    function resetGame() {
+      p1Answers = {}; p2Answers = {}; p2Checked = {}; p3Answers = {};
+      initPart4Order();
+      closeSummary();
+      calcScores();
+      switchPhase(1);
+    }
+
+    let studentName = '';
+    let studentClass = '';
+
+    function startPractice() {
+      const nameEl = document.getElementById('inp-student-name');
+      const classEl = document.getElementById('inp-student-class');
+      const errEl = document.getElementById('login-error');
+      const n = (nameEl.value || '').trim();
+      const c = (classEl.value || '').trim().toUpperCase();
+      if (!n || !c) {
+        errEl.classList.remove('hidden');
+        (!n ? nameEl : classEl).focus();
+        return;
+      }
+      errEl.classList.add('hidden');
+      studentName = n;
+      studentClass = c;
+      document.getElementById('student-display-name').textContent = n;
+      document.getElementById('student-display-class').textContent = 'Lớp ' + c;
+      document.getElementById('student-badge').classList.remove('hidden');
+      document.getElementById('login-modal').classList.add('hidden');
+      calcScores();
+      switchPhase(1);
+    }
+
+    window.onload = function () {
+      calcScores();
+      switchPhase(1);
+      setTimeout(() => document.getElementById('inp-student-name')?.focus(), 100);
+    };
+  </script>
+</body>
+</html>
