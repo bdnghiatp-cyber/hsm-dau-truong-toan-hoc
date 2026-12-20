@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản Trị Tài Khoản Học Sinh • Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Be Vietnam Pro', sans-serif; background: #0b132b; color: #f8fafc; min-height: 100vh; }
+</style>
+</head>
+<body class="p-4 sm:p-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center justify-between gap-3 flex-wrap mb-5">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-yellow-400">🛠️ Quản Trị Tài Khoản Học Sinh</h1>
+        <p class="text-sm text-slate-300 mt-1">Nhập danh sách từ CSV/Excel, tự sinh tên đăng nhập và đặt lại mật khẩu cho học sinh.</p>
+      </div>
+      <a href="index.html" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sm font-bold text-yellow-300">🏠 Về Trang Chủ</a>
+    </div>
+
+    <!-- Xác thực Admin -->
+    <div class="bg-slate-900 border border-amber-500/40 rounded-2xl p-4 mb-5 flex flex-wrap items-end gap-3">
+      <div class="flex-1 min-w-[200px]">
+        <label class="block text-xs font-bold text-slate-300 mb-1">Mật khẩu Admin (khớp Google Apps Script)</label>
+        <input id="admin-pass" type="password" placeholder="Nhập mật khẩu Admin..."
+          class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white font-semibold outline-none focus:border-yellow-400">
+      </div>
+      <div class="w-44">
+        <label class="block text-xs font-bold text-slate-300 mb-1">Mật khẩu tạm mặc định</label>
+        <input id="default-temp-pass" type="text" value="123456"
+          class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white font-semibold outline-none focus:border-yellow-400">
+      </div>
+    </div>
+
+    <!-- Tab 1: Nhập hàng loạt từ CSV/Excel -->
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-5 mb-5">
+      <h2 class="text-lg font-extrabold text-sky-400 mb-2">1. Nhập Danh Sách Học Sinh Hàng Loạt (CSV / Excel)</h2>
+      <p class="text-xs text-slate-300 mb-3">
+        File cần các cột: <b>Họ và tên</b> (hoặc <code>full_name</code>), <b>Lớp</b> (<code>class_name</code>), <b>Khối</b> (<code>grade</code>). Nếu chưa có cột <b>username</b>, hệ thống tự tạo dạng không dấu (ví dụ: <i>Hà Anh Thư</i> → <code>anh_thu</code>).
+      </p>
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <input id="file-input" type="file" accept=".csv,.xlsx,.xls"
+          class="text-sm text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-blue-600 file:text-white file:font-bold hover:file:bg-blue-500">
+        <button onclick="downloadTemplateCSV()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-emerald-300">📥 Tải file mẫu CSV</button>
+        <button id="btn-upload-all" onclick="uploadAccounts()" disabled
+          class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-sm font-extrabold text-white">⬆️ Gửi lên Google Sheets</button>
+      </div>
+      <div id="import-status" class="hidden text-sm font-bold mb-3 px-3 py-2 rounded-xl"></div>
+      <div class="overflow-x-auto max-h-72 overflow-y-auto border border-slate-700 rounded-xl">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-800 text-yellow-300 text-xs uppercase sticky top-0">
+            <tr>
+              <th class="p-2.5">#</th>
+              <th class="p-2.5">Username</th>
+              <th class="p-2.5">Họ và tên</th>
+              <th class="p-2.5">Lớp</th>
+              <th class="p-2.5">Khối</th>
+              <th class="p-2.5">MK tạm</th>
+            </tr>
+          </thead>
+          <tbody id="preview-tbody" class="divide-y divide-slate-800">
+            <tr><td colspan="6" class="p-4 text-center text-slate-400">Chưa có file nào được chọn.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 2: Reset mật khẩu cho 1 học sinh -->
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-5">
+      <h2 class="text-lg font-extrabold text-amber-400 mb-2">2. Đặt Lại Mật Khẩu Cho Học Sinh Quên Mật Khẩu</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Tên đăng nhập (username)</label>
+          <input id="reset-user" type="text" placeholder="Ví dụ: anh_thu"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white font-semibold outline-none focus:border-amber-400">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Mật khẩu tạm mới</label>
+          <input id="reset-temp" type="text" value="123456"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white font-semibold outline-none focus:border-amber-400">
+        </div>
+        <button onclick="resetStudentPassword()" class="py-2.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold text-sm">
+          🔑 Đặt lại mật khẩu
+        </button>
+      </div>
+      <div id="reset-status" class="hidden mt-3 text-sm font-bold px-3 py-2 rounded-xl"></div>
+    </div>
+  </div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIAPf-_SYUZpyZ-TKGW-CnE8li-Fhs6-XRrddqjgWkYox7xuz-Wq3dVFIzlY1HYS60DQ/exec";
+let parsedAccounts = [];
+
+function removeDiacritics(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d").replace(/Đ/g, "D")
+    .toLowerCase();
+}
+
+function makeUsername(fullName, existingSet) {
+  const clean = removeDiacritics(fullName).replace(/[^a-z0-9\s]/g, " ").trim();
+  const parts = clean.split(/\s+/).filter(Boolean);
+  let base = parts.length >= 2 ? parts.slice(-2).join("_") : (parts[0] || "hocsinh");
+  let candidate = base;
+  let i = 2;
+  while (existingSet.has(candidate)) {
+    candidate = `${base}_${i++}`;
+  }
+  existingSet.add(candidate);
+  return candidate;
+}
+
+document.getElementById("file-input").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
+    const sheet = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+    const used = new Set();
+    const defPass = document.getElementById("default-temp-pass").value.trim() || "123456";
+
+    parsedAccounts = rows.map(r => {
+      const fullName = String(r["Họ và tên"] || r["full_name"] || r["Ten"] || r["ho_ten"] || "").trim();
+      const className = String(r["Lớp"] || r["class_name"] || r["Lop"] || "").trim().toUpperCase();
+      let grade = Number(r["Khối"] || r["grade"] || r["Khoi"] || 0);
+      if (!grade && className) {
+        const m = className.match(/^([6-9])/);
+        if (m) grade = Number(m[1]);
+      }
+      const rawUser = String(r["username"] || r["Tên đăng nhập"] || "").trim().toLowerCase();
+      const username = rawUser || (fullName ? makeUsername(fullName, used) : "");
+      if (rawUser) used.add(rawUser);
+      const tempPassword = String(r["password"] || r["Mật khẩu"] || defPass).trim();
+      return { username, fullName, className, grade, tempPassword };
+    }).filter(x => x.username && x.fullName);
+
+    renderPreview();
+  };
+  reader.readAsArrayBuffer(file);
+});
+
+function renderPreview() {
+  const tbody = document.getElementById("preview-tbody");
+  const btn = document.getElementById("btn-upload-all");
+  if (!parsedAccounts.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400">Không đọc được dòng dữ liệu hợp lệ nào.</td></tr>';
+    btn.disabled = true;
+    return;
+  }
+  tbody.innerHTML = parsedAccounts.map((a, i) => `
+    <tr>
+      <td class="p-2.5 text-slate-400">${i + 1}</td>
+      <td class="p-2.5 font-mono font-bold text-sky-300">${a.username}</td>
+      <td class="p-2.5 font-semibold">${a.fullName}</td>
+      <td class="p-2.5">${a.className}</td>
+      <td class="p-2.5">Khối ${a.grade}</td>
+      <td class="p-2.5 font-mono text-amber-300">${a.tempPassword}</td>
+    </tr>
+  `).join("");
+  btn.disabled = false;
+}
+
+function downloadTemplateCSV() {
+  const csv = "\uFEFFHọ và tên,Lớp,Khối,username,password\nHà Anh Thư,7A1,7,anh_thu,123456\nNguyễn Văn An,6A2,6,,123456\n";
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mau-danh-sach-hoc-sinh.csv";
+  a.click();
+}
+
+async function uploadAccounts() {
+  const adminPass = document.getElementById("admin-pass").value.trim();
+  const status = document.getElementById("import-status");
+  if (!adminPass) {
+    status.className = "text-sm font-bold mb-3 px-3 py-2 rounded-xl bg-rose-950 text-rose-200 border border-rose-500";
+    status.textContent = "Vui lòng nhập mật khẩu Admin trước.";
+    status.classList.remove("hidden");
+    return;
+  }
+  status.className = "text-sm font-bold mb-3 px-3 py-2 rounded-xl bg-sky-950 text-sky-200 border border-sky-500";
+  status.textContent = `Đang gửi ${parsedAccounts.length} tài khoản lên Google Sheets...`;
+  status.classList.remove("hidden");
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "adminBulkCreate", adminPass, accounts: parsedAccounts })
+    });
+    const data = await res.json();
+    if (data && data.ok) {
+      status.className = "text-sm font-bold mb-3 px-3 py-2 rounded-xl bg-emerald-950 text-emerald-200 border border-emerald-500";
+      status.textContent = `Đã tạo/cập nhật thành công ${data.count ?? parsedAccounts.length} tài khoản!`;
+    } else {
+      status.className = "text-sm font-bold mb-3 px-3 py-2 rounded-xl bg-rose-950 text-rose-200 border border-rose-500";
+      status.textContent = `Lỗi từ máy chủ: ${data?.error || "Không rõ nguyên nhân"}`;
+    }
+  } catch (e) {
+    status.className = "text-sm font-bold mb-3 px-3 py-2 rounded-xl bg-rose-950 text-rose-200 border border-rose-500";
+    status.textContent = "Không kết nối được Google Apps Script. Kiểm tra lại deployment URL.";
+  }
+}
+
+async function resetStudentPassword() {
+  const adminPass = document.getElementById("admin-pass").value.trim();
+  const username = document.getElementById("reset-user").value.trim().toLowerCase();
+  const tempPassword = document.getElementById("reset-temp").value.trim() || "123456";
+  const status = document.getElementById("reset-status");
+  if (!adminPass || !username) {
+    status.className = "mt-3 text-sm font-bold px-3 py-2 rounded-xl bg-rose-950 text-rose-200 border border-rose-500";
+    status.textContent = "Vui lòng nhập mật khẩu Admin và tên đăng nhập của học sinh.";
+    status.classList.remove("hidden");
+    return;
+  }
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "adminResetPassword", adminPass, username, tempPassword })
+    });
+    const data = await res.json();
+    if (data && data.ok) {
+      status.className = "mt-3 text-sm font-bold px-3 py-2 rounded-xl bg-emerald-950 text-emerald-200 border border-emerald-500";
+      status.textContent = `Đã đặt lại mật khẩu tạm cho "${username}" thành "${tempPassword}". Học sinh sẽ phải đổi mật khẩu khi đăng nhập lại.`;
+    } else {
+      status.className = "mt-3 text-sm font-bold px-3 py-2 rounded-xl bg-rose-950 text-rose-200 border border-rose-500";
+      status.textContent = `Không đặt lại được: ${data?.error || "Sai mật khẩu Admin hoặc không tìm thấy tài khoản"}`;
+    }
+    status.classList.remove("hidden");
+  } catch (e) {
+    status.className = "mt-3 text-sm font-bold px-3 py-2 rounded-xl bg-rose-950 text-rose-200 border border-rose-500";
+    status.textContent = "Lỗi kết nối máy chủ.";
+    status.classList.remove("hidden");
+  }
+}
+</script>
+</body>
+</html>
