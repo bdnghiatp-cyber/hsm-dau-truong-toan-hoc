@@ -542,9 +542,7 @@
           <button onclick="setLeaderboardFilter('challenge')" id="lbTab-challenge" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700">Siêu Thử Thách</button>
         </div>
         <div class="flex items-center gap-2">
-          <button id="adminToggleBtn" onclick="toggleAdminAuth()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-bold">
-            🔐 Giáo viên (Admin)
-          </button>
+
           <button onclick="refreshOnlineLeaderboard()" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold">
             🔄 Làm mới
           </button>
@@ -622,28 +620,6 @@
       <div class="p-4 border-t border-white/10 text-right">
         <button onclick="closeMissedModal()" class="btn-arcade px-6 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-black">Đóng</button>
       </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: ĐĂNG NHẬP ADMIN GIÁO VIÊN ==================== -->
-  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-slate-900 border-2 border-amber-400/60 rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop">
-      <div class="text-center mb-4">
-        <div class="text-4xl mb-2">🔐</div>
-        <h3 class="text-xl font-black text-amber-300">Đăng Nhập Giáo Viên</h3>
-        <p class="text-xs text-indigo-300 mt-1">Nhập tài khoản Admin để xem toàn bộ Bảng xếp hạng</p>
-      </div>
-      <form onsubmit="submitAdminLogin(event)" class="space-y-3">
-        <input id="adminUserInp" type="text" required placeholder="Tên đăng nhập (admin)"
-          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-indigo-500/40 text-white text-sm font-semibold outline-none" />
-        <input id="adminPassInp" type="password" required placeholder="Mật khẩu"
-          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-indigo-500/40 text-white text-sm font-semibold outline-none" />
-        <div id="adminErrText" class="hidden text-xs font-bold text-rose-400">❌ Sai tên đăng nhập hoặc mật khẩu!</div>
-        <div class="flex gap-2 pt-2">
-          <button type="button" onclick="closeAdminLoginModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">Hủy</button>
-          <button type="submit" class="btn-arcade flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">Mở Khóa BXH</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -1237,57 +1213,7 @@
     let currentPlayer = null;
     let lbFilter = 'all';
     let onlineLeaderboard = [];
-    let isAdminMode = false;
-    let adminCreds = { user: "", pass: "" };
-
-    function toggleAdminAuth() {
-      SFX.click();
-      if (isAdminMode) {
-        isAdminMode = false;
-        adminCreds = { user: "", pass: "" };
-        updateAdminUI();
-        refreshOnlineLeaderboard();
-      } else {
-        document.getElementById('adminErrText').classList.add('hidden');
-        document.getElementById('adminUserInp').value = '';
-        document.getElementById('adminPassInp').value = '';
-        document.getElementById('adminLoginModal').classList.remove('hidden');
-        setTimeout(() => document.getElementById('adminUserInp').focus(), 60);
-      }
-    }
-
-    function closeAdminLoginModal() {
-      document.getElementById('adminLoginModal').classList.add('hidden');
-    }
-
-    function submitAdminLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('adminUserInp').value.trim();
-      const p = document.getElementById('adminPassInp').value.trim();
-      if (u === 'admin' && p === '235711') {
-        isAdminMode = true;
-        adminCreds = { user: u, pass: p };
-        closeAdminLoginModal();
-        updateAdminUI();
-        refreshOnlineLeaderboard();
-      } else {
-        document.getElementById('adminErrText').classList.remove('hidden');
-      }
-    }
-
-    function updateAdminUI() {
-      const btn = document.getElementById('adminToggleBtn');
-      const title = document.getElementById('lbMainTitle');
-      if (isAdminMode) {
-        btn.textContent = '🔓 Thoát Admin';
-        btn.className = 'px-3 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400 text-rose-200 text-xs font-bold';
-        title.innerHTML = 'Toàn Bộ Bảng Xếp Hạng (Giáo Viên)';
-      } else {
-        btn.textContent = '🔐 Giáo viên (Admin)';
-        btn.className = 'px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-bold';
-        title.innerHTML = 'Thành Tích &amp; Thứ Hạng Của Em';
-      }
-    }
+    const isAdminMode = false;
 
     let currentAttemptNumber = 1;
     let isSessionRunning = false;
@@ -1678,10 +1604,6 @@
           name: entry.name,
           className: entry.className
         });
-        if (isAdminMode) {
-          qParams.set('adminUser', adminCreds.user);
-          qParams.set('adminPass', adminCreds.pass);
-        }
         const res = await fetch(`${SCRIPT_URL}?${qParams.toString()}`);
         const data = await res.json();
         if (data && Array.isArray(data.items)) {
