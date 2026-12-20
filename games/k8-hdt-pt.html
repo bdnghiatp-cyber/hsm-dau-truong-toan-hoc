@@ -184,10 +184,10 @@
 
     <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
       <!-- Player Badge -->
-      <button id="playerBadgeBtn" onclick="openLoginModal()" class="hidden btn-arcade flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border-2 border-emerald-400/40 text-emerald-200 font-bold text-xs sm:text-sm shadow-md" title="Đổi thông tin học sinh">
+      <button id="playerBadgeBtn" onclick="AuthSystem.openChangePassword()" class="hidden btn-arcade flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border-2 border-emerald-400/40 text-emerald-200 font-bold text-xs sm:text-sm shadow-md" title="Đổi mật khẩu tài khoản">
         <span>👤</span>
         <span id="headerPlayerInfo" class="truncate max-w-[160px] sm:max-w-[230px]">Học sinh</span>
-        <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Đổi</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Đổi MK</span>
       </button>
 
       <!-- Leaderboard Quick Button -->
@@ -1300,7 +1300,9 @@
     }
 
     function normalizeStudentKey(name, className, mode = 'all') {
-      return `${String(name || '').trim().toLowerCase()}_${String(className || '').trim().toUpperCase()}_${String(mode || 'all').trim().toLowerCase()}`;
+      const acc = window.AuthSystem && window.AuthSystem.getAccount ? window.AuthSystem.getAccount() : null;
+      const userKey = acc && acc.username ? String(acc.username).trim().toLowerCase() : `${String(name || '').trim().toLowerCase()}_${String(className || '').trim().toUpperCase()}`;
+      return `${userKey}_${String(mode || 'all').trim().toLowerCase()}`;
     }
 
     function getLocalPlayCount(name, className, mode) {
@@ -1447,6 +1449,7 @@
       } catch (e) {}
 
       const payload = {
+        username: currentPlayer.username || '',
         name: currentPlayer.name,
         className: currentPlayer.className,
         mode: `'${modeLabel}`,
@@ -1574,19 +1577,9 @@
         sendSuddenExitRecord();
       }
       SFX.click();
-      const modal = document.getElementById('loginModal');
-      const cancelBtn = document.getElementById('cancelLoginBtn');
-      const nameInput = document.getElementById('inputFullName');
-      const classInput = document.getElementById('inputClassName');
-
-      if (currentPlayer) {
-        nameInput.value = currentPlayer.name;
-        classInput.value = currentPlayer.className;
+      if (window.AuthSystem) {
+        window.AuthSystem.logout();
       }
-      cancelBtn.classList.toggle('hidden', !allowCancel || !currentPlayer);
-      document.getElementById('loginError').classList.add('hidden');
-      modal.classList.remove('hidden');
-      setTimeout(() => nameInput.focus(), 80);
     }
 
     function closeLoginModal() {
@@ -2501,14 +2494,38 @@
       }
     });
 
+    function applyAuthenticatedAccount(account) {
+      if (!account) return;
+      currentPlayer = {
+        username: String(account.username || '').trim().toLowerCase(),
+        name: String(account.fullName || account.username || '').trim(),
+        className: String(account.className || '').trim().toUpperCase(),
+        grade: Number(account.grade || 8)
+      };
+      try {
+        localStorage.setItem(PLAYER_KEY, JSON.stringify(currentPlayer));
+      } catch (e) {}
+      refreshStartScores();
+      updatePlayerUI();
+    }
+
     window.onload = function () {
       flushUnfinishedBackupIfAny();
       refreshStartScores();
-      loadPlayer();
-      if (!currentPlayer) {
-        openLoginModal(false);
+      if (window.AuthSystem) {
+        window.AuthSystem.init({
+          requiredGrade: 8,
+          homeUrl: '../index.html',
+          onReady: function (account) {
+            applyAuthenticatedAccount(account);
+          }
+        });
+      } else {
+        loadPlayer();
+        if (!currentPlayer) openLoginModal(false);
       }
     };
   </script>
+<script src="../auth.js"></script>
 </body>
 </html>
