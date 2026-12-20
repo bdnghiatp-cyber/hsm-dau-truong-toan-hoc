@@ -82,4 +82,13 @@ const DANH_SACH_GAME = [
     trangThai: "MỚI"
   }
   */
+   {
+    khoi: 9,
+    chuong: "Ôn tập cuối học kì I",
+    tenBai: "Đường Bơi Toán Học: Ôn Tập Toán 9 CKI (Đề 06)",
+    moTa: "Chinh phục 4 lượt bơi (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận kéo–thả) để tự ôn tập và tổng kết điểm cá nhân.",
+    duongDan: "games/k9-ck1-de-6.html",
+    icon: "🏊‍♂️",
+    trangThai: "MỚI"
+  },
 ];
