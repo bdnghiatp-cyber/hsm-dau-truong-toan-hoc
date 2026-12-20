@@ -28,7 +28,8 @@ const DANH_SACH_GAME = [
     trangThai: "MỚI"
   },
  //---khối 7 ---
-   {
+ /*
+ {
     khoi: 7,
     chuong: "Chương II • Số thực",
     tenBai: "Cuộc Phiêu Lưu Giải Mã Vương Quốc Số Thực 3D",
@@ -37,6 +38,7 @@ const DANH_SACH_GAME = [
     icon: "🔮",
     trangThai: "MỚI"
   },
+  */
    {
     khoi: 7,
     chuong: "Ôn tập cuối học kì I",
