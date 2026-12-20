@@ -55,6 +55,7 @@ const DANH_SACH_GAME = [
     duongDan: "games/k8-hdt-pt.html",
     icon: "⚔️",
     trangThai: "Mới" // Có thể để: "Mới", "Hot", hoặc ""
+    yeuCauDangNhap: true
   },
  // --- KHỐI 9 ---
 /*
