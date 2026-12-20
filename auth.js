@@ -19,6 +19,9 @@
 (function (window) {
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIAPf-_SYUZpyZ-TKGW-CnE8li-Fhs6-XRrddqjgWkYox7xuz-Wq3dVFIzlY1HYS60DQ/exec";
   const SESSION_KEY = "hsm_student_session_v1";
+  const BRUTE_FORCE_KEY = "hsm_login_bruteforce_v1";
+  const MAX_FAILED_ATTEMPTS = 5;
+  const LOCK_DURATION_MS = 60 * 60 * 1000; // 1 giờ
 
   let currentConfig = { requiredGrade: null, homeUrl: "../index.html", onReady: null };
 
@@ -116,6 +119,86 @@
     return await res.json();
   }
 
+
+  function getBruteMap() {
+    try {
+      const raw = localStorage.getItem(BRUTE_FORCE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveBruteMap(map) {
+    try {
+      localStorage.setItem(BRUTE_FORCE_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function getDeviceLockState(username) {
+    const map = getBruteMap();
+    const now = Date.now();
+    const keys = ["__device__", username ? String(username).trim().toLowerCase() : ""].filter(Boolean);
+    let maxLockedUntil = 0;
+
+    for (const k of keys) {
+      const rec = map[k];
+      if (!rec) continue;
+      if (rec.lockedUntil && rec.lockedUntil > now) {
+        if (rec.lockedUntil > maxLockedUntil) maxLockedUntil = rec.lockedUntil;
+      } else if (rec.lockedUntil && rec.lockedUntil <= now) {
+        delete map[k];
+        saveBruteMap(map);
+      }
+    }
+
+    if (maxLockedUntil > now) {
+      return { locked: true, remainingMs: maxLockedUntil - now, lockedUntil: maxLockedUntil };
+    }
+    return { locked: false, remainingMs: 0, lockedUntil: 0 };
+  }
+
+  function recordFailedAttempt(username) {
+    const map = getBruteMap();
+    const now = Date.now();
+    const normUser = String(username || "").trim().toLowerCase();
+    const keys = ["__device__", normUser].filter(Boolean);
+    let lockedUntil = 0;
+
+    for (const k of keys) {
+      const rec = map[k] || { count: 0, lockedUntil: 0 };
+      if (rec.lockedUntil && rec.lockedUntil > now) {
+        lockedUntil = Math.max(lockedUntil, rec.lockedUntil);
+        continue;
+      }
+      rec.count = (rec.count || 0) + 1;
+      if (rec.count >= MAX_FAILED_ATTEMPTS) {
+        rec.lockedUntil = now + LOCK_DURATION_MS;
+        rec.count = 0;
+        lockedUntil = Math.max(lockedUntil, rec.lockedUntil);
+      }
+      map[k] = rec;
+    }
+    saveBruteMap(map);
+    return lockedUntil > now ? { locked: true, remainingMs: lockedUntil - now } : { locked: false, remainingMs: 0 };
+  }
+
+  function clearFailedAttempts(username) {
+    const map = getBruteMap();
+    const normUser = String(username || "").trim().toLowerCase();
+    delete map["__device__"];
+    if (normUser) delete map[normUser];
+    saveBruteMap(map);
+  }
+
+  function formatRemaining(ms) {
+    const totalSec = Math.max(1, Math.ceil(ms / 1000));
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    if (mins > 0) return `${mins} phút ${secs} giây`;
+    return `${secs} giây`;
+  }
+
   function removeOverlays() {
     const old = document.getElementById("hsm-auth-overlay");
     if (old) old.remove();
@@ -149,6 +232,35 @@
     const errEl = document.getElementById("hsm-login-err");
     const passInp = document.getElementById("hsm-pass-inp");
 
+    let lockCountdownTimer = null;
+    const renderLockState = (lockInfo) => {
+      btn.disabled = true;
+      passInp.disabled = true;
+      const updateMsg = () => {
+        const rem = lockInfo.lockedUntil - Date.now();
+        if (rem <= 0) {
+          clearInterval(lockCountdownTimer);
+          lockCountdownTimer = null;
+          btn.disabled = false;
+          passInp.disabled = false;
+          errEl.style.display = "none";
+          btn.textContent = "Đăng nhập";
+          return;
+        }
+        btn.textContent = `Đã khóa (${formatRemaining(rem)})`;
+        errEl.textContent = `Máy tính này đã nhập sai quá ${MAX_FAILED_ATTEMPTS} lần. Tạm khóa 1 giờ, còn ${formatRemaining(rem)}.`;
+        errEl.style.display = "block";
+      };
+      updateMsg();
+      if (lockCountdownTimer) clearInterval(lockCountdownTimer);
+      lockCountdownTimer = setInterval(updateMsg, 1000);
+    };
+
+    const initialLock = getDeviceLockState("");
+    if (initialLock.locked) {
+      renderLockState(initialLock);
+    }
+
     const doLogin = async () => {
       const username = document.getElementById("hsm-user-inp").value.trim().toLowerCase();
       const password = passInp.value;
@@ -157,20 +269,42 @@
         errEl.style.display = "block";
         return;
       }
+
+      const preLock = getDeviceLockState(username);
+      if (preLock.locked) {
+        renderLockState(preLock);
+        return;
+      }
+
       errEl.style.display = "none";
       btn.disabled = true;
       btn.textContent = "Đang kiểm tra...";
       try {
         const data = await apiPost({ action: "login", username, password });
         if (!data || !data.ok) {
-          errEl.textContent = data?.error === "LOCKED"
-            ? "Tài khoản này đang bị tạm khóa. Em liên hệ giáo viên nhé."
-            : "Sai tên đăng nhập hoặc mật khẩu.";
+          if (data?.error === "LOCKED") {
+            errEl.textContent = "Tài khoản này đang bị tạm khóa. Em liên hệ giáo viên nhé.";
+            errEl.style.display = "block";
+            btn.disabled = false;
+            btn.textContent = "Đăng nhập";
+            return;
+          }
+          const lockResult = recordFailedAttempt(username);
+          if (lockResult.locked) {
+            const afterLock = getDeviceLockState(username);
+            renderLockState(afterLock);
+            return;
+          }
+          const map = getBruteMap();
+          const left = Math.max(1, MAX_FAILED_ATTEMPTS - ((map["__device__"] && map["__device__"].count) || 0));
+          errEl.textContent = `Sai tên đăng nhập hoặc mật khẩu. Còn ${left} lần thử trước khi khóa máy 1 giờ.`;
           errEl.style.display = "block";
           btn.disabled = false;
           btn.textContent = "Đăng nhập";
           return;
         }
+        clearFailedAttempts(username);
+        if (lockCountdownTimer) clearInterval(lockCountdownTimer);
         setSession(data.account);
         handlePostLogin(data.account);
       } catch (e) {
