@@ -54,7 +54,7 @@ const DANH_SACH_GAME = [
     moTa: "Ôn tập 7 hằng đẳng thức đáng nhớ và các phương pháp phân tích nhân tử.",
     duongDan: "games/k8-hdt-pt.html",
     icon: "⚔️",
-    trangThai: "Mới" // Có thể để: "Mới", "Hot", hoặc ""
+    trangThai: "Mới" // Có thể để: "Mới", "Hot", hoặc "",
     yeuCauDangNhap: true
   },
  // --- KHỐI 9 ---
