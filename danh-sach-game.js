@@ -58,7 +58,16 @@ const DANH_SACH_GAME = [
     icon: "⚔️",
     trangThai: "Mới", // Có thể để: "Mới", "Hot", hoặc ""
     yeuCauDangNhap: true
-  }
+  },
+   {
+    khoi: 8,
+    chuong: "Ôn tập cuối học kì I",
+    tenBai: "Đường Đua Toán Học: Ôn Tập Toán 8 CKI (Đề 02)",
+    moTa: "Chinh phục 4 chặng đua (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận kéo–thả) để tự ôn tập và tổng kết điểm cá nhân.",
+    duongDan: "games/k8-ck1-de-2.html",
+    icon: "🏎️",
+    trangThai: "MỚI"
+  },
  // --- KHỐI 9 ---
 /*
  ,{
